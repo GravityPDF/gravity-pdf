@@ -3,6 +3,7 @@ declare( strict_types=1 );
 
 namespace GFPDF\View;
 
+use GFPDF\Statics\Deprecation;
 use GFPDF\Tests\Integration\TestCase;
 
 /**
@@ -55,6 +56,92 @@ class Test_View_System_Report extends TestCase {
 
 		$this->assertStringNotContainsString( 'is disabled', $this->view->get_allow_url_fopen( true ) );
 		$this->assertStringContainsString( 'is disabled', $this->view->get_allow_url_fopen( false ) );
+	}
+
+	public function test_the_combined_deprecated_features_test_still_works() {
+		$this->setExpectedDeprecated( View_System_Report::class . '::get_deprecated_features_test' );
+
+		$this->assertSame( 'good', $this->view->get_deprecated_features_test( [] )['status'] );
+	}
+
+	public function test_the_per_group_debug_information_still_works() {
+		$this->setExpectedDeprecated( View_System_Report::class . '::get_deprecated_debug_information' );
+
+		$this->assertArrayHasKey( 'gravity-pdf-unsupported', $this->view->get_deprecated_debug_information( [] ) );
+	}
+
+	public function test_a_report_row_test_takes_the_rows_level_and_leaves_the_problem_to_its_title() {
+		$test = [
+			'good' => 'Fine',
+			'bad'  => 'Broken',
+		];
+
+		$row = [
+			'label'   => 'Check',
+			'value'   => 'Off',
+			'problem' => 'It is off.',
+		];
+
+		$pass        = $this->view->get_report_row_test( 'gravity_pdf_check', $test, $this->view->get_check( [ 'label' => 'Check', 'value' => 'On' ] ) );
+		$critical    = $this->view->get_report_row_test( 'gravity_pdf_check', $test, $this->view->get_check( $row, 'Turn it on.' ) );
+		$recommended = $this->view->get_report_row_test( 'gravity_pdf_check', $test, $this->view->get_check( $row, 'Turn it on.', true ) );
+
+		$this->assertSame( [ 'good', 'Fine', '<p>Check: On</p>', '' ], [ $pass['status'], $pass['label'], $pass['description'], $pass['actions'] ] );
+		$this->assertSame( [ 'critical', 'Broken', '<p>Turn it on.</p><p>Off</p>' ], [ $critical['status'], $critical['label'], $critical['description'] ] );
+		$this->assertSame( [ 'recommended', 'Broken', '<p>Turn it on.</p><p>Off</p>' ], [ $recommended['status'], $recommended['label'], $recommended['description'] ] );
+		$this->assertStringContainsString( 'page=gf_system_status', $critical['actions'] );
+	}
+
+	public function test_a_deprecated_group_test_lists_the_groups_rows_as_the_report_does() {
+		$none = $this->view->get_deprecated_group_test( [ 'none' => $this->view->get_check( [ 'label' => 'Unsupported Features' ] ) ], Deprecation::GROUP_UNSUPPORTED );
+		$used = $this->view->get_deprecated_group_test(
+			[
+				'legacy_templates' => $this->view->get_check(
+					[
+						'label' => 'Old PDF templates',
+						'value' => 'my-template.php',
+					],
+					'Ask your developer to rebuild them.'
+				),
+			],
+			Deprecation::GROUP_UNSUPPORTED
+		);
+
+		$unused = $this->view->get_deprecated_group_test( [ 'legacy_templates' => $this->view->get_check( [ 'label' => 'Old PDF templates' ], 'Delete them.', true ) ], Deprecation::GROUP_UNSUPPORTED );
+
+		$this->assertSame( [ 'good', 'gravity_pdf_removed_features' ], [ $none['status'], $none['test'] ] );
+		$this->assertSame( 'critical', $used['status'] );
+		$this->assertSame( 'recommended', $unused['status'] );
+		$this->assertStringEndsWith( '<p><strong>Old PDF templates</strong><br>Ask your developer to rebuild them.<br>my-template.php</p>', $used['description'] );
+	}
+
+	public function test_the_debug_information_marks_each_check_as_the_copied_report_does() {
+		$report = [
+			[
+				'tables' => [
+					[
+						'items' => [
+							[ 'label_export' => 'PDF Memory Limit', 'value_export' => '64MB', 'is_valid' => false ],
+							[ 'label_export' => 'allow_url_fopen', 'value_export' => 'On', 'is_valid' => true ],
+						],
+					],
+					[
+						'items' => [
+							[ 'label_export' => 'Entry View', 'value_export' => 'View (default)' ],
+						],
+					],
+				],
+			],
+		];
+
+		$this->assertSame(
+			[
+				'pdf_memory_limit' => [ 'label' => 'PDF Memory Limit', 'value' => '64MB ✘' ],
+				'allow_url_fopen'  => [ 'label' => 'allow_url_fopen', 'value' => 'On ✔' ],
+				'entry_view'       => [ 'label' => 'Entry View', 'value' => 'View (default)' ],
+			],
+			$this->view->get_report_debug_information( $report )['gravity-pdf']['fields']
+		);
 	}
 
 	public function test_get_icon() {

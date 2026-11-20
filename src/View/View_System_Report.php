@@ -192,9 +192,9 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
-	 * Add a check's result to its row: its fix, then its value on a grey line, and a ⚠ for a recommended improvement
+	 * Add a check's result to its row: problem and fix, its value on a grey line, and its level. Site Health reads `fix` and `detail`.
 	 *
-	 * @param array  $row         The row's label and value, and their `_export` copies
+	 * @param array  $row         The row's label and value, their `_export` copies, and the `problem` a failing check names
 	 * @param string $fix         Escaped advice for a failing check, empty when it passes
 	 * @param bool   $recommended Whether a failing check is a recommended improvement rather than a critical issue
 	 *
@@ -209,7 +209,12 @@ class View_System_Report extends Helper_Abstract_View {
 
 		$detail              = trim( (string) preg_replace( '#<br\s*/?>\s*$#i', '', (string) ( $row['value'] ?? '' ) ) );
 		$row['value_export'] = $row['value_export'] ?? wp_strip_all_tags( $detail );
-		$fix                .= $detail !== '' ? '<br><span class="gfpdf-report-detail">' . $detail . '</span>' : '';
+		$row['fix']          = $fix;
+		$row['detail']       = $detail;
+
+		$fix  = isset( $row['problem'] ) ? esc_html( $row['problem'] ) . ' ' . $fix : $fix;
+		$fix .= $detail !== '' ? '<br><span class="gfpdf-report-detail">' . $detail . '</span>' : '';
+		unset( $row['problem'] );
 
 		/* Gravity Forms has no warning state, so a recommended improvement draws its own icon */
 		if ( $recommended ) {
@@ -796,8 +801,11 @@ table.gfpdf-report-folded tbody { display: none; }';
 	 * @param array $signals The signals from Deprecation::get_signals()
 	 *
 	 * @since 6.17.0
+	 * @deprecated 6.19.0 Removed and deprecated functionality are tested apart, with get_deprecated_group_test()
 	 */
 	public function get_deprecated_features_test( array $signals ): array {
+		_deprecated_function( __METHOD__, '6.19.0', __CLASS__ . '::get_deprecated_group_test()' );
+
 		/* One result covers every round of removals at once, so it names no version: each item below names its own */
 		$result = [
 			'label'       => esc_html__( 'Your PDFs are ready for the next Gravity PDF release', 'gravity-pdf' ),
@@ -927,6 +935,143 @@ table.gfpdf-report-folded tbody { display: none; }';
 	}
 
 	/**
+	 * The Site Health result for one group of deprecated functionality: removed is critical, scheduled for removal recommended
+	 *
+	 * Unlike the one-time admin notice, this surface can't be dismissed: it clears itself once the site stops
+	 * using the functionality, and returns if it starts again.
+	 *
+	 * @param array  $rows  The group's rows, as the report builds them
+	 * @param string $group Deprecation::GROUP_UNSUPPORTED or Deprecation::GROUP_DEPRECATED
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_deprecated_group_test( array $rows, string $group ): array {
+		$removed = $group === Deprecation::GROUP_UNSUPPORTED;
+
+		$result = [
+			'label'       => $removed ? __( "Your site doesn't use any removed Gravity PDF functionality", 'gravity-pdf' ) : __( 'Your PDFs are ready for the next Gravity PDF release', 'gravity-pdf' ),
+			'status'      => 'good',
+			'badge'       => $this->get_site_health_badge(),
+			'description' => '<p>' . ( $removed ? esc_html__( 'Nothing on this site uses Gravity PDF functionality that has been removed.', 'gravity-pdf' ) : esc_html__( 'Nothing on this site uses Gravity PDF functionality that is scheduled for removal.', 'gravity-pdf' ) ) . '</p>',
+			'actions'     => '',
+			'test'        => $removed ? 'gravity_pdf_removed_features' : 'gravity_pdf_deprecated_features',
+		];
+
+		/* A group with nothing detected is one passing row */
+		$rows = array_filter(
+			$rows,
+			function ( $row ) {
+				return $this->get_row_status( (array) $row ) !== 'good';
+			}
+		);
+
+		if ( $rows === [] ) {
+			return $result;
+		}
+
+		/* As serious as its most serious row, so removed templates no form uses can wait */
+		$result['status']      = in_array( 'critical', array_map( [ $this, 'get_row_status' ], $rows ), true ) ? 'critical' : 'recommended';
+		$result['label']       = $removed ? __( 'Your site uses Gravity PDF functionality that has been removed', 'gravity-pdf' ) : __( 'Your site uses Gravity PDF functionality that is scheduled for removal', 'gravity-pdf' );
+		$result['description'] = '<p>' . esc_html( static::get_deprecated_groups()[ $group ]['description'] ) . '</p>';
+
+		/* Each feature as the report shows it: its plain name, its fix, and what was found */
+		foreach ( $rows as $row ) {
+			$result['description'] .= '<p><strong>' . ( $row['label'] ?? '' ) . '</strong><br>' . $this->get_fix_and_detail( $row, '<br>' ) . '</p>';
+		}
+
+		$result['description'] = wp_kses_post( $result['description'] );
+		$result['actions']     = $this->get_report_link_action();
+
+		return $result;
+	}
+
+	/**
+	 * A Site Health result built from a System Report check's row, so the two say the same thing
+	 *
+	 * @param string $id   The Site Health test ID
+	 * @param array  $test The result's title when the check passes and when it doesn't
+	 * @param array  $row  The check's row, as the report builds it
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_report_row_test( string $id, array $test, array $row ): array {
+		$status = $this->get_row_status( $row );
+		$passed = $status === 'good';
+
+		/* The title says what the problem is, so a failing check goes on to its fix and what it found */
+		$description = $passed
+			? '<p>' . ( $row['label'] ?? '' ) . ': ' . ( $row['value'] ?? '' ) . '</p>'
+			: '<p>' . $this->get_fix_and_detail( $row, '</p><p>' ) . '</p>';
+
+		return [
+			'label'       => $passed ? $test['good'] : $test['bad'],
+			'status'      => $status,
+			'badge'       => $this->get_site_health_badge(),
+			'description' => wp_kses_post( $description ),
+			'actions'     => $passed ? '' : $this->get_report_link_action(),
+			'test'        => $id,
+		];
+	}
+
+	/**
+	 * A failing row's fix and what its check found, for Site Health, which titles the problem itself
+	 *
+	 * @param array  $row       The row, as View_System_Report::get_check() leaves it
+	 * @param string $separator What goes between the fix and what the check found
+	 *
+	 * @since 6.19.0
+	 */
+	protected function get_fix_and_detail( array $row, string $separator ): string {
+		$fix    = (string) ( $row['fix'] ?? $row['validation_message'] ?? '' );
+		$detail = (string) ( $row['detail'] ?? '' );
+
+		return $fix . ( $fix !== '' && $detail !== '' ? $separator : '' ) . $detail;
+	}
+
+	/**
+	 * The Site Health Info panel: the lines of the copied System Report, checks first
+	 *
+	 * This is the tab users copy into a support ticket, so it reads the same as the report they'd otherwise copy.
+	 *
+	 * @param array $report The Gravity PDF section from Model_System_Report::build_gravitypdf_report()
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_report_debug_information( array $report ): array {
+		$fields = [];
+
+		foreach ( $report[0]['tables'] ?? [] as $table ) {
+			foreach ( $table['items'] ?? [] as $row ) {
+				$label = (string) ( $row['label_export'] ?? wp_strip_all_tags( (string) ( $row['label'] ?? '' ) ) );
+				$value = trim( (string) ( $row['value_export'] ?? wp_strip_all_tags( (string) ( $row['value'] ?? '' ) ) ) );
+
+				/* A check ends in Gravity Forms' own pass or fail mark, as it does in the copied report */
+				if ( isset( $row['is_valid'] ) ) {
+					$value .= $row['is_valid'] ? ' ✔' : ' ✘';
+				}
+
+				$key = sanitize_key( str_replace( ' ', '_', $label ) );
+				while ( isset( $fields[ $key ] ) ) {
+					$key .= '_';
+				}
+
+				$fields[ $key ] = [
+					'label' => $label,
+					'value' => $value,
+				];
+			}
+		}
+
+		return [
+			'gravity-pdf' => [
+				'label'       => __( 'Gravity PDF', 'gravity-pdf' ),
+				'description' => $this->get_report_link_action(),
+				'fields'      => $fields,
+			],
+		];
+	}
+
+	/**
 	 * @since 7.0
 	 */
 	protected function get_site_health_badge(): array {
@@ -970,8 +1115,11 @@ table.gfpdf-report-folded tbody { display: none; }';
 	 *
 	 * @return array One Site Health Info section per group, keyed by the ID it is registered under
 	 * @since 6.17.0
+	 * @deprecated 6.19.0 The Info tab has one panel with the lines of the copied report, from get_report_debug_information()
 	 */
 	public function get_deprecated_debug_information( array $signals ): array {
+		_deprecated_function( __METHOD__, '6.19.0', __CLASS__ . '::get_report_debug_information()' );
+
 		$grouped  = Deprecation::group_signals( $signals );
 		$sections = [];
 
