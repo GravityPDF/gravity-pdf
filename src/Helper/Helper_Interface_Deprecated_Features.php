@@ -39,6 +39,11 @@ interface Helper_Interface_Deprecated_Features {
 	 * - `notice`     (string)   What becomes of the feature, taking the removal version as `%s`. Read by every
 	 *                           surface, so it has to make sense with nothing else around it
 	 *
+	 * The system report names a feature more plainly on screen when it declares:
+	 *
+	 * - `report`     (array)    A plain `label` for site owners, and a `fix` saying what goes wrong and who fixes
+	 *                           it, taking the removal version as `%s`
+	 *
 	 * A feature made up of hooks declares more. Without a `detect`, it's detected as hook name mapped to listener count:
 	 *
 	 * - `hooks`              (array<string, string>) Each deprecated hook mapped to its replacement, '' when none exists
