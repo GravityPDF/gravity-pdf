@@ -1034,7 +1034,7 @@ class Test_Controller_System_Report extends TestCase {
 
 		$this->assertSame( 'critical', $result['status'] );
 		$this->assertSame( 'Gravity PDF could not download fonts your PDFs need', $result['label'] );
-		$this->assertStringContainsString( 'turned off. Until the fonts are installed', $result['description'] );
+		$this->assertStringContainsString( 'your PDFs need. Until the fonts are installed', $result['description'] );
 		$this->assertStringContainsString( 'may not display.</p><p>Fonts that failed to download:</p><ul', $result['description'] );
 		$this->assertStringContainsString( '<code>Garuda.ttf</code></li>', $result['description'] );
 		$this->assertStringNotContainsString( 'turned off', $result['description'] );
@@ -1056,7 +1056,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'Some fonts your PDFs need are missing', $result['label'] );
 		$this->assertStringContainsString( 'turned off by <code>gfpdf_auto_install_fonts</code> filter. These fonts are missing:</p><ul', $result['description'] );
 		$this->assertStringContainsString( '<code>Garuda.ttf</code></li>', $result['description'] );
-		$this->assertStringContainsString( 'turned off. Until the fonts are installed', $result['description'] );
+		$this->assertStringContainsString( 'your PDFs need. Until the fonts are installed', $result['description'] );
 		$this->assertStringContainsString( 'page=gf_system_status#' . Model_System_Report::FONT_DOWNLOADS_ANCHOR, $result['actions'] );
 		$this->assertStringContainsString( 'gfpdf_auto_install_fonts', $result['actions'] );
 	}

@@ -830,7 +830,7 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @since 6.19.0
 	 */
 	public function get_core_fonts_test( array $health ): array {
-		$intro = esc_html__( 'Gravity PDF automatically downloads the fonts your PDFs need, unless font downloads are turned off.', 'gravity-pdf' );
+		$intro = esc_html__( 'Gravity PDF automatically downloads the fonts your PDFs need.', 'gravity-pdf' );
 
 		$result = [
 			'label'       => esc_html__( 'Gravity PDF has the fonts your PDFs need', 'gravity-pdf' ),
