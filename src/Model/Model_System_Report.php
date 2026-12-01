@@ -307,19 +307,27 @@ class Model_System_Report extends Helper_Abstract_Model {
 		];
 
 		foreach ( $checks as $rows ) {
-			if ( count( $rows ) === 1 && ( $rows[0]['is_valid'] ?? null ) === true ) {
+			/* A passing row beside a failing one (an add-on's, say) is dropped, and a check passes when all of its rows do */
+			$failing = array_filter(
+				$rows,
+				function ( $row ) use ( $view ) {
+					return $view->get_row_status( $row ) !== 'good';
+				}
+			);
+
+			if ( $failing === [] ) {
 				$passed[] = $rows[0];
 				continue;
 			}
 
 			/* A check is critical when any of its rows is, as Site Health counts it */
 			$status = 'recommended';
-			foreach ( $rows as $row ) {
-				if ( $view->get_row_status( $row ) === 'recommended' ) {
-					$recommended[] = $row;
-				} else {
+			foreach ( $failing as $row ) {
+				if ( $view->get_row_status( $row ) === 'critical' ) {
 					$critical[] = $row;
 					$status     = 'critical';
+				} else {
+					$recommended[] = $row;
 				}
 			}
 
@@ -371,8 +379,8 @@ class Model_System_Report extends Helper_Abstract_Model {
 	}
 
 	/**
-	 * The Core Fonts check: fails for each file the failed fonts notice lists, dismissed or not, and for the required
-	 * files missing while the Font Installer is off
+	 * The Core Fonts check: lists each file the failed fonts notice lists, dismissed or not, the required files missing
+	 * while the Font Installer is off, and a downloadable source whose manifest is gone
 	 *
 	 * @since 6.19.0
 	 */
@@ -385,6 +393,19 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$value   = [];
 		$export  = [];
 		$fix     = '';
+
+		$unlisted = [];
+		foreach ( $this->get_font_sources()->get_sources() as $id => $source ) {
+			if ( ! empty( $source['manifest'] ) && $this->get_font_sources()->get_source_manifest( (string) $id ) === [] ) {
+				$unlisted[] = (string) $id;
+			}
+		}
+
+		if ( $unlisted !== [] ) {
+			/* translators: %s: The font sources, e.g. "core" */
+			$value[]  = esc_html( sprintf( __( 'Font list missing: %s', 'gravity-pdf' ), implode( ', ', $unlisted ) ) );
+			$export[] = 'Manifest missing: ' . implode( ', ', $unlisted );
+		}
 
 		if ( $failed !== [] ) {
 			$gave_up = [];
@@ -408,7 +429,9 @@ class Model_System_Report extends Helper_Abstract_Model {
 			$value[] = esc_html( sprintf( __( 'Turned off by the %s', 'gravity-pdf' ), $health['blocker'] ) );
 		}
 
-		if ( $failed !== [] && $blocked ) {
+		if ( $unlisted !== [] ) {
+			$fix = __( "Fonts can't be downloaded, as Gravity PDF's list of them is missing. Reinstall Gravity PDF.", 'gravity-pdf' );
+		} elseif ( $failed !== [] && $blocked ) {
 			$fix = __( "Some characters may not show in PDFs, as a font didn't download and custom code stops fonts downloading. Ask your developer to allow it.", 'gravity-pdf' );
 		} elseif ( $failed !== [] ) {
 			$fix = __( "Some characters may not show in PDFs, as a font didn't download.", 'gravity-pdf' );
@@ -427,8 +450,8 @@ class Model_System_Report extends Helper_Abstract_Model {
 			'value_export' => $export !== [] ? implode( '; ', $export ) : 'None failed',
 		];
 
-		/* A failed download is critical; a file missing only because custom code blocks downloads is a recommendation */
-		return $view->get_check( $row, $fix, $failed === [] );
+		/* Critical while a required font failed or none can download; else, as Site Health sees it, a recommendation */
+		return $view->get_check( $row, $fix, $unlisted === [] && $health['failed'] === [] );
 	}
 
 	/**
@@ -947,7 +970,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$folders = [
 			'Fonts'     => [ __( 'Fonts', 'gravity-pdf' ), $this->data->template_font_location, 'fonts/' ],
 			'Temporary' => [ __( 'Temporary', 'gravity-pdf' ), $this->data->template_tmp_location, 'tmp/' ],
-			'mPDF'      => [ 'mPDF', $this->misc->get_mpdf_cache_location(), 'tmp/mpdf/' ],
+			'mPDF'      => [ 'mPDF', $this->data->mpdf_tmp_location, 'tmp/' ],
 		];
 
 		$relative   = true;
@@ -1094,7 +1117,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 	}
 
 	/**
-	 * The core template overrides older than the core template, by file name
+	 * The core template overrides older than the core template, by path relative to the site
 	 *
 	 * @return array<string, string[]> The override's version, then the core template's
 	 *
@@ -1107,7 +1130,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		foreach ( $this->get_template_versions( $this->templates->get_core_pdf_templates() ) as $path => $core_version ) {
 			$template = $this->templates->get_template_info_by_id( basename( $path, '.php' ) );
 			if ( version_compare( $core_version, $template['version'], '>' ) ) {
-				$outdated[ basename( $template['path'] ) ] = [ $template['version'], $core_version ];
+				$outdated[ $this->misc->relative_path( $template['path'], '/' ) ] = [ $template['version'], $core_version ];
 			}
 		}
 
@@ -1127,7 +1150,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 
 		foreach ( $outdated as $file => $versions ) {
 			/* translators: 1: The override's version, 2: The core template's version */
-			$value   .= '<code>' . esc_html( $file ) . '</code> ' . esc_html( sprintf( __( '%1$s, current %2$s', 'gravity-pdf' ), $versions[0], $versions[1] ) ) . '<br>';
+			$value   .= '<code>' . esc_html( basename( $file ) ) . '</code> ' . esc_html( sprintf( __( '%1$s, current %2$s', 'gravity-pdf' ), $versions[0], $versions[1] ) ) . '<br>';
 			$export[] = sprintf( '%1$s %2$s (current %3$s)', $file, $versions[0], $versions[1] );
 		}
 

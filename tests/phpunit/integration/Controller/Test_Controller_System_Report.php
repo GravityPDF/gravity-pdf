@@ -97,7 +97,9 @@ class Test_Controller_System_Report extends TestCase {
 		);
 
 		$this->assertCount( 1, $screen );
-		$this->assertSame( 'All 9 checks passed', $screen[0]['label'] );
+		$this->assertSame( 'All 9 checks passed', wp_strip_all_tags( $screen[0]['label'] ) );
+		/* Links to a passed row land on the summary row */
+		$this->assertStringContainsString( '<span id="' . Model_System_Report::FONTS_FAILED_ANCHOR . '"', $screen[0]['label'] );
 		$this->assertTrue( $screen[0]['is_valid'] );
 		$this->assertSame( 'Nothing needs your attention.', $screen[0]['value'] );
 		$this->assertSame(
@@ -146,7 +148,7 @@ class Test_Controller_System_Report extends TestCase {
 	public function test_the_copied_report_marks_unchanged_settings_as_default() {
 		$configuration = array_column( $this->get_table( 'configuration' ), 'value_export', 'label_export' );
 
-		$this->assertStringEndsWith( 'mPDF: ' . ( is_multisite() ? wp_normalize_path( $this->gfpdf()->data->template_location ) : '' ) . 'tmp/mpdf/ (default)', $configuration['Folders'] );
+		$this->assertStringEndsWith( 'mPDF: ' . ( is_multisite() ? wp_normalize_path( $this->gfpdf()->data->template_location ) : '' ) . 'tmp/ (default)', $configuration['Folders'] );
 		$this->assertSame( 'View (default)', $configuration['Entry View'] );
 		$this->assertSame( 'Off (default)', $configuration['Background Processing'] );
 		$this->assertSame( 'Off (default)', $configuration['Debug Mode'] );
@@ -183,7 +185,7 @@ class Test_Controller_System_Report extends TestCase {
 		$folders = $this->get_sections()['directories']['folders'];
 
 		$this->assertStringStartsWith( 'Relative to the PDF Working Directory:<br>Fonts: <code>fonts/</code>', $folders['value'] );
-		$this->assertStringContainsString( 'mPDF: <code>tmp/mpdf/</code>', $folders['value'] );
+		$this->assertStringContainsString( 'mPDF: <code>tmp/</code>', $folders['value'] );
 	}
 
 	public function test_the_folders_row_shows_each_folder_in_full_on_a_multisite_site() {
@@ -209,9 +211,9 @@ class Test_Controller_System_Report extends TestCase {
 		}
 
 		$this->assertStringNotContainsString( 'Relative to', $folders['value'] );
-		$this->assertStringContainsString( 'mPDF: <code>/srv/pdf-tmp/mpdf/</code>', $folders['value'] );
+		$this->assertStringContainsString( 'mPDF: <code>/srv/pdf-tmp/</code>', $folders['value'] );
 		$this->assertStringStartsWith( 'Fonts: ' . wp_normalize_path( $gfpdf->data->template_font_location ), $folders['value_export'] );
-		$this->assertStringEndsWith( 'mPDF: /srv/pdf-tmp/mpdf/', $folders['value_export'] );
+		$this->assertStringEndsWith( 'mPDF: /srv/pdf-tmp/', $folders['value_export'] );
 	}
 
 	public function test_the_substitution_fonts_are_only_in_the_copied_report() {
@@ -265,7 +267,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'recommended', $row['status'] );
 		$this->assertStringContainsString( 'Older versions may miss recent fixes. Ask your developer to update them. <a href=', $row['value'] );
 		$this->assertStringContainsString( '<span class="gfpdf-report-detail"><code>zadani.php</code> 1.5.2', $row['value'] );
-		$this->assertStringStartsWith( 'zadani.php 1.5.2', $row['value_export'] );
+		$this->assertMatchesRegularExpression( '#^/\S+/zadani\.php 1\.5\.2#', $row['value_export'] );
 		$this->assertStringEndsWith( ' ⚠', $row['value_export'] );
 	}
 
@@ -307,10 +309,33 @@ class Test_Controller_System_Report extends TestCase {
 			@unlink( $override_path );
 		}
 
-		$this->assertSame( [ 'Custom PDF designs', 'Outdated GravityView Templates', '8 of 10 checks passed' ], array_column( array_slice( $checks, 0, 3 ), 'label' ) );
+		$this->assertSame( [ 'Custom PDF designs', 'Outdated GravityView Templates', '8 of 10 checks passed' ], array_map( 'wp_strip_all_tags', array_column( array_slice( $checks, 0, 3 ), 'label' ) ) );
 		$this->assertMatchesRegularExpression( '#<code>zadani.php</code> [^<]+<br>/gpdf-leo.php version 2.1.0 is out of date.</span>#', $checks[0]['value'] );
 		$this->assertStringContainsString( "\n/gpdf-leo.php", $checks[0]['value_export'] );
 		$this->assertSame( 'An Add-on Row', end( $configuration )['label'] );
+	}
+
+	public function test_a_passing_row_beside_an_add_ons_failing_one_is_dropped_from_the_check() {
+		$named = static function ( $items ) {
+			$items[ Deprecation::GROUP_DEPRECATED ]['add_on_feature'] = [
+				'label'  => 'An Add-on Feature',
+				'value'  => 'Deprecated',
+				'status' => 'recommended',
+			];
+
+			return $items;
+		};
+
+		add_filter( 'gfpdf_system_status_report_sections', $named );
+
+		try {
+			$report = apply_filters( 'gform_system_report', [] )[0]['tables'][0];
+		} finally {
+			remove_filter( 'gfpdf_system_status_report_sections', $named );
+		}
+
+		$this->assertSame( 'Checks: 1 recommended improvement', wp_strip_all_tags( $report['title'] ) );
+		$this->assertSame( [ 'An Add-on Feature', '8 of 9 checks passed' ], array_map( 'wp_strip_all_tags', array_column( array_slice( $report['items'], 0, 2 ), 'label' ) ) );
 	}
 
 	/**
@@ -879,6 +904,32 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'None failed', $this->report_row( 'core_fonts' )['value_export'] );
 		$this->assertTrue( $this->report_row( 'core_fonts' )['is_valid'] );
 		$this->assertFalse( \GPDFAPI::get_mvc_class( 'Model_Actions' )->has_failed_core_fonts() );
+	}
+
+	public function test_core_fonts_is_only_recommended_for_a_given_up_file_no_form_needs() {
+		$this->use_report_downloader( [] );
+		$this->set_font_failures( [ 'Garuda.ttf' => $this->failure( strtotime( '2026-11-03 12:00:00 UTC' ) ) ] );
+
+		$row = $this->report_row( 'core_fonts' );
+
+		$this->assertSame( 'recommended', $row['status'] );
+		$this->assertSame( '1 failed: Garuda.ttf (gave up 2026-11-03) ⚠', $row['value_export'] );
+	}
+
+	public function test_core_fonts_is_critical_while_a_font_manifest_is_missing() {
+		$sources = $this->stub_font_sources(
+			static function ( $sources ) {
+				$sources['core']['manifest'] = '/missing/core-fonts.php';
+
+				return $sources;
+			}
+		);
+
+		$row = $this->report_with_font_sources( $sources )['core_fonts'];
+
+		$this->assertFalse( $row['is_valid'] );
+		$this->assertSame( 'Manifest missing: core', $row['value_export'] );
+		$this->assertStringContainsString( 'Reinstall Gravity PDF.', $row['validation_message'] );
 	}
 
 	public function test_the_font_rows_can_be_linked_to() {

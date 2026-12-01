@@ -398,7 +398,12 @@ table.gfpdf-report-folded tbody { display: none; }';
 	};
 
 	var openAtHash = function () {
-		var target = location.hash.length > 1 ? document.getElementById( decodeURIComponent( location.hash.slice( 1 ) ) ) : null;
+		var id = location.hash.slice( 1 );
+		try {
+			id = decodeURIComponent( id );
+		} catch ( e ) {}
+
+		var target = id !== '' ? document.getElementById( id ) : null;
 		var table  = target ? target.closest( 'table.gfpdf-report-folded' ) : null;
 
 		if ( table ) {
@@ -445,10 +450,18 @@ table.gfpdf-report-folded tbody { display: none; }';
 			$label = sprintf( __( '%1$d of %2$d checks passed', 'gravity-pdf' ), count( $passed ), $total );
 		}
 
+		/* The passed rows aren't shown, so the summary row carries their anchors for links to them */
+		$anchors = '';
+		foreach ( $passed as $row ) {
+			if ( preg_match( '#<span id="([^"]+)"#', (string) ( $row['label'] ?? '' ), $match ) ) {
+				$anchors .= sprintf( '<span id="%s" style="scroll-margin-top: 50px"></span>', esc_attr( $match[1] ) );
+			}
+		}
+
 		$first = $passed[0];
 		$rows  = [
 			[
-				'label'        => esc_html( $label ),
+				'label'        => $anchors . esc_html( $label ),
 				'label_export' => $first['label_export'] ?? wp_strip_all_tags( $first['label'] ),
 				'value'        => count( $passed ) < $total ? esc_html__( 'Nothing else needs your attention.', 'gravity-pdf' ) : esc_html__( 'Nothing needs your attention.', 'gravity-pdf' ),
 				'value_export' => $first['value_export'] ?? $first['value'],
