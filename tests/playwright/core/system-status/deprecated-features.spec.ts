@@ -121,7 +121,7 @@ test.describe('Deprecated Features', () => {
 			new RegExp(`subview=PDF&id=${formId}$`)
 		);
 
-		// Both hook shapes the map names are reported in the one row, a line each: a v3-shaped alias and a `gfpdf_legacy_` one
+		// Both hook shapes share one row, a line each: a v3-shaped alias and a `gfpdf_legacy_` one
 		const hooks = feature('Removed hooks');
 
 		await expect(hooks).toContainText('gfpdf_rtl has 1 listener');

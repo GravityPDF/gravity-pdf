@@ -61,7 +61,7 @@ test.describe('Core Fonts', () => {
 			'Off, by custom code (gfpdf_auto_install_fonts filter)'
 		);
 
-		// The bundled fonts and the core ones mPDF loads only when they have the characters, listed in the copied report only
+		// The bundled and fallback fonts, listed in the copied report only
 		await expect(page.locator('#gform-system-report-text')).toContainText(
 			'Substitution Fonts: arimo, gfpdf-dejavu-symbols, dejavusanscondensed, freesans, garuda, khmeros, padaukbook, kaputaunicode, abyssinicasil, sun-exta'
 		);

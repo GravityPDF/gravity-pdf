@@ -233,7 +233,7 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
-	 * A short fix for a failing check, with a link to the guide, kept on one line, when there is one
+	 * A failing check's escaped fix, with an optional guide link that won't wrap
 	 *
 	 * @since 6.19.0
 	 */
@@ -278,7 +278,7 @@ class View_System_Report extends Helper_Abstract_View {
 	/**
 	 * The rows of the checks that failed, each with its ✘ and fix on a line of their own below the value
 	 *
-	 * @param array[] $failed The rows of the checks that failed
+	 * @param array[] $failed
 	 *
 	 * @since 6.19.0
 	 */
@@ -287,7 +287,7 @@ class View_System_Report extends Helper_Abstract_View {
 			$shows_fix = ( $row['is_valid'] ?? null ) === false && ! empty( $row['validation_message'] );
 			$value     = $row['value'] ?? null;
 
-			/* Gravity Forms puts the ✘ and fix straight after the value, so they'd share its last line unless a break or block ends it */
+			/* Gravity Forms appends the ✘ and fix to the value, so end it on a break unless it already ends on one */
 			if ( ! $shows_fix || ! is_string( $value ) || $value === '' || preg_match( '#(<[bh]r\s*/?>|</(p|div|ul|ol)>)\s*$#i', $value ) ) {
 				continue;
 			}
@@ -300,7 +300,7 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
-	 * A row's Site Health status: `good`, `critical`, or `recommended` for an improvement or an add-on row with no verdict
+	 * A row's Site Health status: `good`, `critical`, or `recommended` (improvements and add-on rows with no verdict)
 	 *
 	 * @since 6.19.0
 	 */
@@ -425,8 +425,7 @@ table.gfpdf-report-folded tbody { display: none; }';
 	}
 
 	/**
-	 * One row on screen listing the checks that passed, which copies as the first of them. The others copy on lines of
-	 * their own.
+	 * The passed checks as one row on screen, while the copied report still lists each
 	 *
 	 * @param array[] $passed The rows of the checks that passed
 	 * @param int     $total  How many checks there are
@@ -649,14 +648,9 @@ table.gfpdf-report-folded tbody { display: none; }';
 	public function get_deprecated_feature_report_item( string $key, array $signal ): array {
 		$feature      = $this->get_deprecated_feature( $key, $signal );
 		$registration = Deprecation::get_feature( $key );
-		$group        = static::get_deprecated_groups()[ $registration['group'] ]['label'] ?? '';
-
-		/* translators: 1: The feature's name, 2: Its group, e.g. "Unsupported" */
-		$label = sprintf( __( '%1$s (%2$s)', 'gravity-pdf' ), $feature['label'], $group );
-
-		$removed = $registration['group'] === Deprecation::GROUP_UNSUPPORTED;
-		$unused  = ( $feature['in_use'] ?? true ) === false;
-		$fix     = $registration['report']['fix'] ?? ( $removed
+		$removed      = $registration['group'] === Deprecation::GROUP_UNSUPPORTED;
+		$unused       = ( $feature['in_use'] ?? true ) === false;
+		$fix          = $registration['report']['fix'] ?? ( $removed
 			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
 			? __( 'Your site uses something removed in Gravity PDF %s, so some PDFs may not work. Ask your developer to update it.', 'gravity-pdf' )
 			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
@@ -665,10 +659,12 @@ table.gfpdf-report-folded tbody { display: none; }';
 		/* The screen names the feature plainly, and the copied report by its name and group */
 		$row = [
 			'label'        => esc_html( $registration['report']['label'] ?? $feature['label'] ),
-			'label_export' => $label,
-		] + $this->get_deprecated_feature_values( $feature, '<br>' );
+			'label_export' => $this->get_group_export_label( $feature['label'], $registration['group'] ),
+			'value'        => implode( '<br>', $feature['html'] ?? array_map( 'esc_html', $feature['lines'] ) ),
+			'value_export' => implode( ', ', $feature['lines'] ),
+		];
 
-		/* Removed functionality nothing uses stops no PDFs, so it can wait */
+		/* Deprecated, or removed but unused, breaks no PDFs, so it's a recommendation rather than critical */
 		return $this->get_check( $row, $this->get_fix( sprintf( $fix, $registration['removed_in'] ), $feature['url'], __( 'How to upgrade', 'gravity-pdf' ) ), ! $removed || $unused );
 	}
 
@@ -691,10 +687,7 @@ table.gfpdf-report-folded tbody { display: none; }';
 		$lines  = [];
 		$export = [];
 		foreach ( $signals as $key => $hooks ) {
-			foreach ( $hooks as $name => $count ) {
-				/* translators: 1: Hook name, 2: Number of callbacks attached to it */
-				$line = sprintf( _n( '%1$s has %2$d listener', '%1$s has %2$d listeners', $count, 'gravity-pdf' ), $name, $count );
-
+			foreach ( $this->get_deprecated_filter_feature( $hooks )['lines'] as $line ) {
 				/* Hooks going in different releases each say which is theirs */
 				if ( count( $versions ) > 1 ) {
 					/* translators: %s: The Gravity PDF version, e.g. "8.0" */
@@ -709,12 +702,9 @@ table.gfpdf-report-folded tbody { display: none; }';
 		$group   = reset( $features )['group'];
 		$removed = $group === Deprecation::GROUP_UNSUPPORTED;
 
-		/* translators: 1: The feature's name, 2: Its group, e.g. "Unsupported" */
-		$label = sprintf( __( '%1$s (%2$s)', 'gravity-pdf' ), __( 'Actions and Filters', 'gravity-pdf' ), static::get_deprecated_groups()[ $group ]['label'] ?? '' );
-
 		$row = [
 			'label'        => $removed ? esc_html__( 'Removed hooks', 'gravity-pdf' ) : esc_html__( 'Deprecated hooks', 'gravity-pdf' ),
-			'label_export' => $label,
+			'label_export' => $this->get_group_export_label( __( 'Actions and Filters', 'gravity-pdf' ), $group ),
 			'value'        => implode( '<br>', $lines ),
 			'value_export' => implode( ', ', $export ),
 		];
@@ -726,6 +716,16 @@ table.gfpdf-report-folded tbody { display: none; }';
 			: __( 'Some custom code on your site will stop working from Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' );
 
 		return $this->get_check( $row, esc_html( sprintf( $fix, $versions[0] ) ), ! $removed );
+	}
+
+	/**
+	 * A deprecated feature's name and group, as the copied report labels it
+	 *
+	 * @since 6.19.0
+	 */
+	protected function get_group_export_label( string $name, string $group ): string {
+		/* translators: 1: The feature's name, 2: Its group, e.g. "Unsupported" */
+		return sprintf( __( '%1$s (%2$s)', 'gravity-pdf' ), $name, static::get_deprecated_groups()[ $group ]['label'] ?? '' );
 	}
 
 	/**
@@ -746,17 +746,16 @@ table.gfpdf-report-folded tbody { display: none; }';
 	/**
 	 * Assemble the display and export values a surface shows for a detected feature
 	 *
-	 * @param array  $feature   The feature, from self::get_deprecated_feature()
-	 * @param string $separator What the displayed detections are joined with
+	 * @param array $feature The feature, from self::get_deprecated_feature()
 	 *
 	 * @since 6.17.0
-	 * @since 6.19.0 Takes the separator rather than the detections, which are always the feature's own
+	 * @since 6.19.0 Lists the feature's own detections, rather than taking them
 	 */
-	protected function get_deprecated_feature_values( array $feature, string $separator = ', ' ): array {
+	protected function get_deprecated_feature_values( array $feature ): array {
 		return [
 			'label'                     => esc_html( $feature['label'] ),
 			'label_export'              => $feature['label'],
-			'value'                     => implode( $separator, $feature['html'] ?? array_map( 'esc_html', $feature['lines'] ) ),
+			'value'                     => implode( ', ', $feature['html'] ?? array_map( 'esc_html', $feature['lines'] ) ),
 			'value_export'              => implode( ', ', $feature['lines'] ),
 			'validation_message'        => $this->get_removal_message( $feature['notice'], $feature['url'] ),
 			'validation_message_export' => $feature['notice'] . ' ' . $feature['url'],

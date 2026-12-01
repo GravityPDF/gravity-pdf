@@ -226,11 +226,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		return [
 			[
 				/* Gravity Forms echoes the title unescaped into an `h3`, which is the only way to anchor our section */
-				'title'        => sprintf(
-					'<span id="%s" style="scroll-margin-top: 50px">%s</span>',
-					self::SECTION_ANCHOR,
-					esc_html__( 'Gravity PDF Environment', 'gravity-pdf' )
-				),
+				'title'        => $this->get_anchored_label( self::SECTION_ANCHOR, esc_html__( 'Gravity PDF Environment', 'gravity-pdf' ) ),
 				'title_export' => 'Gravity PDF Environment',
 				'tables'       => [
 					[
@@ -384,14 +380,11 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$view    = $this->getController()->view;
 		$health  = $this->get_core_font_health();
 		$failed  = $this->get_font_downloader()->get_failed_files();
-		$missing = [];
+		$blocked = $health['blocker'] !== null;
+		$missing = $blocked ? array_values( array_diff( $health['missing'], array_keys( $failed ) ) ) : [];
 		$value   = [];
 		$export  = [];
 		$fix     = '';
-
-		if ( $health['blocker'] !== null ) {
-			$missing = array_values( array_diff( $health['missing'], array_keys( $failed ) ) );
-		}
 
 		if ( $failed !== [] ) {
 			$gave_up = [];
@@ -402,7 +395,6 @@ class Model_System_Report extends Helper_Abstract_Model {
 			/* translators: %d: How many font files */
 			$value[]  = esc_html( sprintf( __( '%d failed:', 'gravity-pdf' ), count( $failed ) ) ) . '<br>' . $view->get_code_lines( array_keys( $failed ) );
 			$export[] = count( $failed ) . ' failed: ' . implode( ', ', $gave_up );
-			$fix      = __( "Some characters may not show in PDFs, as a font didn't download.", 'gravity-pdf' );
 		}
 
 		if ( $missing !== [] ) {
@@ -411,13 +403,17 @@ class Model_System_Report extends Helper_Abstract_Model {
 			$export[] = count( $missing ) . ' missing: ' . implode( ', ', $missing );
 		}
 
-		if ( $health['blocker'] !== null ) {
-			$fix = $failed !== []
-				? __( "Some characters may not show in PDFs, as a font didn't download and custom code stops fonts downloading. Ask your developer to allow it.", 'gravity-pdf' )
-				: __( 'Some characters may not show in PDFs, as custom code stops fonts downloading. Ask your developer to allow it.', 'gravity-pdf' );
-
+		if ( $blocked ) {
 			/* translators: %s: The GPDF_AUTO_INSTALL_FONTS constant or the gfpdf_auto_install_fonts filter */
 			$value[] = esc_html( sprintf( __( 'Turned off by the %s', 'gravity-pdf' ), $health['blocker'] ) );
+		}
+
+		if ( $failed !== [] && $blocked ) {
+			$fix = __( "Some characters may not show in PDFs, as a font didn't download and custom code stops fonts downloading. Ask your developer to allow it.", 'gravity-pdf' );
+		} elseif ( $failed !== [] ) {
+			$fix = __( "Some characters may not show in PDFs, as a font didn't download.", 'gravity-pdf' );
+		} elseif ( $blocked ) {
+			$fix = __( 'Some characters may not show in PDFs, as custom code stops fonts downloading. Ask your developer to allow it.', 'gravity-pdf' );
 		}
 
 		if ( $fix !== '' ) {
@@ -431,7 +427,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 			'value_export' => $export !== [] ? implode( '; ', $export ) : 'None failed',
 		];
 
-		/* A font that gave up costs PDFs their text now; one missing while custom code stops downloads was a choice */
+		/* A failed download is critical; a file missing only because custom code blocks downloads is a recommendation */
 		return $view->get_check( $row, $fix, $failed === [] );
 	}
 
@@ -459,7 +455,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 			'label'        => $this->get_anchored_label( self::FONT_DOWNLOADS_ANCHOR, esc_html__( 'Font Installer', 'gravity-pdf' ) ),
 			'label_export' => 'Font Installer',
 			'value'        => esc_html( $value ),
-			'value_export' => $downloader->get_auto_install_status(),
+			'value_export' => $state === 'On' ? 'On' : sprintf( '%s (%s)', $state, $downloader->get_auto_install_source() ),
 		];
 
 		return $this->mark_default( $row, $state === 'On' );
@@ -567,7 +563,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$items = $this->apply_deprecated_report_items_filter( $items );
 		$items = apply_filters( 'gfpdf_system_status_report_sections', $items );
 
-		/* Built after the filters: an add-on only finds this row while a core template is outdated, and its templates share the check */
+		/* After the filters, so an add-on's templates in this row share the check */
 		$items['directories']['outdated_templates'] = $this->get_outdated_templates( $items['directories']['outdated_templates'] ?? [] );
 
 		return $items;
@@ -616,10 +612,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 	 * @since 6.19.0
 	 */
 	protected function get_global_items( array $defaults ): array {
-		$view       = $this->getController()->view;
-		$action     = $this->options->get_option( 'default_action', 'View' ) === 'Download' ? 'Download' : 'View';
-		$background = $this->is_on( $this->options->get_option( 'background_processing', 'No' ) );
-		$debug      = $this->is_on( $this->options->get_option( 'debug_mode', 'No' ) );
+		$action = $this->options->get_option( 'default_action', 'View' ) === 'Download' ? 'Download' : 'View';
 
 		$entry_view = [
 			'label'        => esc_html__( 'Entry View', 'gravity-pdf' ),
@@ -628,25 +621,31 @@ class Model_System_Report extends Helper_Abstract_Model {
 			'value_export' => $action,
 		];
 
-		$background_processing = [
-			'label'        => esc_html__( 'Background Processing', 'gravity-pdf' ),
-			'label_export' => 'Background Processing',
-			'value'        => $view->get_on_off( $background ),
-			'value_export' => $background ? 'On' : 'Off',
-		];
-
-		$debug_mode = [
-			'label'        => esc_html__( 'Debug Mode', 'gravity-pdf' ),
-			'label_export' => 'Debug Mode',
-			'value'        => $view->get_on_off( $debug ),
-			'value_export' => $debug ? 'On' : 'Off',
-		];
-
 		return [
 			'pdf_entry_list_action'         => $this->mark_default( $entry_view, $action === ( $defaults['default_action'] ?? null ) ),
-			'background_processing_enabled' => $this->mark_default( $background_processing, $background === $this->is_on( $defaults['background_processing'] ?? null ) ),
-			'debug_mode_enabled'            => $this->mark_default( $debug_mode, $debug === $this->is_on( $defaults['debug_mode'] ?? null ) ),
+			'background_processing_enabled' => $this->get_toggle_row( esc_html__( 'Background Processing', 'gravity-pdf' ), 'Background Processing', 'background_processing', $defaults ),
+			'debug_mode_enabled'            => $this->get_toggle_row( esc_html__( 'Debug Mode', 'gravity-pdf' ), 'Debug Mode', 'debug_mode', $defaults ),
 		];
+	}
+
+	/**
+	 * A Yes/No setting's row, shown as On or Off
+	 *
+	 * @param array $defaults Each setting's default, by ID
+	 *
+	 * @since 6.19.0
+	 */
+	protected function get_toggle_row( string $label, string $label_export, string $option, array $defaults ): array {
+		$on = $this->is_on( $this->options->get_option( $option, 'No' ) );
+
+		$row = [
+			'label'        => $label,
+			'label_export' => $label_export,
+			'value'        => $this->getController()->view->get_on_off( $on ),
+			'value_export' => $on ? 'On' : 'Off',
+		];
+
+		return $this->mark_default( $row, $on === $this->is_on( $defaults[ $option ] ?? null ) );
 	}
 
 	/**
@@ -824,7 +823,6 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$hooks = [];
 
 		foreach ( $signals as $key => $signal ) {
-			/* Another round of hook deprecations adds lines to this row, not rows to the report */
 			if ( Deprecation::is_hook_only( Deprecation::get_feature( $key ) ) ) {
 				$hooks[ $key ] = $signal;
 				continue;
@@ -882,13 +880,13 @@ class Model_System_Report extends Helper_Abstract_Model {
 		if ( $memory !== -1 ) {
 			$row['value']        = $memory . 'MB';
 			$row['value_export'] = $memory . 'MB';
-		}
 
-		if ( $memory !== -1 && $memory < 128 ) {
-			$fix = $view->get_fix( __( 'Large PDFs may fail. Ask your web host to raise the memory limit to at least 128MB.', 'gravity-pdf' ), 'https://docs.gravitypdf.com/users/increasing-memory-limit', __( 'How to increase it', 'gravity-pdf' ) );
+			if ( $memory < 128 ) {
+				$fix = $view->get_fix( __( 'Large PDFs may fail. Ask your web host to raise the memory limit to at least 128MB.', 'gravity-pdf' ), 'https://docs.gravitypdf.com/users/increasing-memory-limit', __( 'How to increase it', 'gravity-pdf' ) );
 
-			/* translators: %s: The memory limit, e.g. "64MB" */
-			$row['value'] = esc_html( sprintf( __( 'Currently %s', 'gravity-pdf' ), $row['value'] ) );
+				/* translators: %s: The memory limit, e.g. "64MB" */
+				$row['value'] = esc_html( sprintf( __( 'Currently %s', 'gravity-pdf' ), $row['value'] ) );
+			}
 		}
 
 		return $view->get_check( $row, $fix, true );
@@ -943,23 +941,22 @@ class Model_System_Report extends Helper_Abstract_Model {
 	 * @since 6.19.0
 	 */
 	protected function get_folders(): array {
-		$base    = trailingslashit( wp_normalize_path( $this->templates->get_template_path() ) );
-		$root    = trailingslashit( wp_normalize_path( $this->data->template_location ) );
+		$base = trailingslashit( wp_normalize_path( $this->templates->get_template_path() ) );
+		$root = trailingslashit( wp_normalize_path( $this->data->template_location ) );
+		/* Export name => [ label, path, default path inside the PDF Working Directory ] */
 		$folders = [
-			'Fonts'     => $this->data->template_font_location,
-			'Temporary' => $this->data->template_tmp_location,
-			'mPDF'      => $this->misc->get_mpdf_cache_location(),
-		];
-		$names   = [
-			'Fonts'     => __( 'Fonts', 'gravity-pdf' ),
-			'Temporary' => __( 'Temporary', 'gravity-pdf' ),
-			'mPDF'      => 'mPDF',
+			'Fonts'     => [ __( 'Fonts', 'gravity-pdf' ), $this->data->template_font_location, 'fonts/' ],
+			'Temporary' => [ __( 'Temporary', 'gravity-pdf' ), $this->data->template_tmp_location, 'tmp/' ],
+			'mPDF'      => [ 'mPDF', $this->misc->get_mpdf_cache_location(), 'tmp/mpdf/' ],
 		];
 
-		$relative = true;
-		foreach ( $folders as $name => $folder ) {
-			$folders[ $name ] = trailingslashit( wp_normalize_path( $folder ) );
-			$relative         = $relative && strpos( $folders[ $name ], $base ) === 0;
+		$relative   = true;
+		$is_default = true;
+		foreach ( $folders as $name => [ , $folder, $default ] ) {
+			$folder              = trailingslashit( wp_normalize_path( $folder ) );
+			$folders[ $name ][1] = $folder;
+			$relative            = $relative && strpos( $folder, $base ) === 0;
+			$is_default          = $is_default && $folder === $root . $default;
 		}
 
 		$value  = [];
@@ -968,9 +965,9 @@ class Model_System_Report extends Helper_Abstract_Model {
 			$value[] = esc_html__( 'Relative to the PDF Working Directory:', 'gravity-pdf' );
 		}
 
-		foreach ( $folders as $name => $folder ) {
+		foreach ( $folders as $name => [ $label, $folder ] ) {
 			$shown    = $relative ? substr( $folder, strlen( $base ) ) : $folder;
-			$value[]  = esc_html( $names[ $name ] ) . ': <code>' . esc_html( $shown ) . '</code>';
+			$value[]  = esc_html( $label ) . ': <code>' . esc_html( $shown ) . '</code>';
 			$export[] = $name . ': ' . $shown;
 		}
 
@@ -979,13 +976,6 @@ class Model_System_Report extends Helper_Abstract_Model {
 			'label_export' => 'Folders',
 			'value'        => implode( '<br>', $value ),
 			'value_export' => implode( ', ', $export ),
-		];
-
-		/* Unchanged while none of the folder filters moved them */
-		$is_default = $folders === [
-			'Fonts'     => $root . 'fonts/',
-			'Temporary' => $root . 'tmp/',
-			'mPDF'      => $root . 'tmp/mpdf/',
 		];
 
 		return $this->mark_default( $row, $is_default );
@@ -1171,7 +1161,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		if ( $value !== '' ) {
 			$row['value'] = $value;
 
-			/* The copied report keeps an add-on's lines as they were, less its own ✘ now Gravity Forms adds one */
+			/* Strip an add-on's own ✘ from the copied report, as Gravity Forms adds one */
 			$row['value_export'] = (string) preg_replace( '/[ \t]*(&#10008;|✘)/u', '', (string) ( $lines['value_export'] ?? wp_strip_all_tags( $value ) ) );
 
 			$fix = $view->get_fix( __( 'Older versions may miss recent fixes. Ask your developer to update them.', 'gravity-pdf' ), 'https://docs.gravitypdf.com/developers/template-hierarchy', __( 'How to update', 'gravity-pdf' ) );
@@ -1249,8 +1239,6 @@ class Model_System_Report extends Helper_Abstract_Model {
 	 * @since 6.19.0
 	 */
 	protected function is_same_list( array $a, array $b ): bool {
-		$a = array_values( $a );
-		$b = array_values( $b );
 		sort( $a );
 		sort( $b );
 

@@ -311,7 +311,7 @@ class Model_Font_Downloader extends Helper_Abstract_Model {
 	}
 
 	/**
-	 * Whether the manifest's files may be downloaded, whichever are missing: On, Off or Partly off
+	 * Whether the manifest's font files may be downloaded: On, Off or Partly off
 	 *
 	 * @since 6.19.0
 	 */

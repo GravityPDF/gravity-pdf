@@ -400,7 +400,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertArrayHasKey( Deprecation::GROUP_UNSUPPORTED, $named );
 		$this->assertArrayHasKey( 'directories', $named );
 
-		/* And the feature is still in the report */
+		/* The feature stays in the report */
 		$this->assertContains( 'Legacy Templates (Unsupported)', array_column( $system_report[0]['tables'][0]['items'], 'label_export' ) );
 
 		$this->delete_legacy_templates( $path );
@@ -530,7 +530,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertArrayHasKey( 'legacy_templates', $items );
 		$this->assertStringContainsString( 'my-legacy-template.php', $items['legacy_templates']['value_export'] );
 
-		/* No form uses it, so it stops no PDFs and can wait */
+		/* Unused, so recommended rather than critical */
 		$this->assertSame( 'recommended', $items['legacy_templates']['status'] );
 		$this->assertStringContainsString( 'Ask your developer to upgrade or delete them.', $items['legacy_templates']['value'] );
 		$this->assertStringEndsWith( ' ⚠', $items['legacy_templates']['value_export'] );
