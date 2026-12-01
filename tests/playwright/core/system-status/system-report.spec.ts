@@ -59,27 +59,27 @@ test.describe('System Report', () => {
 		await admin.visitAdminPage('admin.php', 'page=gf_system_status');
 
 		const fold = details(page).locator('caption').getByRole('button');
-		const installer = details(page).getByRole('row', {
-			name: /^Font Installer/,
+		const downloads = details(page).getByRole('row', {
+			name: /^Font Downloads/,
 		});
 
 		await expect(fold).toHaveText('Show');
 		await expect(fold).toHaveAttribute('aria-expanded', 'false');
-		await expect(installer).toBeHidden();
+		await expect(downloads).toBeHidden();
 
 		await fold.click();
 
 		await expect(fold).toHaveText('Hide');
 		await expect(fold).toHaveAttribute('aria-expanded', 'true');
-		await expect(installer).toBeVisible();
+		await expect(downloads).toBeVisible();
 
 		await fold.click();
 
-		await expect(installer).toBeHidden();
+		await expect(downloads).toBeHidden();
 
 		// Folding only hides the rows on screen; the copied report keeps them
 		await expect(page.locator('#gform-system-report-text')).toContainText(
-			'Font Installer:'
+			'Font Downloads:'
 		);
 	});
 
@@ -90,7 +90,7 @@ test.describe('System Report', () => {
 		page: Page;
 		admin: Admin;
 	}) => {
-		// The Font Installer row's anchor, which the Site Health font test links to
+		// The Font Downloads row's anchor, which the Site Health font test links to
 		await admin.visitAdminPage(
 			'admin.php',
 			'page=gf_system_status#gfpdf-core-font-downloads'
@@ -100,7 +100,7 @@ test.describe('System Report', () => {
 			details(page).locator('caption').getByRole('button')
 		).toHaveText('Hide');
 		await expect(
-			details(page).getByRole('row', { name: /^Font Installer/ })
+			details(page).getByRole('row', { name: /^Font Downloads/ })
 		).toBeInViewport();
 	});
 });

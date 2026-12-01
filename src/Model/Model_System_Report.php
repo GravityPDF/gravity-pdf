@@ -402,8 +402,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		}
 
 		if ( $unlisted !== [] ) {
-			/* translators: %s: The font sources, e.g. "core" */
-			$value[]  = esc_html( sprintf( __( 'Font list missing: %s', 'gravity-pdf' ), implode( ', ', $unlisted ) ) );
+			$value[]  = esc_html__( "Gravity PDF's font list is missing", 'gravity-pdf' );
 			$export[] = 'Manifest missing: ' . implode( ', ', $unlisted );
 		}
 
@@ -414,13 +413,13 @@ class Model_System_Report extends Helper_Abstract_Model {
 			}
 
 			/* translators: %d: How many font files */
-			$value[]  = esc_html( sprintf( __( '%d failed:', 'gravity-pdf' ), count( $failed ) ) ) . '<br>' . $view->get_code_lines( array_keys( $failed ) );
+			$value[]  = esc_html( sprintf( _n( '%d font file failed:', '%d font files failed:', count( $failed ), 'gravity-pdf' ), count( $failed ) ) ) . '<br>' . $view->get_code_lines( array_keys( $failed ) );
 			$export[] = count( $failed ) . ' failed: ' . implode( ', ', $gave_up );
 		}
 
 		if ( $missing !== [] ) {
 			/* translators: %d: How many font files */
-			$value[]  = esc_html( sprintf( __( '%d missing:', 'gravity-pdf' ), count( $missing ) ) ) . '<br>' . $view->get_code_lines( $missing );
+			$value[]  = esc_html( sprintf( _n( '%d font file missing:', '%d font files missing:', count( $missing ), 'gravity-pdf' ), count( $missing ) ) ) . '<br>' . $view->get_code_lines( $missing );
 			$export[] = count( $missing ) . ' missing: ' . implode( ', ', $missing );
 		}
 
@@ -432,11 +431,11 @@ class Model_System_Report extends Helper_Abstract_Model {
 		if ( $unlisted !== [] ) {
 			$fix = __( "Fonts can't be downloaded, as Gravity PDF's list of them is missing. Reinstall Gravity PDF.", 'gravity-pdf' );
 		} elseif ( $failed !== [] && $blocked ) {
-			$fix = __( "Some characters may not show in PDFs, as a font didn't download and custom code stops fonts downloading. Ask your developer to allow it.", 'gravity-pdf' );
+			$fix = __( "Some characters may not show in PDFs, as a font didn't download and custom code is blocking font downloads. Ask your developer to turn font downloads back on.", 'gravity-pdf' );
 		} elseif ( $failed !== [] ) {
 			$fix = __( "Some characters may not show in PDFs, as a font didn't download.", 'gravity-pdf' );
 		} elseif ( $blocked ) {
-			$fix = __( 'Some characters may not show in PDFs, as custom code stops fonts downloading. Ask your developer to allow it.', 'gravity-pdf' );
+			$fix = __( 'Some characters may not show in PDFs, as custom code is blocking font downloads. Ask your developer to turn font downloads back on.', 'gravity-pdf' );
 		}
 
 		if ( $fix !== '' ) {
@@ -445,7 +444,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 
 		$row = [
 			'label'        => $this->get_anchored_label( self::FONTS_FAILED_ANCHOR, esc_html__( 'Fonts', 'gravity-pdf' ) ),
-			'label_export' => 'Core Fonts',
+			'label_export' => 'Fonts',
 			'value'        => $value !== [] ? implode( '<br>', $value ) : esc_html__( 'None failed', 'gravity-pdf' ),
 			'value_export' => $export !== [] ? implode( '; ', $export ) : 'None failed',
 		];
@@ -455,7 +454,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 	}
 
 	/**
-	 * Whether core fonts may be downloaded, and what turned them off
+	 * Whether fonts may be downloaded, and what turned them off
 	 *
 	 * @since 6.19.0
 	 */
@@ -469,14 +468,14 @@ class Model_System_Report extends Helper_Abstract_Model {
 				/* translators: %s: The GPDF_AUTO_INSTALL_FONTS constant or the gfpdf_auto_install_fonts filter */
 				? __( 'Off, by custom code (%s)', 'gravity-pdf' )
 				/* translators: %s: The gfpdf_auto_install_fonts filter */
-				: __( 'Partly off, by custom code (%s)', 'gravity-pdf' );
+				: __( 'Off for some fonts, by custom code (%s)', 'gravity-pdf' );
 
 			$value = sprintf( $value, $downloader->get_auto_install_source() );
 		}
 
 		$row = [
-			'label'        => $this->get_anchored_label( self::FONT_DOWNLOADS_ANCHOR, esc_html__( 'Font Installer', 'gravity-pdf' ) ),
-			'label_export' => 'Font Installer',
+			'label'        => $this->get_anchored_label( self::FONT_DOWNLOADS_ANCHOR, esc_html__( 'Font Downloads', 'gravity-pdf' ) ),
+			'label_export' => 'Font Downloads',
 			'value'        => esc_html( $value ),
 			'value_export' => $state === 'On' ? 'On' : sprintf( '%s (%s)', $state, $downloader->get_auto_install_source() ),
 		];
@@ -725,7 +724,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 
 		if ( $enabled ) {
 			/* translators: %s: How long a PDF is cached for, e.g. "12 hours" */
-			$pdf_cache['value']        = esc_html( sprintf( __( 'On, %s', 'gravity-pdf' ), human_time_diff( 0, $ttl ) ) );
+			$pdf_cache['value']        = esc_html( sprintf( __( 'On, kept for %s', 'gravity-pdf' ), human_time_diff( 0, $ttl ) ) );
 			$pdf_cache['value_export'] = 'On, ' . $this->get_count( $hours, 'hour' );
 		}
 
@@ -750,7 +749,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$fix   = '';
 
 		$row = [
-			'label'        => esc_html__( 'Clearing old PDFs', 'gravity-pdf' ),
+			'label'        => esc_html__( 'Clearing Old PDFs', 'gravity-pdf' ),
 			'label_export' => 'PDF Cache Cleanup',
 			'value'        => esc_html__( 'Never run', 'gravity-pdf' ),
 			'value_export' => 'Never run',
@@ -773,7 +772,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		}
 
 		if ( $this->is_cache_cleanup_stalled() ) {
-			$fix = $view->get_fix( __( "Expired PDFs are using up disk space, as WordPress's scheduled tasks aren't running. Ask your web host to check them.", 'gravity-pdf' ) );
+			$fix = $view->get_fix( __( "Expired PDFs are using up disk space because WP-Cron isn't running. Ask your web host to check that WP-Cron runs on this site.", 'gravity-pdf' ) );
 		}
 
 		return $view->get_check( $row, $fix, true );
@@ -901,13 +900,14 @@ class Model_System_Report extends Helper_Abstract_Model {
 		];
 
 		if ( $memory !== -1 ) {
-			$row['value']        = $memory . 'MB';
+			/* translators: %d: The memory limit in megabytes */
+			$row['value']        = esc_html( sprintf( __( '%d MB', 'gravity-pdf' ), $memory ) );
 			$row['value_export'] = $memory . 'MB';
 
 			if ( $memory < 128 ) {
-				$fix = $view->get_fix( __( 'Large PDFs may fail. Ask your web host to raise the memory limit to at least 128MB.', 'gravity-pdf' ), 'https://docs.gravitypdf.com/users/increasing-memory-limit', __( 'How to increase it', 'gravity-pdf' ) );
+				$fix = $view->get_fix( __( 'Large PDFs may fail. Ask your web host to raise the memory limit to at least 128 MB.', 'gravity-pdf' ), 'https://docs.gravitypdf.com/users/increasing-memory-limit', __( 'How to increase it', 'gravity-pdf' ) );
 
-				/* translators: %s: The memory limit, e.g. "64MB" */
+				/* translators: %s: The memory limit, e.g. "64 MB" */
 				$row['value'] = esc_html( sprintf( __( 'Currently %s', 'gravity-pdf' ), $row['value'] ) );
 			}
 		}
@@ -932,7 +932,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		];
 
 		if ( ! $enabled ) {
-			$fix          = $view->get_fix( __( 'Some may be missing. Ask your web host to turn on allow_url_fopen.', 'gravity-pdf' ) );
+			$fix          = $view->get_fix( __( 'Some images may be missing from your PDFs. Ask your web host to turn on allow_url_fopen.', 'gravity-pdf' ) );
 			$row['value'] = '';
 		}
 
@@ -969,7 +969,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		/* Export name => [ label, path, default path inside the PDF Working Directory ] */
 		$folders = [
 			'Fonts'     => [ __( 'Fonts', 'gravity-pdf' ), $this->data->template_font_location, 'fonts/' ],
-			'Temporary' => [ __( 'Temporary', 'gravity-pdf' ), $this->data->template_tmp_location, 'tmp/' ],
+			'Temporary' => [ __( 'Temporary Files', 'gravity-pdf' ), $this->data->template_tmp_location, 'tmp/' ],
 			'mPDF'      => [ 'mPDF', $this->data->mpdf_tmp_location, 'tmp/' ],
 		];
 
@@ -1016,9 +1016,9 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$fix       = '';
 
 		$row = [
-			'label'        => esc_html__( 'PDF privacy', 'gravity-pdf' ),
+			'label'        => esc_html__( 'PDF Privacy', 'gravity-pdf' ),
 			'label_export' => 'Temporary Folder Protected',
-			'value'        => $protected ? esc_html__( 'Yes', 'gravity-pdf' ) : esc_html__( 'No', 'gravity-pdf' ),
+			'value'        => $protected ? esc_html__( 'Protected', 'gravity-pdf' ) : esc_html__( 'Public', 'gravity-pdf' ),
 			'value_export' => $protected ? 'Yes' : 'No',
 		];
 
@@ -1150,7 +1150,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 
 		foreach ( $outdated as $file => $versions ) {
 			/* translators: 1: The override's version, 2: The core template's version */
-			$value   .= '<code>' . esc_html( basename( $file ) ) . '</code> ' . esc_html( sprintf( __( '%1$s, current %2$s', 'gravity-pdf' ), $versions[0], $versions[1] ) ) . '<br>';
+			$value   .= '<code>' . esc_html( basename( $file ) ) . '</code> ' . esc_html( sprintf( __( '%1$s (current version %2$s)', 'gravity-pdf' ), $versions[0], $versions[1] ) ) . '<br>';
 			$export[] = sprintf( '%1$s %2$s (current %3$s)', $file, $versions[0], $versions[1] );
 		}
 
@@ -1175,7 +1175,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 		$fix   = '';
 
 		$row = [
-			'label'        => esc_html__( 'Custom PDF designs', 'gravity-pdf' ),
+			'label'        => esc_html__( 'Custom PDF Templates', 'gravity-pdf' ),
 			'label_export' => 'Outdated Templates',
 			'value'        => esc_html__( 'None', 'gravity-pdf' ),
 			'value_export' => 'None',

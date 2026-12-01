@@ -121,17 +121,17 @@ class Controller_System_Report extends Helper_Abstract_Controller {
 		}
 
 		$tests['direct']['gravity_pdf_deprecated_features'] = [
-			'label' => esc_html__( 'Deprecated Gravity PDF functionality', 'gravity-pdf' ),
+			'label' => esc_html__( 'Deprecated Gravity PDF Functionality', 'gravity-pdf' ),
 			'test'  => [ $this, 'deprecated_features_test' ],
 		];
 
 		$tests['direct']['gravity_pdf_cache_cleanup'] = [
-			'label' => esc_html__( 'Gravity PDF cache cleanup', 'gravity-pdf' ),
+			'label' => esc_html__( 'Gravity PDF Cache Cleanup', 'gravity-pdf' ),
 			'test'  => [ $this, 'cache_cleanup_test' ],
 		];
 
 		$tests['direct']['gravity_pdf_core_fonts'] = [
-			'label' => esc_html__( 'Gravity PDF core fonts', 'gravity-pdf' ),
+			'label' => esc_html__( 'Gravity PDF Fonts', 'gravity-pdf' ),
 			'test'  => [ $this, 'core_fonts_test' ],
 		];
 

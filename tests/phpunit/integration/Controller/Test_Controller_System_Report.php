@@ -80,7 +80,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertStringStartsWith( 'Technical details <button type="button" class="button-link gfpdf-report-fold"', $tables[1]['title'] );
 		$this->assertSame( [ 'Gravity PDF - Checks', 'Gravity PDF - Configuration' ], array_column( $tables, 'title_export' ) );
 		$this->assertSame(
-			[ 'PDF Working Directory', 'Folders', 'Font Installer', 'Entry View', 'Background Processing', 'Debug Mode', 'User Restriction', 'Logged Out Timeout', 'PDF Cache', 'PHP Charset / Encoding', 'Substitution Fonts' ],
+			[ 'PDF Working Directory', 'Folders', 'Font Downloads', 'Entry View', 'Background Processing', 'Debug Mode', 'User Restriction', 'Logged Out Timeout', 'PDF Cache', 'PHP Charset / Encoding', 'Substitution Fonts' ],
 			array_column( $tables[1]['items'], 'label_export' )
 		);
 	}
@@ -103,7 +103,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertTrue( $screen[0]['is_valid'] );
 		$this->assertSame( 'Nothing needs your attention.', $screen[0]['value'] );
 		$this->assertSame(
-			[ 'Unsupported Features', 'Deprecated Features', 'PDF Memory Limit', 'allow_url_fopen', 'Folder Permissions', 'Temporary Folder Protected', 'Core Fonts', 'Outdated Templates', 'PDF Cache Cleanup' ],
+			[ 'Unsupported Features', 'Deprecated Features', 'PDF Memory Limit', 'allow_url_fopen', 'Folder Permissions', 'Temporary Folder Protected', 'Fonts', 'Outdated Templates', 'PDF Cache Cleanup' ],
 			array_column( $checks, 'label_export' )
 		);
 		$this->assertSame( [ 'None', 'None' ], array_column( array_slice( $checks, 0, 2 ), 'value_export' ) );
@@ -141,8 +141,8 @@ class Test_Controller_System_Report extends TestCase {
 		$title  = $checks['title'];
 
 		$this->assertSame( 'recommended', $memory['status'] );
-		$this->assertStringContainsString( 'Large PDFs may fail. Ask your web host to raise the memory limit to at least 128MB.', $memory['value'] );
-		$this->assertStringContainsString( '<span class="gfpdf-report-detail">Currently 64MB</span>', $memory['value'] );
+		$this->assertStringContainsString( 'Large PDFs may fail. Ask your web host to raise the memory limit to at least 128 MB.', $memory['value'] );
+		$this->assertStringContainsString( '<span class="gfpdf-report-detail">Currently 64 MB</span>', $memory['value'] );
 		$this->assertSame( '64MB ⚠', $memory['value_export'] );
 		$this->assertSame( 'Checks: 1 recommended improvement', $title );
 	}
@@ -265,7 +265,7 @@ class Test_Controller_System_Report extends TestCase {
 			@unlink( $override_path );
 		}
 
-		$this->assertSame( 'Custom PDF designs', $row['label'] );
+		$this->assertSame( 'Custom PDF Templates', $row['label'] );
 		$this->assertSame( 'recommended', $row['status'] );
 		$this->assertStringContainsString( 'Older versions may miss recent fixes. Ask your developer to update them. <a href=', $row['value'] );
 		$this->assertStringContainsString( '<span class="gfpdf-report-detail"><code>zadani.php</code> 1.5.2', $row['value'] );
@@ -317,7 +317,7 @@ class Test_Controller_System_Report extends TestCase {
 			@unlink( $override_path );
 		}
 
-		$this->assertSame( [ 'Custom PDF designs', 'Outdated GravityView Templates', '9 of 11 checks passed' ], array_map( 'wp_strip_all_tags', array_column( array_slice( $checks, 0, 3 ), 'label' ) ) );
+		$this->assertSame( [ 'Custom PDF Templates', 'Outdated GravityView Templates', '9 of 11 checks passed' ], array_map( 'wp_strip_all_tags', array_column( array_slice( $checks, 0, 3 ), 'label' ) ) );
 		$this->assertMatchesRegularExpression( '#<code>zadani.php</code> [^<]+<br>/gpdf-leo.php version 2.1.0 is out of date.</span>#', $checks[0]['value'] );
 		$this->assertStringContainsString( "\n/gpdf-leo.php", $checks[0]['value_export'] );
 		$this->assertSame( 'An Add-on Row', end( $configuration )['label'] );
@@ -566,7 +566,7 @@ class Test_Controller_System_Report extends TestCase {
 
 		/* Unused, so recommended rather than critical */
 		$this->assertSame( 'recommended', $items['legacy_templates']['status'] );
-		$this->assertStringContainsString( 'Ask your developer to upgrade or delete them.', $items['legacy_templates']['value'] );
+		$this->assertStringContainsString( 'Ask your developer to rebuild or delete them.', $items['legacy_templates']['value'] );
 		$this->assertStringEndsWith( ' ⚠', $items['legacy_templates']['value_export'] );
 
 		$this->delete_legacy_templates( $legacy_path );
@@ -627,7 +627,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'Actions and Filters (Unsupported)', $items['hooks']['label_export'] );
 		$this->assertFalse( $items['hooks']['is_valid'] );
 		$this->assertStringStartsWith( 'Some custom code on your site stopped working in Gravity PDF 7.0. Ask your developer to update it.<br>', $items['hooks']['validation_message'] );
-		$this->assertStringContainsString( 'gfpdfe_pdf_filename has 1 listener · <a href="https://docs.gravitypdf.com/upgrade/deprecated-filters/">How to update</a>', $items['hooks']['validation_message'] );
+		$this->assertStringContainsString( 'gfpdfe_pdf_filename is used by 1 piece of custom code · <a href="https://docs.gravitypdf.com/upgrade/deprecated-filters/">How to update</a>', $items['hooks']['validation_message'] );
 		$this->assertStringContainsString( 'gfpdfe_pdf_filename', $items['hooks']['value_export'] );
 
 		remove_filter( 'gfpdfe_pdf_filename', $callback );
@@ -643,7 +643,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'Deprecated hooks', $items['hooks']['label'] );
 		$this->assertSame( 'Actions and Filters (Deprecated)', $items['hooks']['label_export'] );
 		$this->assertSame( 'recommended', $items['hooks']['status'] );
-		$this->assertSame( 'gfpdf_settings_tools has 1 listener ⚠', $items['hooks']['value_export'] );
+		$this->assertSame( 'gfpdf_settings_tools is used by 1 piece of custom code ⚠', $items['hooks']['value_export'] );
 		$this->assertStringContainsString( 'Some custom code on your site will stop working from Gravity PDF 7.0. Ask your developer to update it.', $items['hooks']['value'] );
 
 		remove_filter( 'gfpdf_settings_tools', '__return_empty_array' );
@@ -885,7 +885,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertFalse( $row['is_valid'] );
 		$this->assertSame( '1 failed: Garuda.ttf (gave up 2026-11-03)', $row['value_export'] );
 		$this->assertStringStartsWith( 'Some characters may not show in PDFs, as a font didn&#039;t download. <a href="https://docs.gravitypdf.com/users/core-pdf-fonts" style="white-space: nowrap">', $row['validation_message'] );
-		$this->assertStringEndsWith( '<span class="gfpdf-report-detail">1 failed:<br><code>Garuda.ttf</code></span>', $row['validation_message'] );
+		$this->assertStringEndsWith( '<span class="gfpdf-report-detail">1 font file failed:<br><code>Garuda.ttf</code></span>', $row['validation_message'] );
 
 		\GPDFAPI::get_mvc_class( 'Model_Actions' )->dismiss_failed_core_fonts();
 
@@ -901,8 +901,8 @@ class Test_Controller_System_Report extends TestCase {
 
 		$this->assertSame( 'recommended', $row['status'] );
 		$this->assertSame( '1 missing: Garuda.ttf ⚠', $row['value_export'] );
-		$this->assertStringContainsString( 'Some characters may not show in PDFs, as custom code stops fonts downloading. Ask your developer to allow it.', $row['value'] );
-		$this->assertStringContainsString( '1 missing:<br><code>Garuda.ttf</code><br>Turned off by the gfpdf_auto_install_fonts filter', $row['value'] );
+		$this->assertStringContainsString( 'Some characters may not show in PDFs, as custom code is blocking font downloads. Ask your developer to turn font downloads back ot.', $row['value'] );
+		$this->assertStringContainsString( '1 font file missing:<br><code>Garuda.ttf</code><br>Turned off by the gfpdf_auto_install_fonts filter', $row['value'] );
 	}
 
 	public function test_core_fonts_and_the_notice_clear_once_the_font_is_on_disk() {
@@ -964,7 +964,7 @@ class Test_Controller_System_Report extends TestCase {
 
 		$row = $this->report_row( 'core_font_downloads' );
 
-		$this->assertSame( 'Font Installer', $row['label_export'] );
+		$this->assertSame( 'Font Downloads', $row['label_export'] );
 		$this->assertSame( 'On', $row['value'] );
 		$this->assertSame( 'On (default)', $row['value_export'] );
 
@@ -1033,7 +1033,7 @@ class Test_Controller_System_Report extends TestCase {
 		$result = $this->run_core_fonts_test();
 
 		$this->assertSame( 'critical', $result['status'] );
-		$this->assertSame( 'Gravity PDF could not download required fonts', $result['label'] );
+		$this->assertSame( 'Gravity PDF could not download fonts your PDFs need', $result['label'] );
 		$this->assertStringContainsString( 'render PDFs. Until the fonts are installed', $result['description'] );
 		$this->assertStringContainsString( 'may not display.</p><p>Fonts that failed to download:</p><ul', $result['description'] );
 		$this->assertStringContainsString( '<code>Garuda.ttf</code></li>', $result['description'] );
@@ -1053,7 +1053,7 @@ class Test_Controller_System_Report extends TestCase {
 		$result = $this->run_core_fonts_test();
 
 		$this->assertSame( 'recommended', $result['status'] );
-		$this->assertSame( 'Some core fonts your PDFs need are missing', $result['label'] );
+		$this->assertSame( 'Some fonts your PDFs need are missing', $result['label'] );
 		$this->assertStringContainsString( 'turned off by <code>gfpdf_auto_install_fonts</code> filter. These fonts are missing:</p><ul', $result['description'] );
 		$this->assertStringContainsString( '<code>Garuda.ttf</code></li>', $result['description'] );
 		$this->assertStringContainsString( 'render PDFs. Until the fonts are installed', $result['description'] );

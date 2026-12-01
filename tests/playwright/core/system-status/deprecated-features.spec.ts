@@ -77,7 +77,7 @@ test.describe('Deprecated Features', () => {
 			`e2e-legacy.php (form ID ${formId})`
 		);
 		await expect(legacyTemplates).toContainText(
-			"PDFs that use these can't be made since Gravity PDF 7.0. Ask your developer to upgrade or delete them."
+			"PDFs that use these templates can't be made since Gravity PDF 7.0. Ask your developer to rebuild or delete them."
 		);
 		await expect(
 			legacyTemplates.getByRole('link', { name: 'How to upgrade' })
@@ -124,9 +124,11 @@ test.describe('Deprecated Features', () => {
 		// Both hook shapes share one row, a line each: a v3-shaped alias and a `gfpdf_legacy_` one
 		const hooks = feature('Removed hooks');
 
-		await expect(hooks).toContainText('gfpdf_rtl has 1 listener');
 		await expect(hooks).toContainText(
-			'gfpdf_legacy_templates has 1 listener'
+			'gfpdf_rtl is used by 1 piece of custom code'
+		);
+		await expect(hooks).toContainText(
+			'gfpdf_legacy_templates is used by 1 piece of custom code'
 		);
 
 		await maskFormIds(page);
@@ -173,7 +175,9 @@ test.describe('Deprecated Features', () => {
 		await expect(panel).toContainText(
 			`Broken link stored on form ID ${formId}`
 		);
-		await expect(panel).toContainText('gfpdf_rtl has 1 listener');
+		await expect(panel).toContainText(
+			'gfpdf_rtl is used by 1 piece of custom code'
+		);
 		await expect(
 			panel.getByRole('link', { name: 'Learn how to upgrade' }).first()
 		).toHaveAttribute('href', /upgrade\/legacy-templates\//);
@@ -217,7 +221,7 @@ test.describe('Deprecated Features', () => {
 
 		// The intro belongs to a list, so it is present only because there is something to introduce
 		await expect(unsupported).toContainText(
-			'These features have been removed and any Gravity PDF document that relied on them will stop working.'
+			'These features have been removed and any PDF that relies on them will stop working.'
 		);
 
 		// Templates are named by file, with the upgrade URL travelling in the support ticket beside them
@@ -230,7 +234,9 @@ test.describe('Deprecated Features', () => {
 		await expect(unsupported).toContainText(
 			`Broken link stored on form ID ${formId}`
 		);
-		await expect(unsupported).toContainText('gfpdf_rtl has 1 listener');
+		await expect(unsupported).toContainText(
+			'gfpdf_rtl is used by 1 piece of custom code'
+		);
 
 		await maskFormIds(page);
 

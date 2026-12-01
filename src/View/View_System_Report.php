@@ -381,7 +381,7 @@ class View_System_Report extends Helper_Abstract_View {
 		}
 
 		/* translators: %d: How many checks there are */
-		$label = sprintf( __( 'All %d checks passed', 'gravity-pdf' ), $total );
+		$label = sprintf( _n( 'All %d check passed', 'All %d checks passed', $total, 'gravity-pdf' ), $total );
 
 		if ( count( $passed ) < $total ) {
 			/* translators: 1: How many checks passed, 2: How many checks there are */
@@ -578,7 +578,7 @@ class View_System_Report extends Helper_Abstract_View {
 		foreach ( $filters as $name => $count ) {
 			$lines[] = sprintf(
 				/* translators: 1: Filter name, 2: Number of callbacks attached to it */
-				_n( '%1$s has %2$d listener', '%1$s has %2$d listeners', $count, 'gravity-pdf' ),
+				_n( '%1$s is used by %2$d piece of custom code', '%1$s is used by %2$d pieces of custom code', $count, 'gravity-pdf' ),
 				$name,
 				$count
 			);
@@ -726,7 +726,7 @@ class View_System_Report extends Helper_Abstract_View {
 		$names = [
 			Deprecation::GROUP_UNSUPPORTED => [
 				'label'       => __( 'Unsupported', 'gravity-pdf' ),
-				'description' => __( 'These features have been removed and any Gravity PDF document that relied on them will stop working.', 'gravity-pdf' ),
+				'description' => __( 'These features have been removed and any PDF that relies on them will stop working.', 'gravity-pdf' ),
 			],
 
 			Deprecation::GROUP_DEPRECATED  => [
@@ -816,24 +816,24 @@ class View_System_Report extends Helper_Abstract_View {
 
 		$result['status']       = 'recommended';
 		$result['label']        = esc_html__( 'Expired PDFs are not being removed from the Gravity PDF cache', 'gravity-pdf' );
-		$result['description'] .= '<p>' . esc_html__( 'WP-Cron does not appear to be running, so cached PDFs, and the entry data they hold, stay on disk after they expire. Check with your web host that WP-Cron, or a system cron that replaces it, runs on this site.', 'gravity-pdf' ) . '</p>';
+		$result['description'] .= '<p>' . esc_html__( "Expired PDFs stay on disk, along with the entry data they hold, because WP-Cron isn't running. Ask your web host to check that WP-Cron, or a system cron job that replaces it, runs on this site.", 'gravity-pdf' ) . '</p>';
 		$result['actions']      = $this->get_report_link_action();
 
 		return $result;
 	}
 
 	/**
-	 * Build the Site Health result for the core fonts the site's PDFs need
+	 * Build the Site Health result for the fonts the site's PDFs need
 	 *
 	 * @param array $health See Model_System_Report::get_core_font_health()
 	 *
 	 * @since 6.19.0
 	 */
 	public function get_core_fonts_test( array $health ): array {
-		$intro = esc_html__( 'Gravity PDF automatically downloads fonts needed to correctly render PDFs.', 'gravity-pdf' );
+		$intro = esc_html__( 'Gravity PDF automatically downloads the fonts your PDFs need, unless font downloads are turned off.', 'gravity-pdf' );
 
 		$result = [
-			'label'       => esc_html__( 'Gravity PDF has the core fonts your PDFs need', 'gravity-pdf' ),
+			'label'       => esc_html__( 'Gravity PDF has the fonts your PDFs need', 'gravity-pdf' ),
 			'status'      => 'good',
 			'badge'       => $this->get_site_health_badge(),
 			'description' => '<p>' . $intro . '</p>',
@@ -846,7 +846,7 @@ class View_System_Report extends Helper_Abstract_View {
 		}
 
 		$result['status']      = 'recommended';
-		$result['label']       = esc_html__( 'Some core fonts your PDFs need are missing', 'gravity-pdf' );
+		$result['label']       = esc_html__( 'Some fonts your PDFs need are missing', 'gravity-pdf' );
 		$result['description'] = '<p>' . $intro . ' ' . esc_html( View_Actions::get_missing_core_fonts_warning() ) . '</p>';
 		$result['actions']     = $this->get_report_link_action( $health['failed'] !== [] ? Model_System_Report::FONTS_FAILED_ANCHOR : Model_System_Report::FONT_DOWNLOADS_ANCHOR ) .
 			'<p><a href="' . View_Actions::CORE_FONTS_DOCS_URL . '">' . esc_html__( 'Install the fonts by hand', 'gravity-pdf' ) . '</a></p>';
@@ -854,7 +854,7 @@ class View_System_Report extends Helper_Abstract_View {
 		if ( $health['failed'] !== [] ) {
 			/* A give-up needs someone to act and can cost PDFs their text; turning downloads off was a choice */
 			$result['status']       = 'critical';
-			$result['label']        = esc_html__( 'Gravity PDF could not download required fonts', 'gravity-pdf' );
+			$result['label']        = esc_html__( 'Gravity PDF could not download fonts your PDFs need', 'gravity-pdf' );
 			$result['description'] .= '<p>' . esc_html__( 'Fonts that failed to download:', 'gravity-pdf' ) . '</p>' . View_Actions::get_code_list( array_keys( $health['failed'] ) );
 		}
 
@@ -863,7 +863,7 @@ class View_System_Report extends Helper_Abstract_View {
 			$list   = '';
 
 			/* translators: %s: The GPDF_AUTO_INSTALL_FONTS constant or the gfpdf_auto_install_fonts filter */
-			$off = sprintf( esc_html__( 'Core font downloads are turned off by %s.', 'gravity-pdf' ), preg_replace( '/^\S+/', '<code>$0</code>', esc_html( $health['blocker'] ) ) );
+			$off = sprintf( esc_html__( 'Font downloads are turned off by %s.', 'gravity-pdf' ), preg_replace( '/^\S+/', '<code>$0</code>', esc_html( $health['blocker'] ) ) );
 			if ( $others !== [] ) {
 				$off .= ' ' . esc_html__( 'These fonts are missing:', 'gravity-pdf' );
 				$list = View_Actions::get_code_list( $others );

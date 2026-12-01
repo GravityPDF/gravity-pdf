@@ -14,7 +14,7 @@ const giveUpAt = (page: Page, timestamp: number) =>
 	page.setExtraHTTPHeaders({ 'X-GPDF-E2E-Failed-Fonts': String(timestamp) });
 
 test.describe('Core Fonts', () => {
-	test('should report the missing core fonts and the Font Installer in the system report', async ({
+	test('should report the missing fonts and the font downloads in the system report', async ({
 		page,
 		admin,
 	}: {
@@ -29,15 +29,15 @@ test.describe('Core Fonts', () => {
 		await admin.visitAdminPage('admin.php', 'page=gf_system_status');
 
 		const coreFonts = page.getByRole('row', { name: /^Fonts/ });
-		const installer = page.getByRole('row', { name: /^Font Installer/ });
+		const installer = page.getByRole('row', { name: /^Font Downloads/ });
 
-		// Core font downloads are off on this site (see tools/mu-plugins), so the default font's file stays missing
-		await expect(coreFonts).toContainText(/\d+ missing:/);
+		// Font downloads are off on this site (see tools/mu-plugins), so the default font's file stays missing
+		await expect(coreFonts).toContainText(/\d+ font files? missing:/);
 		await expect(coreFonts.locator('code')).toContainText([
 			'Pothana2000.ttf',
 		]);
 		await expect(coreFonts).toContainText(
-			'Some characters may not show in PDFs, as custom code stops fonts downloading. Ask your developer to allow it.'
+			'Some characters may not show in PDFs, as custom code is blocking font downloads. Ask your developer to turn font downloads back on.'
 		);
 		await expect(coreFonts).toContainText(
 			'Turned off by the gfpdf_auto_install_fonts filter'
@@ -49,7 +49,7 @@ test.describe('Core Fonts', () => {
 			'https://docs.gravitypdf.com/users/core-pdf-fonts'
 		);
 
-		// The Font Installer row is a technical detail, folded away until it's shown
+		// The Font Downloads row is a technical detail, folded away until it's shown
 		await expect(installer).toBeHidden();
 		await page
 			.locator('table.gform_system_report', {
