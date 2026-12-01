@@ -435,7 +435,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertArrayHasKey( 'directories', $named );
 
 		/* The feature stays in the report */
-		$this->assertContains( 'Legacy Templates (Unsupported)', array_column( $system_report[0]['tables'][0]['items'], 'label_export' ) );
+		$this->assertContains( 'Old PDF templates (Unsupported)', array_column( $system_report[0]['tables'][0]['items'], 'label_export' ) );
 
 		$this->delete_legacy_templates( $path );
 	}
@@ -583,9 +583,9 @@ class Test_Controller_System_Report extends TestCase {
 		/* It upgrades differently to a plain v3 template, so it doesn't share that row or its guide */
 		$this->assertArrayNotHasKey( 'legacy_templates', $items );
 		$this->assertSame( 'Business Plus templates', $items['business_plus_templates']['label'] );
-		$this->assertSame( 'Business Plus / Tier 2 Templates (Unsupported)', $items['business_plus_templates']['label_export'] );
+		$this->assertSame( 'Business Plus templates (Unsupported)', $items['business_plus_templates']['label_export'] );
 		$this->assertSame( 'recommended', $items['business_plus_templates']['status'] );
-		$this->assertStringContainsString( 'Contact GravityPDF.com to upgrade them, or delete them.', $items['business_plus_templates']['value'] );
+		$this->assertStringContainsString( 'Your site uses something removed in Gravity PDF 7.0, so some PDFs may not work. Ask your developer to update it.', $items['business_plus_templates']['value'] );
 		$this->assertStringContainsString( '#business-plus--tier-2-template-upgrade-guide', $items['business_plus_templates']['value'] );
 
 		$this->delete_legacy_templates( $path );
@@ -705,7 +705,7 @@ class Test_Controller_System_Report extends TestCase {
 		$fields = apply_filters( 'debug_information', [] )['gravity-pdf-unsupported']['fields'];
 
 		$this->assertArrayNotHasKey( 'unsupported', $fields );
-		$this->assertSame( 'Legacy Download URLs', $fields['legacy_endpoint']['label'] );
+		$this->assertSame( 'Old PDF links', $fields['legacy_endpoint']['label'] );
 		$this->assertStringContainsString( (string) $form_id, $fields['legacy_endpoint']['value'] );
 	}
 
@@ -786,7 +786,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertStringContainsString( 'has been removed', $result['label'] );
 		$this->assertStringContainsString( '<h4>Unsupported</h4>', $result['description'] );
 		$this->assertStringNotContainsString( '<h4>Deprecated</h4>', $result['description'] );
-		$this->assertStringContainsString( 'Legacy Download URLs', $result['description'] );
+		$this->assertStringContainsString( 'Old PDF links', $result['description'] );
 		$this->assertStringContainsString( (string) $form_id, $result['description'] );
 		$this->assertStringContainsString( 'page=gf_system_status#' . Model_System_Report::SECTION_ANCHOR, $result['actions'] );
 	}

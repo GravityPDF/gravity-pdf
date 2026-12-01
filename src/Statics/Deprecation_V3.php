@@ -88,48 +88,33 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 	public static function get_features(): array {
 		return [
 			'legacy_templates'        => [
-				'label'      => __( 'Legacy Templates', 'gravity-pdf' ),
+				'label'      => __( 'Old PDF templates', 'gravity-pdf' ),
 				'group'      => Deprecation::GROUP_UNSUPPORTED,
 				'removed_in' => static::REMOVED_IN,
 				'url'        => 'https://docs.gravitypdf.com/upgrade/legacy-templates/',
 				'detect'     => [ static::class, 'get_legacy_templates' ],
 				/* translators: %s: The Gravity PDF version the feature was removed in */
 				'notice'     => __( 'PDFs that use a legacy template can no longer be generated in Gravity PDF %s. Rebuild those templates in the current format.', 'gravity-pdf' ),
-				'report'     => [
-					'label' => __( 'Old PDF templates', 'gravity-pdf' ),
-					/* translators: %s: The Gravity PDF version the feature was removed in */
-					'fix'   => __( "PDFs that use these can't be made since Gravity PDF %s. Ask your developer to upgrade or delete them.", 'gravity-pdf' ),
-				],
 			],
 
 			'business_plus_templates' => [
-				'label'      => __( 'Business Plus / Tier 2 Templates', 'gravity-pdf' ),
+				'label'      => __( 'Business Plus templates', 'gravity-pdf' ),
 				'group'      => Deprecation::GROUP_UNSUPPORTED,
 				'removed_in' => static::REMOVED_IN,
 				'url'        => 'https://docs.gravitypdf.com/upgrade/legacy-templates/#business-plus--tier-2-template-upgrade-guide',
 				'detect'     => [ static::class, 'get_business_plus_templates' ],
 				/* translators: %s: The Gravity PDF version the feature was removed in */
 				'notice'     => __( 'PDFs built with Advanced Templating can no longer be generated in Gravity PDF %s. Contact GravityPDF.com to discuss your upgrade options.', 'gravity-pdf' ),
-				'report'     => [
-					'label' => __( 'Business Plus templates', 'gravity-pdf' ),
-					/* translators: %s: The Gravity PDF version the feature was removed in */
-					'fix'   => __( "These can't make PDFs since Gravity PDF %s. Contact GravityPDF.com to upgrade them, or delete them.", 'gravity-pdf' ),
-				],
 			],
 
 			'legacy_endpoint'         => [
-				'label'      => __( 'Legacy Download URLs', 'gravity-pdf' ),
+				'label'      => __( 'Old PDF links', 'gravity-pdf' ),
 				'group'      => Deprecation::GROUP_UNSUPPORTED,
 				'removed_in' => static::REMOVED_IN,
 				'url'        => 'https://docs.gravitypdf.com/upgrade/legacy-download-urls/',
 				'detect'     => [ static::class, 'get_legacy_download_urls' ],
 				/* translators: %s: The Gravity PDF version the feature was removed in */
 				'notice'     => __( 'Old PDF download links stopped working in Gravity PDF %s, so anyone who clicks one will not get their PDF. Replace those links with the [gravitypdf] shortcode or a PDF merge tag.', 'gravity-pdf' ),
-				'report'     => [
-					'label' => __( 'Old PDF links', 'gravity-pdf' ),
-					/* translators: %s: The Gravity PDF version the feature was removed in */
-					'fix'   => __( "Since Gravity PDF %s, anyone who clicks one doesn't get their PDF. Ask your developer to replace them.", 'gravity-pdf' ),
-				],
 			],
 
 			'deprecated_filters'      => [

@@ -601,15 +601,15 @@ class View_System_Report extends Helper_Abstract_View {
 		$registration = Deprecation::get_feature( $key );
 		$removed      = $registration['group'] === Deprecation::GROUP_UNSUPPORTED;
 		$unused       = ( $feature['in_use'] ?? true ) === false;
-		$fix          = $registration['report']['fix'] ?? ( $removed
+		$fix          = $removed
 			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
 			? __( 'Your site uses something removed in Gravity PDF %s, so some PDFs may not work. Ask your developer to update it.', 'gravity-pdf' )
 			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
-			: __( 'Your site uses something that stops working in Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' ) );
+			: __( 'Your site uses something that stops working in Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' );
 
-		/* The screen names the feature plainly, and the copied report by its name and group */
+		/* The copied report adds the feature's group */
 		$row = [
-			'label'        => esc_html( $registration['report']['label'] ?? $feature['label'] ),
+			'label'        => esc_html( $feature['label'] ),
 			'label_export' => $this->get_group_export_label( $feature['label'], $registration['group'] ),
 			'value'        => implode( '<br>', $feature['html'] ?? array_map( 'esc_html', $feature['lines'] ) ),
 			'value_export' => implode( ', ', $feature['lines'] ),
