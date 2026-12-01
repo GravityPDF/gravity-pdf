@@ -88,7 +88,7 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 	public static function get_features(): array {
 		return [
 			'legacy_templates'        => [
-				'label'      => __( 'Old PDF templates', 'gravity-pdf' ),
+				'label'      => __( 'Legacy Templates', 'gravity-pdf' ),
 				'group'      => Deprecation::GROUP_UNSUPPORTED,
 				'removed_in' => static::REMOVED_IN,
 				'url'        => 'https://docs.gravitypdf.com/upgrade/legacy-templates/',
@@ -98,7 +98,7 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 			],
 
 			'business_plus_templates' => [
-				'label'      => __( 'Business Plus templates', 'gravity-pdf' ),
+				'label'      => __( 'Business Plus / Tier 2 Templates', 'gravity-pdf' ),
 				'group'      => Deprecation::GROUP_UNSUPPORTED,
 				'removed_in' => static::REMOVED_IN,
 				'url'        => 'https://docs.gravitypdf.com/upgrade/legacy-templates/#business-plus--tier-2-template-upgrade-guide',
@@ -108,7 +108,7 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 			],
 
 			'legacy_endpoint'         => [
-				'label'      => __( 'Old PDF links', 'gravity-pdf' ),
+				'label'      => __( 'Legacy Download URLs', 'gravity-pdf' ),
 				'group'      => Deprecation::GROUP_UNSUPPORTED,
 				'removed_in' => static::REMOVED_IN,
 				'url'        => 'https://docs.gravitypdf.com/upgrade/legacy-download-urls/',

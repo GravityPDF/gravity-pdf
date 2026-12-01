@@ -65,7 +65,7 @@ test.describe('Deprecated Features', () => {
 		const feature = (label: string) =>
 			checks.getByRole('row', { name: new RegExp(`^${label}`) });
 
-		const legacyTemplates = feature('Old PDF templates');
+		const legacyTemplates = feature('Legacy Templates');
 
 		// Everything the v3 provider detects is gone in 7.0, so it's critical and nothing is merely deprecated
 		await expect(checks.locator('caption')).toContainText('critical issue');
@@ -88,16 +88,16 @@ test.describe('Deprecated Features', () => {
 		await expect(checks).not.toContainText('PDF_EXTENDED_TEMPLATES');
 
 		// A template that drives the PDF engine is a Business Plus one, and reports under its own row
-		await expect(feature('Business Plus templates')).toContainText(
+		await expect(feature('Business Plus / Tier 2 Templates')).toContainText(
 			'e2e-business-plus.php (not configured on a form)'
 		);
-		await expect(feature('Business Plus templates')).toContainText(
+		await expect(feature('Business Plus / Tier 2 Templates')).toContainText(
 			'Your site uses something removed in Gravity PDF 7.0, so some PDFs may not work. Ask your developer to update it.'
 		);
 
 		// No form uses it, so it's a recommended improvement while the configured template is critical
 		await expect(
-			feature('Business Plus templates').locator(
+			feature('Business Plus / Tier 2 Templates').locator(
 				'.gfpdf-report-recommended'
 			)
 		).toBeVisible();
@@ -106,7 +106,7 @@ test.describe('Deprecated Features', () => {
 		).toHaveCount(0);
 
 		// Each detected form links to its own PDF settings, which is where both the template and the URL are replaced
-		await expect(feature('Old PDF links')).toContainText(
+		await expect(feature('Legacy Download URLs')).toContainText(
 			`Broken link stored on form ID ${formId}`
 		);
 
@@ -134,8 +134,8 @@ test.describe('Deprecated Features', () => {
 		// Only the feature rows, as the checks below them depend on what the specs alongside leave behind
 		await snapshot(page, testinfo, [
 			legacyTemplates,
-			feature('Business Plus templates'),
-			feature('Old PDF links'),
+			feature('Business Plus / Tier 2 Templates'),
+			feature('Legacy Download URLs'),
 			hooks,
 		]);
 	});
