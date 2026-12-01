@@ -99,13 +99,8 @@ class Controller_System_Report extends Helper_Abstract_Controller {
 			return;
 		}
 
-		wp_register_style( 'gfpdf_system_report', false, [], PDF_EXTENDED_VERSION );
-		wp_add_inline_style( 'gfpdf_system_report', $this->view->get_report_styles() );
-		wp_enqueue_style( 'gfpdf_system_report' );
-
-		wp_register_script( 'gfpdf_system_report', false, [], PDF_EXTENDED_VERSION, true );
-		wp_add_inline_script( 'gfpdf_system_report', $this->view->get_report_script() );
-		wp_enqueue_script( 'gfpdf_system_report' );
+		wp_enqueue_style( 'gfpdf_css_system_report' );
+		wp_enqueue_script( 'gfpdf_js_system_report' );
 	}
 
 	/**

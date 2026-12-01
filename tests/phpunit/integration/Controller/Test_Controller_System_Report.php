@@ -132,11 +132,13 @@ class Test_Controller_System_Report extends TestCase {
 		$gfpdf->data->memory_limit = '64M';
 
 		try {
-			$memory = $this->get_sections()['php']['memory'];
-			$title  = apply_filters( 'gform_system_report', [] )[0]['tables'][0]['title'];
+			$checks = apply_filters( 'gform_system_report', [] )[0]['tables'][0];
 		} finally {
 			$gfpdf->data->memory_limit = $saved;
 		}
+
+		$memory = array_column( $checks['items'], null, 'label_export' )['PDF Memory Limit'];
+		$title  = $checks['title'];
 
 		$this->assertSame( 'recommended', $memory['status'] );
 		$this->assertStringContainsString( 'Large PDFs may fail. Ask your web host to raise the memory limit to at least 128MB.', $memory['value'] );
@@ -294,6 +296,12 @@ class Test_Controller_System_Report extends TestCase {
 				'value' => 'Unchanged',
 			];
 
+			$items['global']['add_on_check'] = [
+				'label'    => 'An Add-on Check',
+				'value'    => 'Fine',
+				'is_valid' => true,
+			];
+
 			return $items;
 		};
 
@@ -309,10 +317,11 @@ class Test_Controller_System_Report extends TestCase {
 			@unlink( $override_path );
 		}
 
-		$this->assertSame( [ 'Custom PDF designs', 'Outdated GravityView Templates', '8 of 10 checks passed' ], array_map( 'wp_strip_all_tags', array_column( array_slice( $checks, 0, 3 ), 'label' ) ) );
+		$this->assertSame( [ 'Custom PDF designs', 'Outdated GravityView Templates', '9 of 11 checks passed' ], array_map( 'wp_strip_all_tags', array_column( array_slice( $checks, 0, 3 ), 'label' ) ) );
 		$this->assertMatchesRegularExpression( '#<code>zadani.php</code> [^<]+<br>/gpdf-leo.php version 2.1.0 is out of date.</span>#', $checks[0]['value'] );
 		$this->assertStringContainsString( "\n/gpdf-leo.php", $checks[0]['value_export'] );
 		$this->assertSame( 'An Add-on Row', end( $configuration )['label'] );
+		$this->assertNotContains( 'An Add-on Check', array_column( $configuration, 'label' ) );
 	}
 
 	public function test_a_passing_row_beside_an_add_ons_failing_one_is_dropped_from_the_check() {
@@ -901,8 +910,10 @@ class Test_Controller_System_Report extends TestCase {
 		$this->copy_fixture( 'Chewy.ttf', 'Garuda.ttf' );
 		$this->set_font_failures( [ 'Garuda.ttf' => $this->failure( time() ) ] );
 
-		$this->assertSame( 'None failed', $this->report_row( 'core_fonts' )['value_export'] );
-		$this->assertTrue( $this->report_row( 'core_fonts' )['is_valid'] );
+		$row = $this->report_row( 'core_fonts' );
+
+		$this->assertSame( 'None failed', $row['value_export'] );
+		$this->assertTrue( $row['is_valid'] );
 		$this->assertFalse( \GPDFAPI::get_mvc_class( 'Model_Actions' )->has_failed_core_fonts() );
 	}
 
@@ -935,8 +946,10 @@ class Test_Controller_System_Report extends TestCase {
 	public function test_the_font_rows_can_be_linked_to() {
 		$this->use_report_downloader( [] );
 
-		$this->assertStringContainsString( 'id="' . Model_System_Report::FONTS_FAILED_ANCHOR . '"', $this->report_row( 'core_fonts' )['label'] );
-		$this->assertStringContainsString( 'id="' . Model_System_Report::FONT_DOWNLOADS_ANCHOR . '"', $this->report_row( 'core_font_downloads' )['label'] );
+		$directories = $this->get_sections()['directories'];
+
+		$this->assertStringContainsString( 'id="' . Model_System_Report::FONTS_FAILED_ANCHOR . '"', $directories['core_fonts']['label'] );
+		$this->assertStringContainsString( 'id="' . Model_System_Report::FONT_DOWNLOADS_ANCHOR . '"', $directories['core_font_downloads']['label'] );
 	}
 
 	public function test_core_fonts_says_none_failed_without_a_given_up_file() {
@@ -949,14 +962,18 @@ class Test_Controller_System_Report extends TestCase {
 	public function test_the_font_installer_row_reads_the_downloaders_status() {
 		$this->use_report_downloader( [ 'Garuda.ttf' ] );
 
-		$this->assertSame( 'Font Installer', $this->report_row( 'core_font_downloads' )['label_export'] );
-		$this->assertSame( 'On', $this->report_row( 'core_font_downloads' )['value'] );
-		$this->assertSame( 'On (default)', $this->report_row( 'core_font_downloads' )['value_export'] );
+		$row = $this->report_row( 'core_font_downloads' );
+
+		$this->assertSame( 'Font Installer', $row['label_export'] );
+		$this->assertSame( 'On', $row['value'] );
+		$this->assertSame( 'On (default)', $row['value_export'] );
 
 		add_filter( 'gfpdf_auto_install_fonts', '__return_false' );
 
-		$this->assertSame( 'Off, by custom code (gfpdf_auto_install_fonts filter)', $this->report_row( 'core_font_downloads' )['value'] );
-		$this->assertSame( 'Off (gfpdf_auto_install_fonts filter)', $this->report_row( 'core_font_downloads' )['value_export'] );
+		$row = $this->report_row( 'core_font_downloads' );
+
+		$this->assertSame( 'Off, by custom code (gfpdf_auto_install_fonts filter)', $row['value'] );
+		$this->assertSame( 'Off (gfpdf_auto_install_fonts filter)', $row['value_export'] );
 	}
 
 	public function test_the_core_fonts_site_health_test_is_gated_on_the_gravity_forms_capability() {

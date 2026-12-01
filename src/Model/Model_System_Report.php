@@ -282,14 +282,14 @@ class Model_System_Report extends Helper_Abstract_Model {
 			}
 		}
 
-		/* The rows left are from add-ons: outdated templates and failures are checks, anything else is configuration */
+		/* The rows left are from add-ons: a row with a verdict, passing or not, or outdated templates is a check */
 		foreach ( $sections as $rows ) {
 			foreach ( (array) $rows as $key => $row ) {
 				if ( ! is_array( $row ) ) {
 					continue;
 				}
 
-				if ( ( $row['is_valid'] ?? null ) === false || preg_match( '/outdated_templates$/', (string) $key ) ) {
+				if ( array_key_exists( 'is_valid', $row ) || isset( $row['status'] ) || preg_match( '/outdated_templates$/', (string) $key ) ) {
 					$checks[] = [ $row ];
 				} else {
 					$configuration[] = $row;
@@ -1280,7 +1280,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 	}
 
 	/**
-	 * A size in MB, to two decimal places
+	 * A size in MB, to two decimal places, in English for the copied report, which size_format() would translate
 	 *
 	 * @since 6.19.0
 	 */

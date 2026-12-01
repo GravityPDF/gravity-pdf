@@ -146,9 +146,7 @@ class Test_View_System_Report extends TestCase {
 	}
 
 	public function test_a_folded_titles_button_waits_for_the_script() {
-		$this->assertSame( 'Technical details <button type="button" class="button-link gfpdf-report-fold" aria-expanded="true" hidden>Hide</button>', $this->view->get_folded_title( 'Technical details' ) );
-		$this->assertStringContainsString( 'gfpdf-report-fold', $this->view->get_report_script() );
-		$this->assertStringContainsString( 'table.gfpdf-report-folded tbody', $this->view->get_report_styles() );
+		$this->assertSame( 'Technical details <button type="button" class="button-link gfpdf-report-fold" aria-expanded="true" data-show="Show" data-hide="Hide" hidden>Hide</button>', $this->view->get_folded_title( 'Technical details' ) );
 	}
 
 	public function test_an_add_ons_value_loses_its_own_icons_rules_and_paragraphs() {

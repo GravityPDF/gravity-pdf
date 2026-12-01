@@ -360,73 +360,11 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @since 6.19.0
 	 */
 	public function get_folded_title( string $title ): string {
-		return $title . ' <button type="button" class="button-link gfpdf-report-fold" aria-expanded="true" hidden>' . esc_html__( 'Hide', 'gravity-pdf' ) . '</button>';
-	}
-
-	/**
-	 * The System Status page's styles for the grey detail line, recommended improvements and folded tables
-	 *
-	 * @since 6.19.0
-	 */
-	public function get_report_styles(): string {
-		return '.gfpdf-report-detail { color: #646970; font-size: 12px; }
-.gfpdf-report-detail code { font-size: 11px; background: none; padding: 0; color: inherit; }
-.gfpdf-report-recommended { color: #996800; }
-table.gfpdf-report-folded tbody { display: none; }';
-	}
-
-	/**
-	 * Folds each table with a fold button, and opens it again when the page is opened at one of its rows
-	 *
-	 * @since 6.19.0
-	 */
-	public function get_report_script(): string {
-		$labels = wp_json_encode(
-			[
-				'show' => __( 'Show', 'gravity-pdf' ),
-				'hide' => __( 'Hide', 'gravity-pdf' ),
-			]
+		return $title . sprintf(
+			' <button type="button" class="button-link gfpdf-report-fold" aria-expanded="true" data-show="%1$s" data-hide="%2$s" hidden>%2$s</button>',
+			esc_attr__( 'Show', 'gravity-pdf' ),
+			esc_html__( 'Hide', 'gravity-pdf' )
 		);
-
-		return "( function () {
-	var labels = $labels;
-
-	var fold = function ( button, folded ) {
-		button.closest( 'table' ).classList.toggle( 'gfpdf-report-folded', folded );
-		button.setAttribute( 'aria-expanded', folded ? 'false' : 'true' );
-		button.textContent = folded ? labels.show : labels.hide;
-	};
-
-	var openAtHash = function () {
-		var id = location.hash.slice( 1 );
-		try {
-			id = decodeURIComponent( id );
-		} catch ( e ) {}
-
-		var target = id !== '' ? document.getElementById( id ) : null;
-		var table  = target ? target.closest( 'table.gfpdf-report-folded' ) : null;
-
-		if ( table ) {
-			fold( table.querySelector( '.gfpdf-report-fold' ), false );
-			target.scrollIntoView();
-		}
-	};
-
-	document.addEventListener( 'DOMContentLoaded', function () {
-		document.querySelectorAll( '.gfpdf-report-fold' ).forEach( function ( button ) {
-			button.hidden = false;
-			fold( button, true );
-
-			button.addEventListener( 'click', function () {
-				fold( button, button.getAttribute( 'aria-expanded' ) === 'true' );
-			} );
-		} );
-
-		openAtHash();
-	} );
-
-	window.addEventListener( 'hashchange', openAtHash );
-} )();";
 	}
 
 	/**
