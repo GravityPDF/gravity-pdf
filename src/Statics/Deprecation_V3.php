@@ -95,6 +95,8 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 				'detect'     => [ static::class, 'get_legacy_templates' ],
 				/* translators: %s: The Gravity PDF version the feature was removed in */
 				'notice'     => __( 'PDFs that use a legacy template can no longer be generated in Gravity PDF %s. Rebuild those templates in the current format.', 'gravity-pdf' ),
+				/* translators: %s: The Gravity PDF version the feature was removed in */
+				'fix'        => __( "PDFs that use these templates can't be made since Gravity PDF %s. Ask your developer to rebuild or delete them.", 'gravity-pdf' ),
 			],
 
 			'business_plus_templates' => [
@@ -105,6 +107,8 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 				'detect'     => [ static::class, 'get_business_plus_templates' ],
 				/* translators: %s: The Gravity PDF version the feature was removed in */
 				'notice'     => __( 'PDFs built with Advanced Templating can no longer be generated in Gravity PDF %s. Contact GravityPDF.com to discuss your upgrade options.', 'gravity-pdf' ),
+				/* translators: %s: The Gravity PDF version the feature was removed in */
+				'fix'        => __( "PDFs built with Advanced Templating can't be made since Gravity PDF %s. Contact GravityPDF.com to upgrade them, or delete them.", 'gravity-pdf' ),
 			],
 
 			'legacy_endpoint'         => [
@@ -115,6 +119,8 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 				'detect'     => [ static::class, 'get_legacy_download_urls' ],
 				/* translators: %s: The Gravity PDF version the feature was removed in */
 				'notice'     => __( 'Old PDF download links stopped working in Gravity PDF %s, so anyone who clicks one will not get their PDF. Replace those links with the [gravitypdf] shortcode or a PDF merge tag.', 'gravity-pdf' ),
+				/* translators: %s: The Gravity PDF version the feature was removed in */
+				'fix'        => __( "Since Gravity PDF %s, anyone who clicks an old download link doesn't get their PDF. Ask your developer to replace the links.", 'gravity-pdf' ),
 			],
 
 			'deprecated_filters'      => [

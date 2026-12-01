@@ -50,19 +50,25 @@ class View_System_Report extends Helper_Abstract_View {
 
 	/**
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report leaves its icons to Gravity Forms
 	 */
 	public function maybe_get_active_icon( bool $results ): string {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		if ( ! $results ) {
 			return '';
 		}
 
-		return $this->get_icon( $results );
+		return $this->markup_yes;
 	}
 
 	/**
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report leaves its icons to Gravity Forms
 	 */
 	public function get_icon( bool $results ): string {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		return $results ? $this->markup_yes : $this->markup_no;
 	}
 
@@ -72,8 +78,11 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @return string
 	 *
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report builds its rows with get_check()
 	 */
 	public function memory_limit_markup( $memory ): string {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		if ( $memory === -1 ) {
 			return esc_html__( 'Unlimited', 'gravity-pdf' ) . ' ' . $this->markup_yes;
 		}
@@ -91,8 +100,11 @@ class View_System_Report extends Helper_Abstract_View {
 
 	/**
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report builds its rows with get_check()
 	 */
 	public function get_allow_url_fopen( bool $allow_url_fopen ): string {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		$output = $allow_url_fopen ? $this->markup_yes : $this->markup_warning;
 
 		if ( ! $allow_url_fopen ) {
@@ -106,9 +118,12 @@ class View_System_Report extends Helper_Abstract_View {
 
 	/**
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report builds its rows with get_check()
 	 */
 	public function get_temp_folder_protected( bool $is_protected ): string {
-		$output = $this->get_icon( $is_protected );
+		_deprecated_function( __METHOD__, '6.19.0' );
+
+		$output = ( $is_protected ? $this->markup_yes : $this->markup_no );
 
 		if ( ! $is_protected ) {
 			$output .= ' ' . sprintf( esc_html__( "Gravity PDF's temporary directory is publicly accessible.", 'gravity-pdf' ) );
@@ -123,10 +138,13 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @param string[] $folders The folders that can't be written to, relative to the site
 	 *
 	 * @since 6.18.0
+	 * @deprecated 6.19.0 The System Report builds its rows with get_check()
 	 */
 	public function get_folder_permissions( array $folders ): string {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		$writable = $folders === [];
-		$output   = ( $writable ? esc_html__( 'Writable', 'gravity-pdf' ) : esc_html__( 'Not writable', 'gravity-pdf' ) ) . ' ' . $this->get_icon( $writable );
+		$output   = ( $writable ? esc_html__( 'Writable', 'gravity-pdf' ) : esc_html__( 'Not writable', 'gravity-pdf' ) ) . ' ' . ( $writable ? $this->markup_yes : $this->markup_no );
 
 		foreach ( $folders as $folder ) {
 			$output .= '<br /><code>' . esc_html( $folder ) . '</code>';
@@ -143,15 +161,18 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @param string $core_version The latest Core template version
 	 *
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report builds its rows with get_check()
 	 */
 	public function get_template_check_message( string $path, string $template_version, string $core_version ): array {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		/* translators: 1: Template file path, 2: Current template version (wrapped in styled <span>), 3: Latest core version */
 		$message = sprintf( esc_html__( '%1$s version %2$s is out of date. The core version is %3$s', 'gravity-pdf' ), $path, '<span style="color: #ff0000;font-weight:bold">' . $template_version . '</span>', $core_version );
 
 		$export_message = sprintf( '%1$s version %2$s is out of date. The core version is %3$s', $path, $template_version, $core_version );
 
 		return [
-			'value'        => $message . $this->get_icon( false ) . '<hr>',
+			'value'        => $message . $this->markup_no . '<hr>',
 			'value_export' => $export_message . "   &#10008;\n",
 		];
 	}
@@ -160,11 +181,237 @@ class View_System_Report extends Helper_Abstract_View {
 	 * Prepare message on how to update outdated template file(s)
 	 *
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report builds its rows with get_check()
 	 */
 	public function get_template_upgrade_message(): string {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		$learn_more_url = 'https://docs.gravitypdf.com/developers/template-hierarchy';
 
 		return $this->markup_warning . ' <a href="' . esc_url( $learn_more_url ) . '">' . esc_html__( 'Learn how to update', 'gravity-pdf' ) . '</a>';
+	}
+
+	/**
+	 * Add a check's result to its row: its fix, then its value on a grey line, and a ⚠ for a recommended improvement
+	 *
+	 * @param array  $row         The row's label and value, and their `_export` copies
+	 * @param string $fix         Escaped advice for a failing check, empty when it passes
+	 * @param bool   $recommended Whether a failing check is a recommended improvement rather than a critical issue
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_check( array $row, string $fix = '', bool $recommended = false ): array {
+		$row['is_valid'] = $fix === '';
+
+		if ( $fix === '' ) {
+			return $row;
+		}
+
+		$detail              = trim( (string) preg_replace( '#<br\s*/?>\s*$#i', '', (string) ( $row['value'] ?? '' ) ) );
+		$row['value_export'] = $row['value_export'] ?? wp_strip_all_tags( $detail );
+		$fix                .= $detail !== '' ? '<br><span class="gfpdf-report-detail">' . $detail . '</span>' : '';
+
+		/* Gravity Forms has no warning state, so a recommended improvement draws its own icon */
+		if ( $recommended ) {
+			unset( $row['is_valid'], $row['validation_message'], $row['validation_message_export'] );
+
+			$row['status']       = 'recommended';
+			$row['value']        = '<span class="gfpdf-report-recommended"><span class="dashicons dashicons-warning" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Recommended:', 'gravity-pdf' ) . '</span> ' . $fix . '</span>';
+			$row['value_export'] = rtrim( $row['value_export'] ) . ' ⚠';
+
+			return $row;
+		}
+
+		$row['status']             = 'critical';
+		$row['value']              = '';
+		$row['validation_message'] = $fix;
+
+		/* The copied report is for support, so it keeps the facts and leaves out the fix */
+		$row['validation_message_export'] = '';
+
+		return $row;
+	}
+
+	/**
+	 * A failing check's escaped fix, with an optional guide link that won't wrap
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_fix( string $message, string $url = '', string $link = '' ): string {
+		$fix = esc_html( $message );
+
+		if ( $url !== '' ) {
+			$fix .= ' <a href="' . esc_url( $url ) . '" style="white-space: nowrap">' . esc_html( $link ) . '</a>';
+		}
+
+		return $fix;
+	}
+
+	/**
+	 * One code item per line
+	 *
+	 * @param string[] $items
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_code_lines( array $items ): string {
+		return implode(
+			'<br>',
+			array_map(
+				static function ( $item ) {
+					return '<code>' . esc_html( $item ) . '</code>';
+				},
+				$items
+			)
+		);
+	}
+
+	/**
+	 * On or Off, as shown on screen
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_on_off( bool $on ): string {
+		return $on ? esc_html__( 'On', 'gravity-pdf' ) : esc_html__( 'Off', 'gravity-pdf' );
+	}
+
+	/**
+	 * The rows of the checks that failed, each with its ✘ and fix on a line of their own below the value
+	 *
+	 * @param array[] $failed
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_failed_rows( array $failed ): array {
+		foreach ( $failed as $index => $row ) {
+			$shows_fix = ( $row['is_valid'] ?? null ) === false && ! empty( $row['validation_message'] );
+			$value     = $row['value'] ?? null;
+
+			/* Gravity Forms appends the ✘ and fix to the value, so end it on a break unless it already ends on one */
+			if ( ! $shows_fix || ! is_string( $value ) || $value === '' || preg_match( '#(<[bh]r\s*/?>|</(p|div|ul|ol)>)\s*$#i', $value ) ) {
+				continue;
+			}
+
+			$failed[ $index ]['value_export'] = $row['value_export'] ?? $value;
+			$failed[ $index ]['value']        = $value . '<br>';
+		}
+
+		return $failed;
+	}
+
+	/**
+	 * A row's Site Health status: `good`, `critical`, or `recommended` (improvements and add-on rows with no verdict)
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_row_status( array $row ): string {
+		$valid = $row['is_valid'] ?? null;
+
+		if ( $valid === true ) {
+			return 'good';
+		}
+
+		return $row['status'] ?? ( $valid === false ? 'critical' : 'recommended' );
+	}
+
+	/**
+	 * An add-on's value in the report's style: no icons or rules of its own, and its links on lines of their own
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_tidy_value( string $value ): string {
+		$value = (string) preg_replace( '#<mark class="error">.*?</mark>#is', '', $value );
+		$value = (string) preg_replace( '#<hr\s*/?>|</p>#i', '<br>', $value );
+		$value = (string) preg_replace( '#<p[^>]*>|\sstyle="[^"]*"#i', '', $value );
+		$value = (string) preg_replace( '#(<br\s*/?>\s*)+#i', '<br>', $value );
+
+		return trim( (string) preg_replace( '#^<br>|<br>$#', '', trim( $value ) ) );
+	}
+
+	/**
+	 * The Checks table's title, counting its critical issues and recommended improvements as Site Health does
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_checks_title( int $critical, int $recommended ): string {
+		$counts = [];
+
+		if ( $critical > 0 ) {
+			/* translators: %d: How many checks are critical issues */
+			$counts[] = sprintf( _n( '%d critical issue', '%d critical issues', $critical, 'gravity-pdf' ), $critical );
+		}
+
+		if ( $recommended > 0 ) {
+			/* translators: %d: How many checks are recommended improvements */
+			$counts[] = sprintf( _n( '%d recommended improvement', '%d recommended improvements', $recommended, 'gravity-pdf' ), $recommended );
+		}
+
+		if ( $counts === [] ) {
+			return esc_html__( 'Checks', 'gravity-pdf' );
+		}
+
+		/* translators: %s: The counts, e.g. "2 critical issues, 1 recommended improvement" */
+		return esc_html( sprintf( __( 'Checks: %s', 'gravity-pdf' ), implode( ', ', $counts ) ) );
+	}
+
+	/**
+	 * A table title with a button that folds the table's rows away, hidden until the report's script runs
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_folded_title( string $title ): string {
+		return $title . sprintf(
+			' <button type="button" class="button-link gfpdf-report-fold" aria-expanded="true" data-show="%1$s" data-hide="%2$s" hidden>%2$s</button>',
+			esc_attr__( 'Show', 'gravity-pdf' ),
+			esc_html__( 'Hide', 'gravity-pdf' )
+		);
+	}
+
+	/**
+	 * The passed checks as one row on screen, while the copied report still lists each
+	 *
+	 * @param array[] $passed The rows of the checks that passed
+	 * @param int     $total  How many checks there are
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_passed_rows( array $passed, int $total ): array {
+		if ( $passed === [] ) {
+			return [];
+		}
+
+		/* translators: %d: How many checks there are */
+		$label = sprintf( _n( 'All %d check passed', 'All %d checks passed', $total, 'gravity-pdf' ), $total );
+
+		if ( count( $passed ) < $total ) {
+			/* translators: 1: How many checks passed, 2: How many checks there are */
+			$label = sprintf( __( '%1$d of %2$d checks passed', 'gravity-pdf' ), count( $passed ), $total );
+		}
+
+		/* The passed rows aren't shown, so the summary row carries their anchors for links to them */
+		$anchors = '';
+		foreach ( $passed as $row ) {
+			if ( preg_match( '#<span id="([^"]+)"#', (string) ( $row['label'] ?? '' ), $match ) ) {
+				$anchors .= sprintf( '<span id="%s" style="scroll-margin-top: 50px"></span>', esc_attr( $match[1] ) );
+			}
+		}
+
+		$first = $passed[0];
+		$rows  = [
+			[
+				'label'        => $anchors . esc_html( $label ),
+				'label_export' => $first['label_export'] ?? wp_strip_all_tags( $first['label'] ),
+				'value'        => count( $passed ) < $total ? esc_html__( 'Nothing else needs your attention.', 'gravity-pdf' ) : esc_html__( 'Nothing needs your attention.', 'gravity-pdf' ),
+				'value_export' => $first['value_export'] ?? $first['value'],
+				'is_valid'     => true,
+			],
+		];
+
+		foreach ( array_slice( $passed, 1 ) as $row ) {
+			$rows[] = [ 'export_only' => true ] + $row;
+		}
+
+		return $rows;
 	}
 
 	/**
@@ -177,9 +424,10 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @param array  $signal The detections recorded for that signal
 	 *
 	 * @return array The `label` this feature is known by, one `lines` entry per detection, plus the `notice` its
-	 *               registration states and the `url` explaining it. A feature may also carry `html`, escaped
-	 *               markup the display surfaces show in place of `lines`. Every other value is unescaped, as one
-	 *               of the three consumers is the Site Health Info tab, which escapes what it's given.
+	 *               registration states and the `url` explaining it. A feature may also carry `html`, one line of
+	 *               escaped markup per detection that the display surfaces show in place of `lines`, and `in_use`,
+	 *               false when nothing on the site uses what was found. Every other value is unescaped, as one of the
+	 *               three consumers is the Site Health Info tab, which escapes what it's given.
 	 * @since 6.17.0
 	 */
 	public function get_deprecated_feature( string $key, array $signal ): array {
@@ -246,6 +494,7 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @param array $templates Absolute template path mapped to the forms it is configured on
 	 *
 	 * @since 6.17.0
+	 * @since 6.19.0 Says whether a form is configured on any of them
 	 */
 	protected function get_legacy_templates_feature( array $templates ): array {
 		$lines = [];
@@ -270,9 +519,10 @@ class View_System_Report extends Helper_Abstract_View {
 		}
 
 		return [
-			'lines' => $lines,
+			'lines'  => $lines,
 			/* Every display surface links to the PDF settings of each form, which is where the template is changed */
-			'html'  => implode( ', ', $html ),
+			'html'   => $html,
+			'in_use' => array_filter( $templates ) !== [],
 		];
 	}
 
@@ -292,7 +542,7 @@ class View_System_Report extends Helper_Abstract_View {
 		return [
 			'lines' => [ sprintf( $in_use, implode( ', ', $form_ids ) ) ],
 			/* Every display surface links to the PDF settings of each form, which is where the URLs are replaced */
-			'html'  => sprintf( esc_html( $in_use ), implode( ', ', $this->get_form_settings_links( $form_ids ) ) ),
+			'html'  => [ sprintf( esc_html( $in_use ), implode( ', ', $this->get_form_settings_links( $form_ids ) ) ) ],
 		];
 	}
 
@@ -328,7 +578,7 @@ class View_System_Report extends Helper_Abstract_View {
 		foreach ( $filters as $name => $count ) {
 			$lines[] = sprintf(
 				/* translators: 1: Filter name, 2: Number of callbacks attached to it */
-				_n( '%1$s has %2$d listener', '%1$s has %2$d listeners', $count, 'gravity-pdf' ),
+				_n( '%1$s is used by %2$d piece of custom code', '%1$s is used by %2$d pieces of custom code', $count, 'gravity-pdf' ),
 				$name,
 				$count
 			);
@@ -338,21 +588,95 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
-	 * Assemble the Gravity Forms system report row for a detected feature
-	 *
-	 * The report keeps a row to a single line, so a feature offering a terser set of detections is listed by that
-	 * instead of the whole story the Site Health screens tell.
+	 * Assemble the Gravity Forms system report row for a detected feature: one detection per line, and a short fix
 	 *
 	 * @param string $key    The signal key from Deprecation::get_signals()
 	 * @param array  $signal The detections recorded for that signal
 	 *
 	 * @since 6.17.0
+	 * @since 6.19.0 Names the feature's group, and says when it is removed rather than the whole notice
 	 */
 	public function get_deprecated_feature_report_item( string $key, array $signal ): array {
-		$feature = $this->get_deprecated_feature( $key, $signal );
+		$feature      = $this->get_deprecated_feature( $key, $signal );
+		$registration = Deprecation::get_feature( $key );
+		$removed      = $registration['group'] === Deprecation::GROUP_UNSUPPORTED;
+		$unused       = ( $feature['in_use'] ?? true ) === false;
+		$fix          = $registration['fix'] ?? ( $removed
+			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
+			? __( 'Your site uses something removed in Gravity PDF %s, so some PDFs may not work. Ask your developer to update it.', 'gravity-pdf' )
+			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
+			: __( 'Your site uses something that stops working in Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' ) );
 
-		/* Every row is handed over as a failure, so Gravity Forms draws the cross and the red message itself */
-		return [ 'is_valid' => false ] + $this->get_deprecated_feature_values( $feature, $feature['lines'] );
+		/* The copied report adds the feature's group */
+		$row = [
+			'label'        => esc_html( $feature['label'] ),
+			'label_export' => $this->get_group_export_label( $feature['label'], $registration['group'] ),
+			'value'        => implode( '<br>', $feature['html'] ?? array_map( 'esc_html', $feature['lines'] ) ),
+			'value_export' => implode( ', ', $feature['lines'] ),
+		];
+
+		/* Deprecated, or removed but unused, breaks no PDFs, so it's a recommendation rather than critical */
+		return $this->get_check( $row, $this->get_fix( sprintf( $fix, $registration['removed_in'] ), $feature['url'], __( 'How to upgrade', 'gravity-pdf' ) ), ! $removed || $unused );
+	}
+
+	/**
+	 * One row for every hook a group's features remove or deprecate, each linking to its own guide
+	 *
+	 * @param array $signals Feature ID mapped to the listener count of each of its hooks, all from one group
+	 *
+	 * @since 6.19.0
+	 */
+	public function get_deprecated_hooks_report_item( array $signals ): array {
+		$features = [];
+		foreach ( array_keys( $signals ) as $key ) {
+			$features[ $key ] = Deprecation::get_feature( $key );
+		}
+
+		$versions = array_unique( array_column( $features, 'removed_in' ) );
+		usort( $versions, 'version_compare' );
+
+		$lines  = [];
+		$export = [];
+		foreach ( $signals as $key => $hooks ) {
+			foreach ( $this->get_deprecated_filter_feature( $hooks )['lines'] as $line ) {
+				/* Hooks going in different releases each say which is theirs */
+				if ( count( $versions ) > 1 ) {
+					/* translators: %s: The Gravity PDF version, e.g. "8.0" */
+					$line .= ' ' . sprintf( __( '(Gravity PDF %s)', 'gravity-pdf' ), $features[ $key ]['removed_in'] );
+				}
+
+				$lines[]  = esc_html( $line ) . ' · <a href="' . esc_url( $features[ $key ]['url'] ) . '">' . esc_html__( 'How to update', 'gravity-pdf' ) . '</a>';
+				$export[] = $line;
+			}
+		}
+
+		$group   = reset( $features )['group'];
+		$removed = $group === Deprecation::GROUP_UNSUPPORTED;
+
+		$row = [
+			'label'        => $removed ? esc_html__( 'Removed hooks', 'gravity-pdf' ) : esc_html__( 'Deprecated hooks', 'gravity-pdf' ),
+			'label_export' => $this->get_group_export_label( __( 'Actions and Filters', 'gravity-pdf' ), $group ),
+			'value'        => implode( '<br>', $lines ),
+			'value_export' => implode( ', ', $export ),
+		];
+
+		$fix = $removed
+			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
+			? __( 'Some custom code on your site stopped working in Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' )
+			/* translators: %s: The first Gravity PDF version it stops working in, e.g. "7.0" */
+			: __( 'Some custom code on your site will stop working from Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' );
+
+		return $this->get_check( $row, esc_html( sprintf( $fix, $versions[0] ) ), ! $removed );
+	}
+
+	/**
+	 * A deprecated feature's name and group, as the copied report labels it
+	 *
+	 * @since 6.19.0
+	 */
+	protected function get_group_export_label( string $name, string $group ): string {
+		/* translators: 1: The feature's name, 2: Its group, e.g. "Unsupported" */
+		return sprintf( __( '%1$s (%2$s)', 'gravity-pdf' ), $name, static::get_deprecated_groups()[ $group ]['label'] ?? '' );
 	}
 
 	/**
@@ -367,27 +691,23 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @since 6.17.0
 	 */
 	public function get_deprecated_feature_detail( string $key, array $signal ): array {
-		$feature = $this->get_deprecated_feature( $key, $signal );
-
-		return $this->get_deprecated_feature_values( $feature, $feature['lines'] );
+		return $this->get_deprecated_feature_values( $this->get_deprecated_feature( $key, $signal ) );
 	}
 
 	/**
 	 * Assemble the display and export values a surface shows for a detected feature
 	 *
 	 * @param array $feature The feature, from self::get_deprecated_feature()
-	 * @param array $lines   The detections the surface has room to list
 	 *
 	 * @since 6.17.0
+	 * @since 6.19.0 Lists the feature's own detections, rather than taking them
 	 */
-	protected function get_deprecated_feature_values( array $feature, array $lines ): array {
-		$value = implode( ', ', $lines );
-
+	protected function get_deprecated_feature_values( array $feature ): array {
 		return [
 			'label'                     => esc_html( $feature['label'] ),
 			'label_export'              => $feature['label'],
-			'value'                     => $feature['html'] ?? esc_html( $value ),
-			'value_export'              => $value,
+			'value'                     => implode( ', ', $feature['html'] ?? array_map( 'esc_html', $feature['lines'] ) ),
+			'value_export'              => implode( ', ', $feature['lines'] ),
 			'validation_message'        => $this->get_removal_message( $feature['notice'], $feature['url'] ),
 			'validation_message_export' => $feature['notice'] . ' ' . $feature['url'],
 		];
@@ -396,8 +716,8 @@ class View_System_Report extends Helper_Abstract_View {
 	/**
 	 * The name each group is known by, and what belonging to it means
 	 *
-	 * Both Site Health screens show the description; the system report has no room for it and titles its sections
-	 * with the name alone. Deprecation::get_groups() decides which of them a surface sees.
+	 * Both Site Health screens show the description; the system report has no room for it and names the group in
+	 * each feature's label. Deprecation::get_groups() decides which of them a surface sees.
 	 *
 	 * @return array<string, array<string, string>>
 	 * @since 6.17.0
@@ -406,7 +726,7 @@ class View_System_Report extends Helper_Abstract_View {
 		$names = [
 			Deprecation::GROUP_UNSUPPORTED => [
 				'label'       => __( 'Unsupported', 'gravity-pdf' ),
-				'description' => __( 'These features have been removed and any Gravity PDF document that relied on them will stop working.', 'gravity-pdf' ),
+				'description' => __( 'These features have been removed and any PDF that relies on them will stop working.', 'gravity-pdf' ),
 			],
 
 			Deprecation::GROUP_DEPRECATED  => [
@@ -496,24 +816,24 @@ class View_System_Report extends Helper_Abstract_View {
 
 		$result['status']       = 'recommended';
 		$result['label']        = esc_html__( 'Expired PDFs are not being removed from the Gravity PDF cache', 'gravity-pdf' );
-		$result['description'] .= '<p>' . esc_html__( 'WP-Cron does not appear to be running, so cached PDFs, and the entry data they hold, stay on disk after they expire. Check with your web host that WP-Cron, or a system cron that replaces it, runs on this site.', 'gravity-pdf' ) . '</p>';
+		$result['description'] .= '<p>' . esc_html__( "Expired PDFs stay on disk, along with the entry data they hold, because WP-Cron isn't running. Ask your web host to check that WP-Cron, or a system cron job that replaces it, runs on this site.", 'gravity-pdf' ) . '</p>';
 		$result['actions']      = $this->get_report_link_action();
 
 		return $result;
 	}
 
 	/**
-	 * Build the Site Health result for the core fonts the site's PDFs need
+	 * Build the Site Health result for the fonts the site's PDFs need
 	 *
 	 * @param array $health See Model_System_Report::get_core_font_health()
 	 *
 	 * @since 6.19.0
 	 */
 	public function get_core_fonts_test( array $health ): array {
-		$intro = esc_html__( 'Gravity PDF automatically downloads fonts needed to correctly render PDFs.', 'gravity-pdf' );
+		$intro = esc_html__( 'Gravity PDF automatically downloads the fonts your PDFs need.', 'gravity-pdf' );
 
 		$result = [
-			'label'       => esc_html__( 'Gravity PDF has the core fonts your PDFs need', 'gravity-pdf' ),
+			'label'       => esc_html__( 'Gravity PDF has the fonts your PDFs need', 'gravity-pdf' ),
 			'status'      => 'good',
 			'badge'       => $this->get_site_health_badge(),
 			'description' => '<p>' . $intro . '</p>',
@@ -526,7 +846,7 @@ class View_System_Report extends Helper_Abstract_View {
 		}
 
 		$result['status']      = 'recommended';
-		$result['label']       = esc_html__( 'Some core fonts your PDFs need are missing', 'gravity-pdf' );
+		$result['label']       = esc_html__( 'Some fonts your PDFs need are missing', 'gravity-pdf' );
 		$result['description'] = '<p>' . $intro . ' ' . esc_html( View_Actions::get_missing_core_fonts_warning() ) . '</p>';
 		$result['actions']     = $this->get_report_link_action( $health['failed'] !== [] ? Model_System_Report::FONTS_FAILED_ANCHOR : Model_System_Report::FONT_DOWNLOADS_ANCHOR ) .
 			'<p><a href="' . View_Actions::CORE_FONTS_DOCS_URL . '">' . esc_html__( 'Install the fonts by hand', 'gravity-pdf' ) . '</a></p>';
@@ -534,7 +854,7 @@ class View_System_Report extends Helper_Abstract_View {
 		if ( $health['failed'] !== [] ) {
 			/* A give-up needs someone to act and can cost PDFs their text; turning downloads off was a choice */
 			$result['status']       = 'critical';
-			$result['label']        = esc_html__( 'Gravity PDF could not download required fonts', 'gravity-pdf' );
+			$result['label']        = esc_html__( 'Gravity PDF could not download fonts your PDFs need', 'gravity-pdf' );
 			$result['description'] .= '<p>' . esc_html__( 'Fonts that failed to download:', 'gravity-pdf' ) . '</p>' . View_Actions::get_code_list( array_keys( $health['failed'] ) );
 		}
 
@@ -543,7 +863,7 @@ class View_System_Report extends Helper_Abstract_View {
 			$list   = '';
 
 			/* translators: %s: The GPDF_AUTO_INSTALL_FONTS constant or the gfpdf_auto_install_fonts filter */
-			$off = sprintf( esc_html__( 'Core font downloads are turned off by %s.', 'gravity-pdf' ), preg_replace( '/^\S+/', '<code>$0</code>', esc_html( $health['blocker'] ) ) );
+			$off = sprintf( esc_html__( 'Font downloads are turned off by %s.', 'gravity-pdf' ), preg_replace( '/^\S+/', '<code>$0</code>', esc_html( $health['blocker'] ) ) );
 			if ( $others !== [] ) {
 				$off .= ' ' . esc_html__( 'These fonts are missing:', 'gravity-pdf' );
 				$list = View_Actions::get_code_list( $others );

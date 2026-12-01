@@ -34,10 +34,12 @@ interface Helper_Interface_Deprecated_Features {
 	 * - `detect`     (callable) Returns what was found on this site, and an empty array when the feature is unused.
 	 *                           Optional when `hooks` is declared
 	 *
-	 * A feature the default sentence describes badly declares one more:
+	 * A feature the default sentences describe badly declares more:
 	 *
 	 * - `notice`     (string)   What becomes of the feature, taking the removal version as `%s`. Read by every
 	 *                           surface, so it has to make sense with nothing else around it
+	 * - `fix`        (string)   Optional. The system report's short fix: what goes wrong and who fixes it, taking the
+	 *                           removal version as `%s`. Its group's fix otherwise
 	 *
 	 * A feature made up of hooks declares more. Without a `detect`, it's detected as hook name mapped to listener count:
 	 *
