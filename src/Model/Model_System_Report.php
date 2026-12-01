@@ -1292,8 +1292,11 @@ class Model_System_Report extends Helper_Abstract_Model {
 	 * Prepare array for the system_report format
 	 *
 	 * @since 6.0
+	 * @deprecated 6.19.0 The System Report builds its rows with View_System_Report::get_check()
 	 */
 	protected function prepare_report( array $item ): array {
+		_deprecated_function( __METHOD__, '6.19.0' );
+
 		return [
 			'label'        => $item['label'],
 			'label_export' => $item['label'],
