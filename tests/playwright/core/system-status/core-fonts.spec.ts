@@ -14,39 +14,60 @@ const giveUpAt = (page: Page, timestamp: number) =>
 	page.setExtraHTTPHeaders({ 'X-GPDF-E2E-Failed-Fonts': String(timestamp) });
 
 test.describe('Core Fonts', () => {
-	test('should report the installed core fonts and substitution fonts in the system report', async ({
+	test('should report the missing core fonts and the Font Installer in the system report', async ({
 		page,
 		admin,
 	}: {
 		page: Page;
 		admin: Admin;
 	}, testinfo) => {
+		// A default font no spec puts on disk, for this test's requests only (see tools/mu-plugins)
+		await page.setExtraHTTPHeaders({
+			'X-GPDF-E2E-Default-Font': 'pothana2000',
+		});
+
 		await admin.visitAdminPage('admin.php', 'page=gf_system_status');
 
-		const installed = page.getByRole('row', {
-			name: /^Core Fonts installed/,
-		});
-		const substitution = page.getByRole('row', {
-			name: /^Substitution Fonts/,
-		});
+		const coreFonts = page.getByRole('row', { name: /^Fonts/ });
+		const installer = page.getByRole('row', { name: /^Font Installer/ });
 
-		// Core font downloads are off on this site (see tools/mu-plugins), and the forms the other specs create decide how many are required
-		await expect(installed).toContainText(
-			/core: 0 of \d+ required files installed/
+		// Core font downloads are off on this site (see tools/mu-plugins), so the default font's file stays missing
+		await expect(coreFonts).toContainText(/\d+ missing:/);
+		await expect(coreFonts.locator('code')).toContainText([
+			'Pothana2000.ttf',
+		]);
+		await expect(coreFonts).toContainText(
+			'Some characters may not show in PDFs, as custom code stops fonts downloading. Ask your developer to allow it.'
 		);
-
-		// The bundled fonts and the core ones mPDF loads only when they have the characters
-		await expect(substitution).toContainText(
-			'arimo, gfpdf-dejavu-symbols, dejavusanscondensed, freesans, garuda, khmeros, padaukbook, kaputaunicode, abyssinicasil, sun-exta'
+		await expect(coreFonts).toContainText(
+			'Turned off by the gfpdf_auto_install_fonts filter'
 		);
-
 		await expect(
-			page.getByRole('row', { name: /^Core Font downloads/ })
-		).toContainText('Off (gfpdf_auto_install_fonts filter)');
+			coreFonts.getByRole('link', { name: 'Install the fonts by hand' })
+		).toHaveAttribute(
+			'href',
+			'https://docs.gravitypdf.com/users/core-pdf-fonts'
+		);
 
-		await snapshot(page, testinfo, [installed, substitution], {
-			mask: [installed.locator('td').last()],
-		});
+		// The Font Installer row is a technical detail, folded away until it's shown
+		await expect(installer).toBeHidden();
+		await page
+			.locator('table.gform_system_report', {
+				has: page.locator('caption', { hasText: 'Technical details' }),
+			})
+			.getByRole('button', { name: 'Show' })
+			.click();
+		await expect(installer).toContainText(
+			'Off, by custom code (gfpdf_auto_install_fonts filter)'
+		);
+
+		// The bundled and fallback fonts, listed in the copied report only
+		await expect(page.locator('#gform-system-report-text')).toContainText(
+			'Substitution Fonts: arimo, gfpdf-dejavu-symbols, dejavusanscondensed, freesans, garuda, khmeros, padaukbook, kaputaunicode, abyssinicasil, sun-exta'
+		);
+
+		// The rows between the two depend on what the specs alongside leave behind
+		await snapshot(page, testinfo, installer);
 	});
 
 	test.describe('Failed downloads', () => {

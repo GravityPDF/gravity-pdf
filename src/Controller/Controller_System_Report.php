@@ -65,7 +65,17 @@ class Controller_System_Report extends Helper_Abstract_Controller {
 	 * @since 5.3
 	 */
 	public function init() {
+		$this->add_actions();
 		$this->add_filters();
+	}
+
+	/**
+	 * Apply actions needed for the system status page
+	 *
+	 * @since 6.19.0
+	 */
+	public function add_actions() {
+		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_report_assets' ] );
 	}
 
 	/**
@@ -77,6 +87,20 @@ class Controller_System_Report extends Helper_Abstract_Controller {
 		add_filter( 'gform_system_report', [ $this, 'system_report' ] );
 		add_filter( 'site_status_tests', [ $this, 'site_status_tests' ] );
 		add_filter( 'debug_information', [ $this, 'debug_information' ] );
+	}
+
+	/**
+	 * Load the report's styles and folding script on the Gravity Forms System Status page
+	 *
+	 * @since 6.19.0
+	 */
+	public function enqueue_report_assets() {
+		if ( rgget( 'page' ) !== 'gf_system_status' ) {
+			return;
+		}
+
+		wp_enqueue_style( 'gfpdf_css_system_report' );
+		wp_enqueue_script( 'gfpdf_js_system_report' );
 	}
 
 	/**

@@ -70,9 +70,7 @@ test.describe('Failed core fonts notice on a Multisite', () => {
 			.click();
 
 		await expect(page).toHaveURL(/admin\.php\?page=gf_system_status/);
-		await expect(
-			page.getByRole('row', { name: /^Core Fonts installed/ })
-		).toBeVisible();
+		await expect(page.getByRole('row', { name: /^Fonts/ })).toBeVisible();
 	});
 
 	test('should not show the notice to a subsite user who cannot edit the settings', async ({
