@@ -1,8 +1,10 @@
+import { readFileSync } from 'fs';
 import { readFile } from 'fs/promises';
 import type { Admin, RequestUtils } from '@wordpress/e2e-test-utils-playwright';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { wpCli } from '@self:playwright/utils/wp-cli';
+import versionCompare from '../../../src/assets/js/react/utilities/versionCompare';
 
 type Form = {
 	id: number;
@@ -27,6 +29,20 @@ type Entry = {
  * access from, so backdating one withdraws access a logged out visitor is supposed to still have.
  */
 export const FIXED_ENTRY_DATE = '2020-01-01 00:00:00';
+
+/**
+ * Whether the Gravity Forms build under test (CI mounts it over vendor/) is older than `version`
+ * @param version
+ */
+export function gravityFormsIsBelow(version: string) {
+	const header = readFileSync(
+		'vendor/gravity/gravityforms/gravityforms.php',
+		'utf8'
+	);
+	const current = header.match(/^[ *]*Version:\s*(\S+)/m)?.[1] ?? '0';
+
+	return versionCompare(current, version, '<');
+}
 
 /**
  * An `updateForm()` patch merging `confirmation` into the form's default confirmation
