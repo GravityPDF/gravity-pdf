@@ -901,7 +901,7 @@ class Test_Controller_System_Report extends TestCase {
 
 		$this->assertSame( 'recommended', $row['status'] );
 		$this->assertSame( '1 missing: Garuda.ttf ⚠', $row['value_export'] );
-		$this->assertStringContainsString( 'Some characters may not show in PDFs, as custom code is blocking font downloads. Ask your developer to turn font downloads back ot.', $row['value'] );
+		$this->assertStringContainsString( 'Some characters may not show in PDFs, as custom code is blocking font downloads. Ask your developer to turn font downloads back on.', $row['value'] );
 		$this->assertStringContainsString( '1 font file missing:<br><code>Garuda.ttf</code><br>Turned off by the gfpdf_auto_install_fonts filter', $row['value'] );
 	}
 
@@ -1034,7 +1034,7 @@ class Test_Controller_System_Report extends TestCase {
 
 		$this->assertSame( 'critical', $result['status'] );
 		$this->assertSame( 'Gravity PDF could not download fonts your PDFs need', $result['label'] );
-		$this->assertStringContainsString( 'render PDFs. Until the fonts are installed', $result['description'] );
+		$this->assertStringContainsString( 'turned off. Until the fonts are installed', $result['description'] );
 		$this->assertStringContainsString( 'may not display.</p><p>Fonts that failed to download:</p><ul', $result['description'] );
 		$this->assertStringContainsString( '<code>Garuda.ttf</code></li>', $result['description'] );
 		$this->assertStringNotContainsString( 'turned off', $result['description'] );
@@ -1056,7 +1056,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'Some fonts your PDFs need are missing', $result['label'] );
 		$this->assertStringContainsString( 'turned off by <code>gfpdf_auto_install_fonts</code> filter. These fonts are missing:</p><ul', $result['description'] );
 		$this->assertStringContainsString( '<code>Garuda.ttf</code></li>', $result['description'] );
-		$this->assertStringContainsString( 'render PDFs. Until the fonts are installed', $result['description'] );
+		$this->assertStringContainsString( 'turned off. Until the fonts are installed', $result['description'] );
 		$this->assertStringContainsString( 'page=gf_system_status#' . Model_System_Report::FONT_DOWNLOADS_ANCHOR, $result['actions'] );
 		$this->assertStringContainsString( 'gfpdf_auto_install_fonts', $result['actions'] );
 	}
