@@ -601,11 +601,11 @@ class View_System_Report extends Helper_Abstract_View {
 		$registration = Deprecation::get_feature( $key );
 		$removed      = $registration['group'] === Deprecation::GROUP_UNSUPPORTED;
 		$unused       = ( $feature['in_use'] ?? true ) === false;
-		$fix          = $removed
+		$fix          = $registration['fix'] ?? ( $removed
 			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
 			? __( 'Your site uses something removed in Gravity PDF %s, so some PDFs may not work. Ask your developer to update it.', 'gravity-pdf' )
 			/* translators: %s: The Gravity PDF version, e.g. "7.0" */
-			: __( 'Your site uses something that stops working in Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' );
+			: __( 'Your site uses something that stops working in Gravity PDF %s. Ask your developer to update it.', 'gravity-pdf' ) );
 
 		/* The copied report adds the feature's group */
 		$row = [

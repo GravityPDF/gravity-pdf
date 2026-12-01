@@ -77,7 +77,7 @@ test.describe('Deprecated Features', () => {
 			`e2e-legacy.php (form ID ${formId})`
 		);
 		await expect(legacyTemplates).toContainText(
-			'Your site uses something removed in Gravity PDF 7.0, so some PDFs may not work. Ask your developer to update it.'
+			"PDFs that use these can't be made since Gravity PDF 7.0. Ask your developer to upgrade or delete them."
 		);
 		await expect(
 			legacyTemplates.getByRole('link', { name: 'How to upgrade' })
@@ -92,7 +92,7 @@ test.describe('Deprecated Features', () => {
 			'e2e-business-plus.php (not configured on a form)'
 		);
 		await expect(feature('Business Plus / Tier 2 Templates')).toContainText(
-			'Your site uses something removed in Gravity PDF 7.0, so some PDFs may not work. Ask your developer to update it.'
+			'Contact GravityPDF.com to upgrade them, or delete them.'
 		);
 
 		// No form uses it, so it's a recommended improvement while the configured template is critical

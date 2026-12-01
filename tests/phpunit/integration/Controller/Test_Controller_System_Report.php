@@ -585,7 +585,7 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'Business Plus / Tier 2 Templates', $items['business_plus_templates']['label'] );
 		$this->assertSame( 'Business Plus / Tier 2 Templates (Unsupported)', $items['business_plus_templates']['label_export'] );
 		$this->assertSame( 'recommended', $items['business_plus_templates']['status'] );
-		$this->assertStringContainsString( 'Your site uses something removed in Gravity PDF 7.0, so some PDFs may not work. Ask your developer to update it.', $items['business_plus_templates']['value'] );
+		$this->assertStringContainsString( 'Contact GravityPDF.com to upgrade them, or delete them.', $items['business_plus_templates']['value'] );
 		$this->assertStringContainsString( '#business-plus--tier-2-template-upgrade-guide', $items['business_plus_templates']['value'] );
 
 		$this->delete_legacy_templates( $path );
