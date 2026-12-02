@@ -2107,6 +2107,24 @@ class Test_PDF extends WP_UnitTestCase {
 		];
 	}
 
+	public function test_core_template_styles_ignore_invalid_values() {
+		$html = $this->view->load_core_template_styles(
+			[
+				'font'             => 'dejavusans;} body{background:url(x)',
+				'font_colour'      => 'red;background:url(x)',
+				'font_size'        => '10;background:url(x)',
+				'background_color' => '#000;background:url(x)',
+			],
+			[ 'id' => 0 ]
+		);
+
+		$this->assertStringNotContainsString( 'url(x)', $html );
+		$this->assertStringContainsString( 'color: #333;', $html );
+		$this->assertStringContainsString( 'font-size: 10pt;', $html );
+		$this->assertStringContainsString( 'font-family: dejavusansbodybackgroundurlx, sans-serif;', $html );
+		$this->assertStringContainsString( 'background-color: #FFF;', $html );
+	}
+
 	/**
 	 * Check that we're correctly process a valid HTML structure
 	 *
@@ -2652,7 +2670,7 @@ class Test_PDF extends WP_UnitTestCase {
 		$results = ob_get_clean();
 
 		/* Test the results */
-		$this->assertNotFalse( strpos( $results, 'font-family: Arial, sans-serif;' ) );
+		$this->assertNotFalse( strpos( $results, 'font-family: arial, sans-serif;' ) );
 		$this->assertNotFalse( strpos( $results, 'font-size: 12pt;' ) );
 		$this->assertNotFalse( strpos( $results, 'color: #CCC' ) );
 
