@@ -2765,7 +2765,7 @@ class Model_PDF extends Helper_Abstract_Model {
 		$form_id  = $form['id'] ?? '';
 		$entry_id = $entry['id'] ?? '';
 
-		$key = $form_id . $entry_id;
+		$key = $form_id . '-' . $entry_id;
 
 		if ( isset( $cache[ $key ] ) ) {
 			return $cache[ $key ];
