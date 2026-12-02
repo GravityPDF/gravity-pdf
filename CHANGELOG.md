@@ -4,6 +4,23 @@
 
 ### 6.18.2
 * 🔒 Security: Harden signed PDF URLs
+* 🔒 Security: Harden file loading in PDFs
+* 🔒 Security: Harden PDF appearance settings
+* 🔒 Security: Randomize PDF temporary folder names
+* 🔒 Security: Harden the PDF settings pages
+* 🧹 Housekeeping: Add inline description clarifying how Logged Out Timeout works
+* 🧹 Housekeeping: Skip loading Algolia analytics on the Help tab
+* 🧹 Housekeeping: Give the deprecated mPDF class the same PDF settings as Gravity PDF
+* 🧹 Housekeeping: Standardize how the Signature field image is output in PDFs
+* 🧹 Housekeeping: Standardize how the List field is output in PDFs
+* 🐞 Bug: Only serve PDFs of trashed or spam entries to admins
+* 🐞 Bug: Ignore multiple entry IDs in legacy PDF links
+* 🐞 Bug: Normalize HTML attribute quotes in PDFs
+* 🐞 Bug: Skip trashed, spam and unrelated entries in Nested Forms fields
+* 🐞 Bug: Show an inconclusive temporary folder check on the System Status page
+* 🐞 Bug: Fix a Populate Anything caching issue when generating multiple PDFs
+* 🐞 Bug: Fix PHP errors from malformed PDF link parameters
+* 🐞 Bug: Fix a PHP error when the uninstaller can't remove a folder
 
 ### 6.18.1
 * 🧹 Housekeeping: Update the PDF library
