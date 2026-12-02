@@ -7,3 +7,13 @@ if ( ! class_exists( 'GP_Field_Nested_Form' ) ) {
 		public $type = 'form';
 	}
 }
+
+if ( ! class_exists( 'GPNF_Entry' ) ) {
+	class GPNF_Entry {
+		public static $editable = [];
+
+		public static function can_current_user_edit_entry( $entry ) {
+			return in_array( (int) $entry['id'], self::$editable, true );
+		}
+	}
+}

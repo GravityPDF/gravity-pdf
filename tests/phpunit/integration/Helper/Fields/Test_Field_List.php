@@ -66,4 +66,42 @@ class Test_Field_List extends TestCase {
 		$this->assertSame( 'Row 3 a', $value[1]['Column 1'] );
 		$this->assertSame( 'Row 3 b', $value[1]['Column 2'] );
 	}
+
+	/**
+	 * @dataProvider provider_value_not_a_list
+	 */
+	public function test_value_not_a_list( $stored ) {
+		$field = new GF_Field_List( [
+			'id' => 1,
+		] );
+
+		$entry = [
+			'form_id' => 0,
+			'1'       => $stored,
+		];
+
+		Field_List_Stub_Object::$woken = false;
+
+		$pdf_field = new Field_List( $field, $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() );
+
+		$this->assertSame( [], $pdf_field->value() );
+		$this->assertFalse( Field_List_Stub_Object::$woken );
+	}
+
+	public function provider_value_not_a_list() {
+		return [
+			'empty'             => [ '' ],
+			'plain text'        => [ 'Row 1' ],
+			'serialized string' => [ serialize( 'Row 1' ) ],
+			'object'            => [ serialize( new Field_List_Stub_Object() ) ],
+		];
+	}
+}
+
+class Field_List_Stub_Object {
+	public static $woken = false;
+
+	public function __wakeup() {
+		self::$woken = true;
+	}
 }

@@ -10,6 +10,7 @@ use GFPDF\Helper\Helper_Field_Container;
 use GFPDF\Helper\Helper_Field_Container_Gf25;
 use GFPDF\Helper\Helper_Misc;
 use GP_Field_Nested_Form;
+use GPNF_Entry;
 use GPDFAPI;
 
 /**
@@ -78,7 +79,7 @@ class Field_Form extends Helper_Abstract_Fields {
 		$field_id = $this->field->id;
 		foreach ( $value as $key => $id ) {
 			$entry = $this->gform->get_entry( (int) trim( $id ) );
-			if ( is_wp_error( $entry ) ) {
+			if ( is_wp_error( $entry ) || ! $this->is_child_entry( $entry ) ) {
 				continue;
 			}
 
@@ -97,6 +98,53 @@ class Field_Form extends Helper_Abstract_Fields {
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Check the entry belongs to this field and parent entry
+	 *
+	 * @param array $entry The nested form entry
+	 *
+	 * @return bool
+	 *
+	 * @since 6.18.2
+	 */
+	protected function is_child_entry( $entry ) {
+		/* Same status rule GP Nested Forms uses to list a parent's children */
+		$status = ( $this->entry['status'] ?? '' ) === 'trash' ? 'trash' : 'active';
+		if ( (int) $entry['form_id'] !== (int) $this->field->gpnfForm || $entry['status'] !== $status ) {
+			return false;
+		}
+
+		if ( (string) $this->get_entry_meta( $entry, 'gpnf_entry_nested_form_field' ) !== (string) $this->field->id ) {
+			return false;
+		}
+
+		if ( ! empty( $this->entry['id'] ) ) {
+			/* GP Nested Forms' own opt-in to trust the field's stored child IDs */
+			if ( gf_apply_filters( [ 'gpnf_should_use_static_value', $this->field->formId, $this->field->id ], false, $this->field, $this->entry ) ) {
+				return true;
+			}
+
+			return (string) $this->get_entry_meta( $entry, 'gpnf_entry_parent' ) === (string) $this->entry['id'];
+		}
+
+		/* A parent not saved yet, e.g. in a preview, can only show the visitor's own children */
+		return is_callable( [ GPNF_Entry::class, 'can_current_user_edit_entry' ] ) && GPNF_Entry::can_current_user_edit_entry( $entry );
+	}
+
+	/**
+	 * GP Nested Forms registers its meta with the entry, so it's usually loaded already
+	 *
+	 * @param array  $entry
+	 * @param string $key
+	 *
+	 * @return mixed
+	 *
+	 * @since 6.18.2
+	 */
+	protected function get_entry_meta( $entry, $key ) {
+		return $entry[ $key ] ?? gform_get_meta( $entry['id'], $key );
 	}
 
 	/**

@@ -158,7 +158,7 @@ class Field_List extends Helper_Abstract_Fields {
 	/**
 	 * Get the standard GF value of this field
 	 *
-	 * @return string|array
+	 * @return array
 	 *
 	 * @since 4.0
 	 */
@@ -167,11 +167,14 @@ class Field_List extends Helper_Abstract_Fields {
 			return $this->cache();
 		}
 
-		$value = maybe_unserialize( $this->get_value() );
+		/* Mirrors GFCommon::maybe_unserialize() (GF 3.1.1+) */
+		$value = $this->get_value();
+		if ( is_serialized( $value ) ) {
+			$value = @unserialize( trim( $value ), [ 'allowed_classes' => false ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged
+		}
 
-		/* make sure value is an array */
 		if ( ! is_array( $value ) ) {
-			$value = [ $value ];
+			$value = [];
 		}
 
 		/* Remove empty rows */
