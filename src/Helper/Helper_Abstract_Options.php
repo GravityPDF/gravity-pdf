@@ -1131,10 +1131,11 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 		}
 
 		/* phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per key below */
-		parse_str( wp_unslash( $_POST['_wp_http_referer'] ?? '' ), $referrer );
+		$referer_url = wp_unslash( $_POST['_wp_http_referer'] ?? '' );
+		parse_str( is_string( $referer_url ) ? $referer_url : '', $referrer );
 
 		$all_settings = $this->get_registered_fields();
-		$tab          = sanitize_key( $referrer['tab'] ?? 'general' );
+		$tab          = sanitize_key( $referrer['tab'] ?? '' ) ?: 'general';
 		$settings     = $all_settings[ $tab ] ?? [];
 
 		/*
