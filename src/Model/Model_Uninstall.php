@@ -230,8 +230,8 @@ class Model_Uninstall extends Helper_Abstract_Model {
 					$this->log->error(
 						'Cannot Remove Folder Structure.',
 						[
-							'WP_Error_Message' => $results->get_error_message(),
-							'WP_Error_Code'    => $results->get_error_code(),
+							'WP_Error_Message' => is_wp_error( $results ) ? $results->get_error_message() : '',
+							'WP_Error_Code'    => is_wp_error( $results ) ? $results->get_error_code() : '',
 							'dir'              => $dir,
 						]
 					);
