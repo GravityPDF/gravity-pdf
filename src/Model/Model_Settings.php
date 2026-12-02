@@ -871,6 +871,7 @@ class Model_Settings extends Helper_Abstract_Model {
 		/** @var Model_System_Report $model_system_report */
 		$model_system_report = \GPDFAPI::get_mvc_class( 'Model_System_Report' );
 
-		return $model_system_report->test_public_tmp_directory_access();
+		/* An inconclusive test reads as protected, as before 6.18.2 */
+		return $model_system_report->test_public_tmp_directory_access() !== false;
 	}
 }

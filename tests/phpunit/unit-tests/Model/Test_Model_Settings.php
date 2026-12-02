@@ -860,6 +860,15 @@ class Test_Model_Settings extends WP_UnitTestCase {
 		remove_filter( 'pre_http_request', $api_response );
 	}
 
+	public function test_deprecated_public_tmp_directory_access_reads_an_inconclusive_test_as_protected() {
+		$this->setExpectedDeprecated( 'GFPDF\\Model\\Model_Settings::test_public_tmp_directory_access' );
+
+		add_filter( 'pre_http_request', fn() => new \WP_Error( 'http_request_failed', 'timeout' ) );
+		$this->assertTrue( $this->model->test_public_tmp_directory_access() );
+
+		add_filter( 'pre_http_request', fn() => [ 'response' => [ 'code' => 200 ], 'body' => 'failed-if-read' ], 11 );
+		$this->assertFalse( $this->model->test_public_tmp_directory_access() );
+	}
 }
 
 class ModelSettingsAddon extends Helper_Abstract_Addon {

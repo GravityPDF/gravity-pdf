@@ -43,7 +43,8 @@ class Test_View_System_Report extends WP_UnitTestCase {
 
 	public function test_temp_folder_protected_success() {
 		$this->assertStringNotContainsString( 'be publicly accessed', $this->view->get_temp_folder_protected( true ) );
-		$this->assertStringContainsString( 'be publicly accessed', $this->view->get_temp_folder_protected( false ) );
+		$this->assertStringContainsString( 'detected the PDFs', $this->view->get_temp_folder_protected( false ) );
+		$this->assertStringContainsString( 'check whether the PDFs', $this->view->get_temp_folder_protected( null ) );
 	}
 
 	public function test_allow_url_fopen_success() {
@@ -54,6 +55,7 @@ class Test_View_System_Report extends WP_UnitTestCase {
 	public function test_get_icon() {
 		$this->assertStringContainsString( 'yes', $this->view->get_icon( true ) );
 		$this->assertStringContainsString( 'error', $this->view->get_icon( false ) );
+		$this->assertStringContainsString( 'warning', $this->view->get_icon( null ) );
 
 	}
 

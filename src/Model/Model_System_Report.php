@@ -483,64 +483,55 @@ class Model_System_Report extends Helper_Abstract_Model {
 
 		return [
 			'value'        => $this->getController()->view->get_temp_folder_protected( $permission ),
-			'value_export' => $permission ? 'Yes' : 'No',
+			'value_export' => $permission === null ? 'Unknown' : ( $permission ? 'Yes' : 'No' ),
 		];
 	}
 
 	/**
 	 * Check if we can publicly access a file in the PDF Temporary folder
 	 *
+	 * @return bool|null True if protected, false if publicly readable, null if the test could not run
+	 *
 	 * @since 6.0
 	 */
-	public function test_public_tmp_directory_access(): bool {
+	public function test_public_tmp_directory_access(): ?bool {
 		$tmp_dir       = $this->data->template_tmp_location;
 		$tmp_test_file = 'public_tmp_directory_test.txt';
-		$return        = true;
 
-		/* create our file */
-		file_put_contents( $tmp_dir . $tmp_test_file, 'failed-if-read' );
-
-		/* verify text file exists */
-		if ( is_file( $tmp_dir . $tmp_test_file ) ) {
-
-			$site_url = $this->misc->convert_path_to_url( $tmp_dir );
-			if ( $site_url !== false ) {
-
-				$response = wp_remote_get( $site_url . $tmp_test_file );
-
-				if ( ! is_wp_error( $response ) ) {
-
-					/*
-					 * Check if the web server responded with an OK status code.
-					 * If we can read the contents of the file, then mark as failed
-					 */
-					if (
-						isset( $response['response']['code'] ) &&
-						$response['response']['code'] === 200 &&
-						isset( $response['body'] ) &&
-						$response['body'] === 'failed-if-read'
-					) {
-						$response_object = $response['http_response'];
-						$raw_response    = $response_object->get_response_object();
-
-						$this->log->warning(
-							'PDF temporary directory not protected',
-							[
-								'url'         => $raw_response->url,
-								'status_code' => $raw_response->status_code,
-								'response'    => $raw_response->raw,
-							]
-						);
-
-						$return = false;
-					}
-				}
-			}
-
-			@unlink( $tmp_dir . $tmp_test_file ); /* phpcs:ignore */
+		/* phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents */
+		if ( @file_put_contents( $tmp_dir . $tmp_test_file, 'failed-if-read' ) === false ) {
+			return null;
 		}
 
-		return $return;
+		/* A folder without a URL sits outside the website */
+		$site_url = $this->misc->convert_path_to_url( $tmp_dir );
+		if ( $site_url === false ) {
+			wp_delete_file( $tmp_dir . $tmp_test_file );
+
+			return true;
+		}
+
+		$response = wp_remote_get( $site_url . $tmp_test_file );
+		wp_delete_file( $tmp_dir . $tmp_test_file );
+
+		$code = wp_remote_retrieve_response_code( $response );
+		if ( $code === '' || $code >= 500 ) {
+			return null;
+		}
+
+		if ( $code === 200 && wp_remote_retrieve_body( $response ) === 'failed-if-read' ) {
+			$this->log->warning(
+				'PDF temporary directory not protected',
+				[
+					'url'         => $site_url . $tmp_test_file,
+					'status_code' => $code,
+				]
+			);
+
+			return false;
+		}
+
+		return true;
 	}
 
 	/**

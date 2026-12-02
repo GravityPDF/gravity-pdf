@@ -60,9 +60,16 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
+	 * @param bool|null $results Null shows a warning
+	 *
 	 * @since 6.0
+	 * @since 6.18.2 Accepts null
 	 */
-	public function get_icon( bool $results ): string {
+	public function get_icon( ?bool $results ): string {
+		if ( $results === null ) {
+			return $this->markup_warning;
+		}
+
 		return $results ? $this->markup_yes : $this->markup_no;
 	}
 
@@ -103,15 +110,23 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
+	 * @param bool|null $is_protected Null when the test could not run
+	 *
 	 * @since 6.0
 	 */
-	public function get_temp_folder_protected( bool $is_protected ): string {
+	public function get_temp_folder_protected( ?bool $is_protected ): string {
 		$output = $this->get_icon( $is_protected );
-
-		if ( ! $is_protected ) {
-			$output .= ' ' . sprintf( esc_html__( "We've detected the PDFs saved in Gravity PDF's %1\$stmp%2\$s directory can be publicly accessed.", 'gravity-pdf' ), '<code>', '</code>' );
-			$output .= ' ' . sprintf( esc_html__( 'We recommend you use our %1$sgfpdf_tmp_location%2$s filter to %3$smove the folder outside your public website directory%4$s.', 'gravity-pdf' ), '<code>', '</code>', '<a href="https://docs.gravitypdf.com/developers/filters/gfpdf_tmp_location/">', '</a>' );
+		if ( $is_protected ) {
+			return $output;
 		}
+
+		if ( $is_protected === null ) {
+			$output .= ' ' . sprintf( esc_html__( "We couldn't check whether the PDFs saved in Gravity PDF's %1\$stmp%2\$s directory can be publicly accessed.", 'gravity-pdf' ), '<code>', '</code>' );
+		} else {
+			$output .= ' ' . sprintf( esc_html__( "We've detected the PDFs saved in Gravity PDF's %1\$stmp%2\$s directory can be publicly accessed.", 'gravity-pdf' ), '<code>', '</code>' );
+		}
+
+		$output .= ' ' . sprintf( esc_html__( 'We recommend you use our %1$sgfpdf_tmp_location%2$s filter to %3$smove the folder outside your public website directory%4$s.', 'gravity-pdf' ), '<code>', '</code>', '<a href="https://docs.gravitypdf.com/developers/filters/gfpdf_tmp_location/">', '</a>' );
 
 		return $output;
 	}

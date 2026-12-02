@@ -1376,15 +1376,13 @@ class Test_PDF extends WP_UnitTestCase {
 	 * @since 6.18.0
 	 */
 	public function test_tmp_path_keeps_ids_apart( $a, $b ) {
-		global $gfpdf;
-
 		$settings = [ 'id' => '556690c67856b' ];
 		$path_a   = $this->get_pdf_helper( [ 'form_id' => $a[0], 'id' => $a[1] ], $settings )->get_path();
 		$path_b   = $this->get_pdf_helper( [ 'form_id' => $b[0], 'id' => $b[1] ], $settings )->get_path();
 
 		$blog_id = get_current_blog_id();
-		$this->assertSame( $gfpdf->data->template_tmp_location . "$blog_id-{$a[0]}-{$a[1]}-556690c67856b/", $path_a );
-		$this->assertSame( $gfpdf->data->template_tmp_location . "$blog_id-{$b[0]}-{$b[1]}-556690c67856b/", $path_b );
+		$this->assertSame( $this->get_expected_tmp_path( "$blog_id-{$a[0]}-{$a[1]}-556690c67856b" ), $path_a );
+		$this->assertSame( $this->get_expected_tmp_path( "$blog_id-{$b[0]}-{$b[1]}-556690c67856b" ), $path_b );
 	}
 
 	/**
@@ -1393,8 +1391,6 @@ class Test_PDF extends WP_UnitTestCase {
 	 * @since 6.18.0
 	 */
 	public function test_tmp_path_is_site_aware() {
-		global $gfpdf;
-
 		if ( ! is_multisite() ) {
 			$this->markTestSkipped( 'Not running multisite tests' );
 		}
@@ -1409,9 +1405,14 @@ class Test_PDF extends WP_UnitTestCase {
 		$path_b = $this->get_pdf_helper( $entry, $settings )->get_path();
 		restore_current_blog();
 
-		$tmp = $gfpdf->data->template_tmp_location;
-		$this->assertSame( $tmp . "$blog_a-1-1-556690c67856b/", $path_a );
-		$this->assertSame( $tmp . "$blog_b-1-1-556690c67856b/", $path_b );
+		$this->assertSame( $this->get_expected_tmp_path( "$blog_a-1-1-556690c67856b" ), $path_a );
+		$this->assertSame( $this->get_expected_tmp_path( "$blog_b-1-1-556690c67856b" ), $path_b );
+	}
+
+	protected function get_expected_tmp_path( string $folder ): string {
+		global $gfpdf;
+
+		return $gfpdf->data->template_tmp_location . $folder . '-' . substr( wp_hash( $folder ), 0, 16 ) . '/';
 	}
 
 	/**

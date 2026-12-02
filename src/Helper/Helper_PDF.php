@@ -606,13 +606,16 @@ class Helper_PDF {
 
 		if ( empty( $path ) ) {
 			/* Separators keep form/entry ids apart; the blog id stops sites colliding in the shared network tmp folder */
-			$path = $this->data->template_tmp_location . sprintf(
-				'%d-%d-%d-%s/',
+			$folder = sprintf(
+				'%d-%d-%d-%s',
 				get_current_blog_id(),
 				$this->entry['form_id'],
 				$this->entry['id'],
 				sanitize_html_class( (string) $this->settings['id'] )
 			);
+
+			/* A keyed hash, so later requests can rebuild the folder name */
+			$path = $this->data->template_tmp_location . $folder . '-' . substr( wp_hash( $folder ), 0, 16 ) . '/';
 		} elseif ( substr( $path, -1 ) !== '/' ) {
 			/* ensure the path ends with a forward slash */
 			$path .= '/';

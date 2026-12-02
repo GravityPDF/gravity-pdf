@@ -2241,7 +2241,7 @@ class Model_PDF extends Helper_Abstract_Model {
 
 			/* Verify we are only deleting files in the designated tmp directory */
 			$path_to_test = realpath( $path );
-			if ( $path_to_test === false || strpos( $path_to_test, $tmp_path_directory ) !== 0 || ! is_dir( $path ) ) {
+			if ( $path_to_test === false || strpos( $path_to_test, rtrim( (string) $tmp_path_directory, '/\\' ) . DIRECTORY_SEPARATOR ) !== 0 || ! is_dir( $path ) ) {
 				continue;
 			}
 
