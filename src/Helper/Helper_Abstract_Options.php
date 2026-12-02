@@ -1150,15 +1150,16 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 		$gfpdf_options = $this->settings;
 
 		/* phpcs:ignore WordPress.Security.NonceVerification.Missing */
-		if ( empty( $_POST['_wp_http_referer'] ) || empty( $_POST['option_page'] ) || $_POST['option_page'] !== 'gfpdf_settings' ) {
+		if ( ( $_POST['option_page'] ?? '' ) !== 'gfpdf_settings' ) {
 			return $input;
 		}
 
 		/* phpcs:ignore WordPress.Security.NonceVerification.Missing */
-		parse_str( $_POST['_wp_http_referer'], $referrer );
+		$referer_url = $_POST['_wp_http_referer'] ?? '';
+		parse_str( is_string( $referer_url ) ? $referer_url : '', $referrer );
 
 		$all_settings = $this->get_registered_fields();
-		$tab          = sanitize_key( $referrer['tab'] ?? 'general' );
+		$tab          = sanitize_key( $referrer['tab'] ?? '' ) ?: 'general';
 		$settings     = ( ! empty( $all_settings[ $tab ] ) && $tab !== 'tools' ) ? $all_settings[ $tab ] : [];
 
 		/*
