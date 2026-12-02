@@ -6,6 +6,7 @@ use Exception;
 use GFPDF\Helper\Log\Context_Logger;
 use GFPDF\Helper\Mpdf\Request;
 use GFPDF\Statics\Cache;
+use GFPDF\Statics\Local_Files;
 use GFPDF_Vendor\Mpdf\Config\FontVariables;
 use GFPDF\Helper\Mpdf\Mpdf;
 use GFPDF\Model\Model_Font_Downloader;
@@ -764,6 +765,7 @@ class Helper_PDF {
 			'fontDir'                => [ $this->data->template_font_location ],
 			'fontdata'               => apply_filters( 'mpdf_font_data', ( new FontVariables() )->getDefaults()['fontdata'] ),
 			'tempDir'                => $this->data->mpdf_tmp_location,
+			'allowedLocalPaths'      => Local_Files::get_allowed_folders(),
 
 			'allow_output_buffering' => true,
 			'autoLangToFont'         => true,

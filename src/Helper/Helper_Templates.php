@@ -4,6 +4,7 @@ namespace GFPDF\Helper;
 
 use Exception;
 use GPDFAPI;
+use GFPDF\Statics\Local_Files;
 use GFPDF\Statics\Upload_Size;
 use GFPDF_Vendor\Psr\Log\LoggerInterface;
 use stdClass;
@@ -322,19 +323,19 @@ class Helper_Templates {
 
 		/* Check if template found in multisite PDF working directory */
 		$path_to_test = is_multisite() ? realpath( $this->data->multisite_template_location . $template_id . '.php' ) : false;
-		if ( $path_to_test !== false && strpos( $path_to_test, realpath( $this->data->multisite_template_location ) ) === 0 ) {
+		if ( $path_to_test !== false && Local_Files::is_in_folder( $path_to_test, $this->data->multisite_template_location ) ) {
 			return $path_to_test;
 		}
 
 		/* Check if template found in PDF working directory */
 		$path_to_test = realpath( $this->data->template_location . $template_id . '.php' );
-		if ( $path_to_test !== false && strpos( $path_to_test, realpath( $this->data->template_location ) ) === 0 ) {
+		if ( Local_Files::is_in_folder( $path_to_test, $this->data->template_location ) ) {
 			return $path_to_test;
 		}
 
 		/* Check if template found in the core template files */
 		$path_to_test = realpath( PDF_PLUGIN_DIR . 'src/templates/' . $template_id . '.php' );
-		if ( $include_core && $path_to_test !== false && strpos( $path_to_test, realpath( realpath( PDF_PLUGIN_DIR . 'src/templates/' ) ) ) === 0 ) {
+		if ( $include_core && Local_Files::is_in_folder( $path_to_test, PDF_PLUGIN_DIR . 'src/templates/' ) ) {
 			return $path_to_test;
 		}
 
@@ -679,7 +680,7 @@ class Helper_Templates {
 
 		foreach ( $config_paths as $path ) {
 			$file = realpath( $path . $template_id . '.php' );
-			if ( $file !== false && strpos( $file, realpath( $path ) ) === 0 ) {
+			if ( Local_Files::is_in_folder( $file, $path ) ) {
 				return $file;
 			}
 		}
@@ -847,8 +848,8 @@ class Helper_Templates {
 		$template .= '.png';
 		foreach ( $image_paths as $url => $path ) {
 			$file = realpath( $path . $template );
-			if ( $file !== false && strpos( $file, realpath( $path ) ) === 0 ) {
-				return ( $type === 'url' ) ? $url . $template : realpath( $path . $template );
+			if ( Local_Files::is_in_folder( $file, $path ) ) {
+				return ( $type === 'url' ) ? $url . $template : $file;
 			}
 		}
 

@@ -6,6 +6,7 @@ use DOMElement;
 use Exception;
 use GFCommon;
 use GFPDF\Model\Model_Install;
+use GFPDF\Statics\Local_Files;
 use GFPDF_Vendor\Psr\Log\LoggerInterface;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -390,7 +391,7 @@ class Helper_Misc {
 		foreach ( $folders as $folder ) {
 			$folder_path = realpath( $folder );
 
-			if ( $folder_path !== false && strpos( $path_to_test, $folder_path ) === 0 ) {
+			if ( $folder_path !== false && ( $path_to_test === $folder_path || strpos( $path_to_test, rtrim( $folder_path, '/\\' ) . DIRECTORY_SEPARATOR ) === 0 ) ) {
 				$allowed_to_delete = true;
 				break;
 			}
@@ -760,39 +761,20 @@ class Helper_Misc {
 
 		/* Mostly we'll be accessing files in the upload directory, so attempt that first */
 		$upload = wp_upload_dir();
+		$bases  = [
+			[ $upload['baseurl'], $upload['basedir'] ],
+			[ WP_CONTENT_URL, WP_CONTENT_DIR ],
+			[ home_url(), Local_Files::get_home_folder() ],
+			[ site_url(), ABSPATH ],
+		];
 
-		$try_path = str_replace( $upload['baseurl'], $upload['basedir'], $url );
+		foreach ( $bases as [ $base_url, $base_path ] ) {
+			$try_path = str_replace( $base_url, $base_path, $url );
 
-		if ( is_file( $try_path ) ) {
-			return $try_path;
-		}
-
-		/* If WP_CONTENT_DIR and WP_CONTENT_URL are set we'll try them */
-		if ( defined( 'WP_CONTENT_DIR' ) && defined( 'WP_CONTENT_URL' ) ) {
-			$try_path = str_replace( WP_CONTENT_URL, WP_CONTENT_DIR, $url );
-
-			if ( is_file( $try_path ) ) {
+			/* Local paths only */
+			if ( strpos( $try_path, '://' ) === false && is_file( $try_path ) && Local_Files::is_allowed( $try_path ) ) {
 				return $try_path;
 			}
-		}
-
-		/* Include our get_home_path functionality */
-		if ( ! function_exists( 'get_home_path' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-
-		/* If that didn't work let's try the home url instead */
-		$try_path = str_replace( home_url(), get_home_path(), $url );
-
-		if ( is_file( $try_path ) ) {
-			return $try_path;
-		}
-
-		/* If that didn't work let's try the site url instead */
-		$try_path = str_replace( site_url(), ABSPATH, $url );
-
-		if ( is_file( $try_path ) ) {
-			return $try_path;
 		}
 
 		/* If we are here we couldn't locate the file */

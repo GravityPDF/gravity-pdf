@@ -599,4 +599,20 @@ class Test_Helper_Templates extends TestCase {
 
 		$this->assertSame( [ $entry['id'] ], $data['lead_ids'] );
 	}
+
+	public function test_get_template_path_by_id_ignores_a_folder_sharing_the_name_prefix() {
+		global $gfpdf;
+
+		$sibling = untrailingslashit( $gfpdf->data->template_location ) . '-sibling/';
+		wp_mkdir_p( $sibling );
+		touch( $sibling . 'gfpdf-sibling.php' );
+
+		try {
+			$this->expectException( \Exception::class );
+			$this->templates->get_template_path_by_id( '../' . basename( $sibling ) . '/gfpdf-sibling', false );
+		} finally {
+			unlink( $sibling . 'gfpdf-sibling.php' );
+			rmdir( $sibling );
+		}
+	}
 }

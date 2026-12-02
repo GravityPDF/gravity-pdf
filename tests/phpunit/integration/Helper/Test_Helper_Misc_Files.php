@@ -126,6 +126,19 @@ class Test_Helper_Misc_Files extends TestCase {
 		$this->assertSame( [ $data->template_tmp_location ], $windows );
 	}
 
+	public function test_rmdir_refuses_a_folder_sharing_the_name_prefix() {
+		global $gfpdf;
+
+		$sibling = untrailingslashit( $gfpdf->data->template_location ) . '-sibling';
+		wp_mkdir_p( $sibling );
+
+		try {
+			$this->assertInstanceOf( \WP_Error::class, $this->misc->rmdir( $sibling ) );
+		} finally {
+			rmdir( $sibling );
+		}
+	}
+
 	/**
 	 * @since 6.18.0
 	 */

@@ -221,6 +221,23 @@ class Test_Helper_PDF extends TestCase {
 		$this->assertInstanceOf( \GFPDF\Helper\Mpdf\Mpdf::class, $this->pdf->get_pdf_class() );
 	}
 
+	public function test_init_limits_mpdf_to_the_allowed_local_folders() {
+		$config = [];
+		add_filter(
+			'gfpdf_mpdf_class_config',
+			function ( $settings ) use ( &$config ) {
+				$config = $settings;
+
+				return $settings;
+			}
+		);
+
+		$this->pdf->set_output_type( 'SAVE' );
+		$this->pdf->init();
+
+		$this->assertSame( \GFPDF\Statics\Local_Files::get_allowed_folders(), $config['allowedLocalPaths'] );
+	}
+
 	public function test_mpdf_finds_fonts_with_the_on_demand_finder() {
 		$this->pdf->set_output_type( 'SAVE' );
 		$this->pdf->init();
