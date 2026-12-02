@@ -33,6 +33,7 @@ export const HelpContainer = () => {
 		<InstantSearch
 			searchClient={algoliaClient}
 			indexName="gravitypdf"
+			insights={false}
 			future={{
 				preserveSharedStateOnUnmount: true,
 			}}
