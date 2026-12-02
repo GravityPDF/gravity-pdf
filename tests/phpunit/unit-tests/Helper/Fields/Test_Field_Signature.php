@@ -41,6 +41,28 @@ class Test_Field_Signature extends WP_UnitTestCase {
 		}
 	}
 
+	/**
+	 * @dataProvider provider_value_file_name
+	 */
+	public function test_value_file_name( $stored ) {
+		$entry                        = $GLOBALS['GFPDF_Test']->entries['all-form-fields'][0];
+		$entry[ $this->gf_field->id ] = $stored;
+
+		$value = ( new Field_Signature( $this->gf_field, $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() ) )->value();
+
+		$this->assertSame( \GFFormsModel::get_upload_root() . 'signatures/signature.png', $value['path'] );
+		$this->assertSame( \GFFormsModel::get_upload_url_root() . 'signatures/signature.png', $value['url'] );
+	}
+
+	public function provider_value_file_name() {
+		return [
+			'file name'     => [ 'signature.png' ],
+			'relative path' => [ '../../signature.png' ],
+			'absolute path' => [ '/tmp/signature.png' ],
+			'windows path'  => [ '..\\..\\signature.png' ],
+		];
+	}
+
 	public function test_html_with_windows_drive_path() {
 		$entry = $GLOBALS['GFPDF_Test']->entries['all-form-fields'][0];
 		$field = new class( $this->gf_field, $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() ) extends Field_Signature {

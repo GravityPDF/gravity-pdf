@@ -107,8 +107,9 @@ class Field_Signature extends Helper_Abstract_Fields {
 			$path                  = $this->misc->convert_url_to_path( $signature_name );
 			$signature_upload_path = $path !== false && filesize( $path ) ? trailingslashit( dirname( $path ) ) : $signature_upload_path;
 			$signature_upload_url  = trailingslashit( dirname( $signature_name ) );
-			$signature_name        = wp_basename( $signature_name );
 		}
+
+		$signature_name = wp_basename( $signature_name );
 
 		/* Get some sane signature defaults */
 		$width  = 75;
