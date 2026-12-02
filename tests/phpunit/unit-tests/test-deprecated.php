@@ -144,4 +144,13 @@ class Test_Deprecated extends WP_UnitTestCase {
 
 		$this->assertEquals( 'form-50-entry-2091.pdf', PDF_Common::get_pdf_filename( 50, 2091 ) );
 	}
+
+	public function test_get_ids_ignores_an_array_parameter() {
+		$this->setExpectedDeprecated( 'PDF_Common::get_ids' );
+
+		$_GET['fid'] = 1;
+		$_GET['lid'] = [ '1,2' ];
+
+		$this->assertFalse( PDF_Common::get_ids() );
+	}
 }

@@ -195,7 +195,8 @@ class PDF_Common extends GFPDF_Deprecated_Abstract {
 		global $form_id, $lead_id, $lead_ids;
 
 		$form_id  = ! empty( (int) $form_id ) ? (int) $form_id : (int) rgget( 'fid' );
-		$lead_ids = ( $lead_id ) ? [ (int) $lead_id ] : array_filter( array_map( 'intval', explode( ',', rgget( 'lid' ) ) ) );
+		$lid      = rgget( 'lid' );
+		$lead_ids = ( $lead_id ) ? [ (int) $lead_id ] : array_filter( array_map( 'intval', explode( ',', is_array( $lid ) ? '' : $lid ) ) );
 
 		/* If form ID and lead ID hasn't been set stop the PDF from attempting to generate */
 		if ( empty( $form_id ) || empty( $lead_ids ) ) {
