@@ -94,11 +94,10 @@ class Helper_Misc {
 			return false;
 		}
 
-		if ( strpos( $page, 'gfpdf-' ) !== 0 && strtoupper( $subview ) !== 'PDF' ) {
-			return false;
-		}
+		/* WordPress checks access to the page, so the PDF subview only counts on a Gravity Forms page */
+		$is_pdf_subview = strtoupper( $subview ) === 'PDF' && in_array( $page, [ 'gf_settings', 'gf_edit_forms' ], true );
 
-		return true;
+		return strpos( $page, 'gfpdf-' ) === 0 || $is_pdf_subview;
 	}
 
 	/**
