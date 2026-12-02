@@ -36,6 +36,26 @@
 * 💻 Developer: Every class that lost a method in 7.0 uses the new `Helper_Trait_Removed_Methods`, so calling one of those methods emits a `_deprecated_function()` notice and returns `null` rather than ending the request with an "undefined method" fatal. The views report the same thing through `_doing_it_wrong()`, from the `__call()` they already had. It is a report, not a shim: the method does nothing, a filter callback routed through it hands back `null` in place of the value it was given, and `is_callable()` now answers true for any name on these classes — so the call still has to go
 * 🧹 Housekeeping: The version 3 detections added in 6.17 move from Deprecated Features to Unsupported Features, so the System Status and Site Health reports list them under their own heading and the admin notice is shown as an error rather than a warning
 
+### 6.18.2
+* 🔒 Security: Harden signed PDF URLs
+* 🔒 Security: Harden file loading in PDFs
+* 🔒 Security: Harden PDF appearance settings
+* 🔒 Security: Randomize PDF temporary folder names
+* 🔒 Security: Harden the PDF settings pages
+* 🧹 Housekeeping: Add inline description clarifying how Logged Out Timeout works
+* 🧹 Housekeeping: Skip loading Algolia analytics on the Help tab
+* 🧹 Housekeeping: Give the deprecated mPDF class the same PDF settings as Gravity PDF
+* 🧹 Housekeeping: Standardize how the Signature field image is output in PDFs
+* 🧹 Housekeeping: Standardize how the List field is output in PDFs
+* 🐞 Bug: Only serve PDFs of trashed or spam entries to admins
+* 🐞 Bug: Ignore multiple entry IDs in legacy PDF links
+* 🐞 Bug: Normalize HTML attribute quotes in PDFs
+* 🐞 Bug: Skip trashed, spam and unrelated entries in Nested Forms fields
+* 🐞 Bug: Show an inconclusive temporary folder check on the System Status page
+* 🐞 Bug: Fix a Populate Anything caching issue when generating multiple PDFs
+* 🐞 Bug: Fix PHP errors from malformed PDF link parameters
+* 🐞 Bug: Fix a PHP error when the uninstaller can't remove a folder
+
 ### 6.18.1
 * 🧹 Housekeeping: Update the PDF library
 * 🧹 Housekeeping: Reduce core font size by 10% on new installations
