@@ -42,6 +42,8 @@ class GFPDF\Helper\Fields\Field_Form extends GFPDF\Helper\Helper_Abstract_Fields
     final public function remove_cache()
     protected $cached_results
     protected $pdf_config
+    protected function get_entry_meta($entry, $key)
+    protected function is_child_entry($entry)
     protected function is_choice_value($value)
     protected function parse_choice_text($text)
     protected function process_value_tags($value)
@@ -862,6 +864,7 @@ class GFPDF\Model\Model_PDF extends GFPDF\Helper\Helper_Abstract_Model
     public function middle_active($action, $entry, $settings)
     public function middle_auth_logged_out_user($action, $entry, $settings)
     public function middle_conditional($action, $entry, $settings)
+    public function middle_entry_active($action, $entry, $settings)
     public function middle_logged_out_timeout($action, $entry, $settings)
     public function middle_owner_restriction($action, $entry, $settings)
     public function middle_public_access($action, $entry, $settings)
