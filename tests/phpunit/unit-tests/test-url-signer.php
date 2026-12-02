@@ -238,4 +238,8 @@ class Test_Url_Signer extends WP_UnitTestCase {
 
 		$this->assertFalse( $signer->verify( $signed ) );
 	}
+
+	public function test_verify_rejects_an_array_signature() {
+		$this->assertFalse( ( new Helper_Url_Signer() )->verify( home_url( '/?expires=' . ( time() + 60 ) . '&signature[]=a' ) ) );
+	}
 }

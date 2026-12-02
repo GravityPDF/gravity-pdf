@@ -5,7 +5,7 @@ namespace GFPDF\Helper;
 use GPDFAPI;
 use DateTime;
 use SodiumException;
-use Exception;
+use Throwable;
 
 /**
  * @package     Gravity PDF
@@ -124,7 +124,7 @@ class Helper_Url_Signer implements Helper_Interface_Url_Signer {
 			);
 
 			return $signed_url;
-		} catch ( Exception $e ) {
+		} catch ( Throwable $e ) {
 			$log->error(
 				'PDF URL signing process failed',
 				[
@@ -147,6 +147,11 @@ class Helper_Url_Signer implements Helper_Interface_Url_Signer {
 	 * @since 5.2
 	 */
 	public function verify( $url ) {
+		wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+		if ( is_array( $query['expires'] ?? '' ) || is_array( $query['signature'] ?? '' ) ) {
+			return false;
+		}
+
 		if ( $this->validate( $this->get_encoded_url( $url ) ) ) {
 			return true;
 		}
@@ -175,7 +180,7 @@ class Helper_Url_Signer implements Helper_Interface_Url_Signer {
 					return true;
 				}
 			}
-		} catch ( Exception $e ) {
+		} catch ( Throwable $e ) {
 			// do nothing
 		}
 

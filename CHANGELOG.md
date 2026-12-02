@@ -2,6 +2,9 @@
 
 ## Gravity PDF
 
+### 6.18.2
+* 🔒 Security: Harden signed PDF URLs
+
 ### 6.18.1
 * 🧹 Housekeeping: Update the PDF library
 * 🧹 Housekeeping: Reduce core font size by 10% on new installations

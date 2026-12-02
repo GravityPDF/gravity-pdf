@@ -199,6 +199,7 @@ class Controller_PDF extends Helper_Abstract_Controller implements Helper_Interf
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_public_access' ], 10, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_signed_url_access' ], 15, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_active' ], 20, 3 );
+		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_entry_active' ], 25, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_conditional' ], 30, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_owner_restriction' ], 40, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_logged_out_timeout' ], 50, 3 );
@@ -277,6 +278,10 @@ class Controller_PDF extends Helper_Abstract_Controller implements Helper_Interf
 			return null;
 		}
 
+		if ( ! $this->is_read_request() ) {
+			return null;
+		}
+
 		$this->prevent_index();
 
 		$pid    = $GLOBALS['wp']->query_vars['pid'];
@@ -314,6 +319,14 @@ class Controller_PDF extends Helper_Abstract_Controller implements Helper_Interf
 
 		/* phpcs:disable WordPress.Security.NonceVerification.Recommended */
 		if ( empty( $_GET['gf_pdf'] ) || empty( $_GET['fid'] ) || empty( $_GET['lid'] ) || empty( $_GET['template'] ) ) {
+			return null;
+		}
+
+		if ( is_array( $_GET['lid'] ) || is_array( $_GET['template'] ) ) {
+			return null;
+		}
+
+		if ( ! $this->is_read_request() ) {
 			return null;
 		}
 
@@ -398,6 +411,17 @@ class Controller_PDF extends Helper_Abstract_Controller implements Helper_Interf
 		remove_filter( 'wp_kses_allowed_html', [ $this->view, 'allow_pdf_html' ] );
 		remove_filter( 'safe_style_css', [ $this->view, 'allow_pdf_css' ] );
 		remove_filter( 'pre_kses', [ Kses::class, 'strip_scripts' ] );
+	}
+
+	/**
+	 * Check the current request is a GET or HEAD request
+	 *
+	 * @return bool
+	 *
+	 * @since 6.18.2
+	 */
+	protected function is_read_request() {
+		return in_array( $_SERVER['REQUEST_METHOD'] ?? 'GET', [ 'GET', 'HEAD' ], true );
 	}
 
 	/**

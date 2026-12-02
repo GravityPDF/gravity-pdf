@@ -697,8 +697,9 @@ class Helper_Templates {
 	public function get_config_class( $template_id ) {
 
 		/* Allow a user to change the current template configuration file if they have the appropriate capabilities */
-		if ( rgget( 'template' ) && is_user_logged_in() && $this->gform->has_capability( 'gravityforms_edit_forms' ) ) {
-			$template_id = rgget( 'template' );
+		$requested = rgget( 'template' );
+		if ( $requested && is_string( $requested ) && is_user_logged_in() && $this->gform->has_capability( 'gravityforms_edit_forms' ) ) {
+			$template_id = $requested;
 
 			/* Handle legacy v3 URL structure and strip .php from the end of the template */
 			/* phpcs:ignore WordPress.Security.NonceVerification.Recommended */

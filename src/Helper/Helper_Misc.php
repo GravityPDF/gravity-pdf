@@ -884,10 +884,10 @@ class Helper_Misc {
 	 */
 	public function get_legacy_ids( $entry_id, $settings ) {
 
-		$leads    = rgget( 'lid' );
-		$override = ( $settings['public_access'] ?? '' ) === 'Yes';
+		$leads = rgget( 'lid' );
 
-		if ( $leads && ( $override === true || $this->gform->has_capability( 'gravityforms_view_entries' ) ) ) {
+		/* Only users who can view entries may render more than one */
+		if ( $leads && ! is_array( $leads ) && $this->gform->has_capability( 'gravityforms_view_entries' ) ) {
 			$ids = array_filter( array_map( 'intval', explode( ',', $leads ) ) );
 
 			if ( count( $ids ) > 0 ) {
