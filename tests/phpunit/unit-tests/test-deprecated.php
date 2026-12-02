@@ -145,6 +145,22 @@ class Test_Deprecated extends WP_UnitTestCase {
 		$this->assertEquals( 'form-50-entry-2091.pdf', PDF_Common::get_pdf_filename( 50, 2091 ) );
 	}
 
+	public function test_deprecated_mpdf_uses_the_plugin_http_client_and_hides_its_version() {
+		$this->setExpectedDeprecated( 'mPDF::__construct' );
+
+		$pdf = new \mPDF( 'c' );
+
+		$wrapped = new \ReflectionProperty( \mPDF::class, 'mpdf' );
+		$http    = new \ReflectionProperty( \GFPDF_Vendor\Mpdf\Mpdf::class, 'httpClient' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$wrapped->setAccessible( true );
+			$http->setAccessible( true );
+		}
+
+		$this->assertInstanceOf( \GFPDF\Helper\Mpdf\Request::class, $http->getValue( $wrapped->getValue( $pdf ) ) );
+		$this->assertFalse( $pdf->exposeVersion );
+	}
+
 	public function test_get_ids_ignores_an_array_parameter() {
 		$this->setExpectedDeprecated( 'PDF_Common::get_ids' );
 

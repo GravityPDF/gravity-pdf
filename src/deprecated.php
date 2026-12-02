@@ -4,8 +4,10 @@
 
 use GFPDF\Helper\Fields\Field_V3_Products;
 use GFPDF\Helper\Helper_Mpdf;
+use GFPDF\Helper\Mpdf\Request;
 use GFPDF\Statics\Kses;
 use GFPDF_Vendor\Mpdf\Config\FontVariables;
+use GFPDF_Vendor\Mpdf\Container\SimpleContainer;
 use GFPDF_Vendor\Mpdf\MpdfException;
 
 /*
@@ -768,7 +770,11 @@ if ( ! class_exists( 'mPDF' ) ) {
 			_deprecated_function( 'mPDF::__construct', '5.0', 'GFPDF\Helper\Mpdf\Mpdf' );
 
 			$data                = GPDFAPI::get_data_class();
+			$misc                = GPDFAPI::get_misc_class();
 			$default_font_config = ( new FontVariables() )->getDefaults();
+
+			/* Recreate a deleted tmp folder before mPDF does */
+			$misc->create_mpdf_cache_folders();
 
 			$this->mpdf = new Helper_Mpdf(
 				[
@@ -779,9 +785,7 @@ if ( ! class_exists( 'mPDF' ) ) {
 					'fontdata'               => apply_filters( 'mpdf_font_data', $default_font_config['fontdata'] ),
 
 					'tempDir'                => $data->mpdf_tmp_location,
-
-					'curlCaCertificate'      => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
-					'curlFollowLocation'     => true,
+					'allowedLocalPaths'      => $misc->get_allowed_local_folders(),
 
 					'allow_output_buffering' => true,
 					'autoLangToFont'         => true,
@@ -807,7 +811,14 @@ if ( ! class_exists( 'mPDF' ) ) {
 					'default_font_size'      => $default_font_size,
 					'default_font'           => $default_font,
 					'mode'                   => $mode,
-				]
+
+					'exposeVersion'          => false,
+				],
+				new SimpleContainer(
+					[
+						'httpClient' => new Request( WP_DEBUG && WP_DEBUG_DISPLAY ),
+					]
+				)
 			);
 		}
 
