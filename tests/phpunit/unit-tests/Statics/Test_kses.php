@@ -82,12 +82,54 @@ class Test_Kses extends WP_UnitTestCase {
 			[ '<indexentry />' ],
 			[ '<indexentry content="Name" xref="Value" />' ],
 			[ '<indexinsert links="on" />' ],
-			[ '<tocpagebreak paging="1" links="1" name="A" toc-prehtml="B" toc-posthtml="C" toc-page-selector="D" toc-sheet-size="E" />' ],
+			[ '<tocpagebreak paging="1" links="1" name="A" toc-page-selector="D" toc-sheet-size="E" />' ],
 			['<tocpagebreak toc-odd-header-name="A" toc-odd-footer-name="B" toc-odd-header-value="C" toc-odd-footer-value="D" />'],
 			[ '<tocpagebreak toc-bookmarktext="A" toc-resetpagenum="1" toc-resetpagestyle="A" toc-suppress="1" />' ],
 			[ '<tocentry content="A" level="B" name="C" />' ],
 			[ '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIAQMAAAD+wSzIAAAABlBMVEX///+/v7+jQ3Y5AAAADklEQVQI12P4AIX8EAgALgAD/aNpbtEAAAAASUVORK5CYII" alt="Icon" width="200mm" />']
 		];
+	}
+
+	/**
+	 * WordPress before 7.2 leaves single-quoted and unquoted values as given
+	 *
+	 * @testWith ["<img alt=\"&quot; src=&quot;/x.png&quot;\" src=\"a.png\">", "<img alt='\" src=\"/x.png\"' src=\"a.png\">"]
+	 *           ["<td colspan=\"2\">A</td>", "<td colspan=2>A</td>"]
+	 *           ["<option selected value=\"a\">", "<option selected value='a'>"]
+	 *           ["<p class=\"a\">B</p><!-- C -->", "<p class=\"a\">B</p><!-- C -->"]
+	 *           ["<a href=\"?a=b\" download>A</a>", "<a href=\"?a=b\" download>A</a>"]
+	 *           ["<img alt=\"x\" src=\"data:image/png;base64,AA==\">", "<img alt='x' src=\"data:image/png;base64,AA==\">"]
+	 *           ["<img alt=\"x\"/>", "<img alt='x'/>"]
+	 */
+	public function test_normalise_attributes_double_quotes_every_value( $expected, $html ) {
+		$this->assertSame( $expected, $this->normalise_attributes( $html ) );
+	}
+
+	public function test_normalise_attributes_cleans_a_tag_past_the_backtrack_limit() {
+		$limit = ini_get( 'pcre.backtrack_limit' );
+		$jit   = ini_get( 'pcre.jit' );
+		ini_set( 'pcre.backtrack_limit', '1000' );
+		ini_set( 'pcre.jit', '0' );
+
+		try {
+			$padding = str_repeat( 'a', 5000 );
+			$this->assertSame(
+				'<tocpagebreak name="' . $padding . '" links="A" />',
+				$this->normalise_attributes( '<tocpagebreak name="' . $padding . '" links=\'A\' />' )
+			);
+		} finally {
+			ini_set( 'pcre.backtrack_limit', $limit );
+			ini_set( 'pcre.jit', $jit );
+		}
+	}
+
+	private function normalise_attributes( $html ) {
+		$method = new \ReflectionMethod( Kses::class, 'normalise_attributes' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true );
+		}
+
+		return $method->invoke( null, $html, Kses::get_allowed_pdf_protocols() );
 	}
 
 	/**
@@ -109,6 +151,7 @@ class Test_Kses extends WP_UnitTestCase {
 			[ '<p>a</p><p>b</p>', "<p>a</p><SCRIPT type=\"text/javascript\">\njQuery( function() {\n\ty();\n} );\n</Script ><p>b</p>" ],
 			[ '<p>a</p><p>b</p><p>c</p>', '<p>a</p><script src="https://example.com/a.js"></script><p>b</p><script>z();</script><p>c</p>' ],
 			[ '', '<noscript>Fallback</noscript>' ],
+			[ '<tocpagebreak links="on" />', '<tocpagebreak links="on" toc-prehtml="&lt;h1&gt;A&lt;/h1&gt;" toc-posthtml="B" />' ],
 		];
 	}
 

@@ -84,11 +84,66 @@ class Kses {
 	public static function parse( $html ) {
 		add_filter( 'safe_style_css', '\GFPDF\Statics\Kses::get_allowed_pdf_styles' );
 
-		$html = wp_kses( self::keep_escaped_tags_inert( self::strip_scripts( (string) $html ) ), self::get_allowed_pdf_tags(), self::get_allowed_pdf_protocols() );
+		$protocols = self::get_allowed_pdf_protocols();
+		$html      = wp_kses( self::keep_escaped_tags_inert( self::strip_scripts( (string) $html ) ), self::get_allowed_pdf_tags(), $protocols );
+		$html      = self::normalise_attributes( $html, $protocols );
 
 		remove_filter( 'safe_style_css', '\GFPDF\Statics\Kses::get_allowed_pdf_styles' );
 
 		return $html;
+	}
+
+	/**
+	 * Double-quote every attribute of wp_kses() output
+	 *
+	 * @param string   $html
+	 * @param string[] $protocols
+	 *
+	 * @return string
+	 *
+	 * @since 6.18.2
+	 */
+	private static function normalise_attributes( $html, $protocols ) {
+		return preg_replace_callback(
+			'/<[^>]*>/',
+			function ( $tag ) use ( $protocols ) {
+				/* Greedy, so a huge tag can't hit the backtrack limit */
+				$matched = preg_match( '/^<([a-z][a-z0-9-]*)(\s[^>]*)?>$/i', $tag[0], $parts );
+				if ( $matched === false ) {
+					return '';
+				}
+
+				if ( $matched === 0 ) {
+					return $tag[0];
+				}
+
+				$attributes = rtrim( $parts[2] ?? '' );
+				$close      = '';
+				if ( substr( $attributes, -1 ) === '/' ) {
+					$before     = rtrim( substr( $attributes, 0, -1 ) );
+					$close      = substr( $attributes, strlen( $before ) );
+					$attributes = $before;
+				}
+
+				/* WordPress 7.2's wp_kses() already double-quotes every value */
+				if ( preg_match( '/^(?:\s+[^\s="\'\/>]+(?:\s*=\s*"[^"]*")?)*\s*$/', $attributes ) ) {
+					return $tag[0];
+				}
+
+				$html = '<' . $parts[1];
+				foreach ( wp_kses_hair( $attributes, $protocols ) as $name => $attribute ) {
+					if ( $attribute['vless'] === 'y' ) {
+						$html .= ' ' . $name;
+						continue;
+					}
+
+					$html .= ' ' . $name . '="' . str_replace( '"', '&quot;', $attribute['value'] ) . '"';
+				}
+
+				return $html . $close . '>';
+			},
+			$html
+		) ?? '';
 	}
 
 	/**
@@ -556,8 +611,6 @@ class Kses {
 			'toc-odd-footer-name'  => true,
 			'toc-odd-header-value' => true,
 			'toc-odd-footer-value' => true,
-			'toc-prehtml'          => true,
-			'toc-posthtml'         => true,
 			'toc-bookmarktext'     => true,
 			'name'                 => true,
 			'toc-page-selector'    => true,

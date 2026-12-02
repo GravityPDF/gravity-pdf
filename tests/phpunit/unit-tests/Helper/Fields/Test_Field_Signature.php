@@ -64,6 +64,9 @@ class Test_Field_Signature extends WP_UnitTestCase {
 	}
 
 	public function test_html_with_windows_drive_path() {
+		/* Drive letters are only allowed on Windows hosts */
+		add_filter( 'gfpdf_wp_kses_allowed_pdf_protocols', fn( $protocols ) => array_merge( $protocols, range( 'a', 'z' ) ) );
+
 		$entry = $GLOBALS['GFPDF_Test']->entries['all-form-fields'][0];
 		$field = new class( $this->gf_field, $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() ) extends Field_Signature {
 			public function value() {

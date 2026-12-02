@@ -309,9 +309,9 @@ class Field_Products extends Helper_Abstract_Fields {
 				$option['price_formatted'] = GFCommon::to_money( $option_raw_price, $entry['currency'] );
 
 				/* Format our option strings correctly */
-				$option['field_label']  = isset( $option['field_label'] ) ? wp_kses_post( $option['field_label'] ) : '';
-				$option['option_name']  = isset( $option['option_name'] ) ? wp_kses_post( $option['option_name'] ) : '';
-				$option['option_label'] = isset( $option['option_label'] ) ? wp_kses_post( $option['option_label'] ) : '';
+				$option['field_label']  = isset( $option['field_label'] ) ? Kses::parse( $option['field_label'] ) : '';
+				$option['option_name']  = isset( $option['option_name'] ) ? Kses::parse( $option['option_name'] ) : '';
+				$option['option_label'] = isset( $option['option_label'] ) ? Kses::parse( $option['option_label'] ) : '';
 			}
 
 			unset( $option );
@@ -325,7 +325,7 @@ class Field_Products extends Helper_Abstract_Fields {
 			/* Store product in $form_array array */
 			$form_array['products'][ $id ] = [
 				'id'                   => $id,
-				'name'                 => wp_kses_post( $product['name'] ),
+				'name'                 => Kses::parse( $product['name'] ),
 				'price'                => GFCommon::to_money( $product_raw_price, $entry['currency'] ),
 				'price_unformatted'    => $product_raw_price,
 				'unit_price'           => $product_unit_price,
