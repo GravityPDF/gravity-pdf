@@ -183,6 +183,7 @@ class Controller_PDF extends Helper_Abstract_Controller {
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_public_access' ], 10, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_signed_url_access' ], 15, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_active' ], 20, 3 );
+		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_entry_active' ], 25, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_conditional' ], 30, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_owner_restriction' ], 40, 3 );
 		add_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_logged_out_timeout' ], 50, 3 );
@@ -257,6 +258,10 @@ class Controller_PDF extends Helper_Abstract_Controller {
 
 		/* exit early if all the required URL parameters aren't met */
 		if ( empty( $GLOBALS['wp']->query_vars['gpdf'] ) || empty( $GLOBALS['wp']->query_vars['pid'] ) || empty( $GLOBALS['wp']->query_vars['lid'] ) ) {
+			return null;
+		}
+
+		if ( ! $this->is_read_request() ) {
 			return null;
 		}
 
@@ -467,6 +472,17 @@ class Controller_PDF extends Helper_Abstract_Controller {
 		}
 
 		exit;
+	}
+
+	/**
+	 * Check the current request is a GET or HEAD request
+	 *
+	 * @return bool
+	 *
+	 * @since 6.18.2
+	 */
+	protected function is_read_request() {
+		return in_array( $_SERVER['REQUEST_METHOD'] ?? 'GET', [ 'GET', 'HEAD' ], true );
 	}
 
 	/**

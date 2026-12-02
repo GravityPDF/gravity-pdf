@@ -734,8 +734,9 @@ class Helper_Templates {
 	 * @since 7.0
 	 */
 	public function get_requested_template_id( $template_id ) {
-		if ( rgget( 'template' ) && is_user_logged_in() && $this->gform->has_capability( 'gravityforms_edit_forms' ) ) {
-			return sanitize_html_class( rgget( 'template' ) );
+		$requested = rgget( 'template' );
+		if ( $requested && is_string( $requested ) && is_user_logged_in() && $this->gform->has_capability( 'gravityforms_edit_forms' ) ) {
+			return sanitize_html_class( $requested );
 		}
 
 		return $template_id;

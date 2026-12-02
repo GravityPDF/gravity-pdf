@@ -199,6 +199,7 @@ class Test_PDF extends TestCase {
 		$this->assertSame( 10, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_public_access' ] ) );
 		$this->assertSame( 15, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_signed_url_access' ] ) );
 		$this->assertSame( 20, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_active' ] ) );
+		$this->assertSame( 25, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_entry_active' ] ) );
 		$this->assertSame( 30, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_conditional' ] ) );
 		$this->assertSame( 40, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_owner_restriction' ] ) );
 		$this->assertSame( 50, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_logged_out_timeout' ] ) );
@@ -268,6 +269,20 @@ class Test_PDF extends TestCase {
 
 			return;
 		}
+	}
+
+	public function test_process_pdf_endpoint_only_serves_get_and_head() {
+		$GLOBALS['wp']->query_vars['gpdf'] = 1;
+		$GLOBALS['wp']->query_vars['pid']  = '556690c67856b';
+		$GLOBALS['wp']->query_vars['lid']  = 500;
+
+		$original                  = $_SERVER;
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$result                    = $this->controller->process_pdf_endpoint();
+		$_SERVER                   = $original;
+		unset( $GLOBALS['wp']->query_vars['gpdf'], $GLOBALS['wp']->query_vars['pid'], $GLOBALS['wp']->query_vars['lid'] );
+
+		$this->assertNull( $result );
 	}
 
 	/**
@@ -359,6 +374,7 @@ class Test_PDF extends TestCase {
 		$this->model->middle_public_access( '', [ 'id' => 0 ], $settings );
 
 		$this->assertSame( 20, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_active' ] ) );
+		$this->assertSame( 25, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_entry_active' ] ) );
 		$this->assertSame( 30, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_conditional' ] ) );
 		$this->assertFalse( has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_owner_restriction' ] ) );
 		$this->assertFalse( has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_logged_out_timeout' ] ) );
@@ -384,6 +400,7 @@ class Test_PDF extends TestCase {
 		$this->model->middle_signed_url_access( '', [ 'id' => 0 ], [ 'id' => '' ] );
 
 		$this->assertSame( 20, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_active' ] ) );
+		$this->assertSame( 25, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_entry_active' ] ) );
 		$this->assertSame( 30, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_conditional' ] ) );
 		$this->assertSame( 40, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_owner_restriction' ] ) );
 		$this->assertSame( 50, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_logged_out_timeout' ] ) );
@@ -397,7 +414,7 @@ class Test_PDF extends TestCase {
 		$_GET['signature']      = '';
 		$_SERVER['REQUEST_URI'] = str_replace( home_url(), '', $url );
 
-		$this->model->middle_signed_url_access( '', [ 'id' => 0 ], [ 'id' => '' ] );
+		$this->model->middle_signed_url_access( '', [ 'id' => $entry['id'] ], [ 'id' => '556690c67856b' ] );
 
 		$this->assertSame( 20, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_active' ] ) );
 		$this->assertSame( 30, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_conditional' ] ) );
@@ -405,6 +422,43 @@ class Test_PDF extends TestCase {
 		$this->assertFalse( has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_logged_out_timeout' ] ) );
 		$this->assertFalse( has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_auth_logged_out_user' ] ) );
 		$this->assertFalse( has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_user_capability' ] ) );
+	}
+
+	/**
+	 * @dataProvider provider_signed_url_permalink_structures
+	 */
+	public function test_middle_signed_url_access_permalink_structures( $structure, $download ) {
+		global $wp_rewrite;
+
+		$results = $this->form_and_entry();
+		$entry   = $results['entry'];
+
+		GPDFAPI::get_options_class()->set_plugin_settings();
+		$wp_rewrite->set_permalink_structure( $structure );
+		$url = ( new Helper_Url_Signer() )->sign( $this->model->get_pdf_url( '556690c67856b', $entry['id'], $download ), '' );
+		$wp_rewrite->set_permalink_structure( '' );
+
+		$_SERVER['HTTP_HOST']   = wp_parse_url( home_url(), PHP_URL_HOST );
+		$_SERVER['REQUEST_URI'] = str_replace( home_url(), '', $url );
+		$_GET['expires']        = '';
+		$_GET['signature']      = '';
+
+		$this->model->middle_signed_url_access( '', [ 'id' => $entry['id'] + 1 ], [ 'id' => '556690c67856b' ] );
+		$this->assertSame( 40, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_owner_restriction' ] ) );
+
+		$this->model->middle_signed_url_access( '', [ 'id' => $entry['id'] ], [ 'id' => '556690c67856b' ] );
+		$this->assertFalse( has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_owner_restriction' ] ) );
+	}
+
+	public function provider_signed_url_permalink_structures(): array {
+		return [
+			'plain'                     => [ '', false ],
+			'plain download'            => [ '', true ],
+			'pretty'                    => [ '/%postname%/', false ],
+			'pretty download'           => [ '/%postname%/', true ],
+			'pretty, no trailing slash' => [ '/%postname%', true ],
+			'almost pretty'             => [ '/index.php/%postname%/', false ],
+		];
 	}
 
 	public function test_multisite_signed_url_access() {
@@ -444,7 +498,7 @@ class Test_PDF extends TestCase {
 
 			$_SERVER['REQUEST_URI'] = str_replace( $protocol . $domain, '', $url );
 
-			$this->model->middle_signed_url_access( '', [ 'id' => 0 ], [ 'id' => '' ] );
+			$this->model->middle_signed_url_access( '', [ 'id' => $entry_id ], [ 'id' => '556690c67856b' ] );
 
 			$this->assertSame( 20, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_active' ] ) );
 			$this->assertSame( 30, has_filter( 'gfpdf_pdf_middleware', [ $this->model, 'middle_conditional' ] ) );
@@ -481,6 +535,20 @@ class Test_PDF extends TestCase {
 		/* Check if setting passes */
 		$settings['active'] = true;
 		$this->assertTrue( $this->model->middle_active( true, [ 'id' => 0 ], $settings ) );
+	}
+
+	/**
+	 * @testWith ["trash"]
+	 *           ["spam"]
+	 */
+	public function test_middle_entry_active_limits_inactive_entries_to_pdf_admins( $status ) {
+		$settings = [ 'active' => true ];
+		$entry    = [ 'id' => 0, 'status' => $status ];
+
+		$this->assertSame( 'inactive_entry', $this->model->middle_entry_active( true, $entry, $settings )->get_error_code() );
+
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$this->assertTrue( $this->model->middle_entry_active( true, $entry, $settings ) );
 	}
 
 	/**
