@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-25T22:30:02+00:00\n"
-"PO-Revision-Date: 2026-10-25T22:31:47+00:00\n"
+"POT-Creation-Date: 2026-12-02T23:15:35+00:00\n"
+"PO-Revision-Date: 2026-12-02T23:15:43+00:00\n"
 "X-Generator: Poedit 3.5\n"
 "X-Domain: gravity-pdf\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
@@ -26,10 +26,10 @@ msgstr ""
 
 #: pdf.php:3
 #: src/Helper/Helper_Data.php:147
-#: src/Model/Model_PDF.php:1006
+#: src/Model/Model_PDF.php:1047
 #: src/Statics/Notes.php:66
-#: src/View/View_System_Report.php:431
-#: src/View/View_System_Report.php:531
+#: src/View/View_System_Report.php:446
+#: src/View/View_System_Report.php:546
 #. Plugin Name of the plugin
 msgid "Gravity PDF"
 msgstr "Gravity PDF"
@@ -67,7 +67,7 @@ msgstr "Параметр $type является недопустимым. При
 #: api.php:511
 #: api.php:786
 msgid "Make sure to pass in a valid Gravity Forms Entry ID"
-msgstr "Убедитесь, что вы ввели действительный идентификатор входа Gravity Forms"
+msgstr "Убедитесь, что вы передали действительный ID записи Gravity Forms"
 
 #: api.php:380
 #: api.php:518
@@ -112,7 +112,7 @@ msgid ""
 "%1$sGravity Forms%3$s is required to use Gravity PDF. %2$sGet more "
 "information%3$s."
 msgstr ""
-"%1$sДля использования Gravity PDF требуется Gravity Forms%3$s. %2$sПолучить "
+"Для использования Gravity PDF требуется %1$sGravity Forms%3$s. %2$sПолучить "
 "дополнительную информацию%3$s."
 
 #: pdf.php:236
@@ -122,7 +122,7 @@ msgid ""
 "%1$sGravity Forms%2$s version %3$s or higher is required. %4$sGet more "
 "information%2$s."
 msgstr ""
-"%1$sТребуется Gravity Forms%2$s версии %3$s или выше. %4$sПолучить "
+"Требуется %1$sGravity Forms%2$s версии %3$s или выше. %4$sПолучить "
 "дополнительную информацию%2$s."
 
 #: pdf.php:258
@@ -198,7 +198,7 @@ msgstr ""
 
 #: src/bootstrap.php:311
 msgid "View Gravity PDF Settings"
-msgstr "Просмотр настроек PDF в Gravity"
+msgstr "Просмотр настроек Gravity PDF"
 
 #: src/bootstrap.php:311
 #: src/View/View_Settings.php:176
@@ -212,7 +212,7 @@ msgstr "Просмотр документации Gravity PDF"
 #: src/bootstrap.php:331
 #: src/Helper/Helper_Abstract_Addon.php:1138
 msgid "Docs"
-msgstr "Документы"
+msgstr "Документация"
 
 #: src/bootstrap.php:332
 #: src/Helper/Helper_Abstract_Addon.php:1141
@@ -245,7 +245,7 @@ msgstr "Шаблоны"
 #: src/Controller/Controller_Actions.php:139
 #: src/Helper/Helper_Options_Fields.php:226
 msgid "Install Core Fonts"
-msgstr "Установите основные шрифты"
+msgstr "Установить основные шрифты"
 
 #: src/Controller/Controller_Actions.php:147
 #: src/Controller/Controller_Actions.php:184
@@ -274,8 +274,8 @@ msgid ""
 "The path to the `regular` font file. Pass empty value if it should be "
 "deleted"
 msgstr ""
-"Путь к файлу `регулярного` шрифта. Передайте пустое значение, если его "
-"следует удалить"
+"Путь к файлу шрифта `regular`. Передайте пустое значение, если его следует "
+"удалить"
 
 #: src/Controller/Controller_Custom_Fonts.php:167
 msgid ""
@@ -301,7 +301,7 @@ msgstr ""
 
 #: src/Controller/Controller_Custom_Fonts.php:232
 msgid "The Regular font is required"
-msgstr "Требуется шрифт Regular"
+msgstr "Требуется шрифт «Обычный»"
 
 #: src/Controller/Controller_Custom_Fonts.php:357
 msgid "Kashida needs to be a value between 0-100"
@@ -335,7 +335,7 @@ msgstr "Невозможно найти %s."
 msgid "PDF: %s"
 msgstr "PDF: %s"
 
-#: src/Controller/Controller_PDF.php:467
+#: src/Controller/Controller_PDF.php:491
 #: src/View/View_PDF.php:251
 msgid "There was a problem generating your PDF"
 msgstr "При создании вашего PDF-файла возникла проблема"
@@ -344,7 +344,7 @@ msgstr "При создании вашего PDF-файла возникла п�
 msgid "Deprecated Gravity PDF functionality"
 msgstr "Устаревшая функциональность Gravity PDF"
 
-#: src/Helper/Fields/Field_Consent.php:142
+#: src/Helper/Fields/Field_Consent.php:143
 msgid "Consent not given."
 msgstr "Согласие не дано."
 
@@ -357,9 +357,9 @@ msgstr "Промежуточный итог"
 msgid "Shipping (%s)"
 msgstr "Доставка (%s)"
 
-#: src/Helper/Fields/Field_Tos.php:101
+#: src/Helper/Fields/Field_Tos.php:106
 msgid "Not accepted"
-msgstr "Не принял"
+msgstr "Не принято"
 
 #: src/Helper/Helper_Abstract_Addon.php:1020
 msgid "an unknown date"
@@ -390,7 +390,7 @@ msgstr "Вы должны передать действительный иден
 
 #: src/Helper/Helper_Abstract_Options.php:891
 msgid "Common Sizes"
-msgstr "Общие размеры"
+msgstr "Распространённые размеры"
 
 #: src/Helper/Helper_Abstract_Options.php:892
 msgid "A4 (210 x 297mm)"
@@ -420,7 +420,7 @@ msgstr "Нестандартный размер бумаги"
 
 #: src/Helper/Helper_Abstract_Options.php:900
 msgid "\"A\" Sizes"
-msgstr "размеры \"A\""
+msgstr "Размеры «A»"
 
 #: src/Helper/Helper_Abstract_Options.php:901
 msgid "A0 (841 x 1189mm)"
@@ -464,7 +464,7 @@ msgstr "A10 (26 x 37mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:913
 msgid "\"B\" Sizes"
-msgstr "размеры \"B\""
+msgstr "Размеры «B»"
 
 #: src/Helper/Helper_Abstract_Options.php:914
 msgid "B0 (1414 x 1000mm)"
@@ -512,7 +512,7 @@ msgstr "B10 (44 x 31mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:927
 msgid "\"C\" Sizes"
-msgstr "размеры \"C\""
+msgstr "Размеры «C»"
 
 #: src/Helper/Helper_Abstract_Options.php:928
 msgid "C0 (1297 x 917mm)"
@@ -560,7 +560,7 @@ msgstr "C10 (40 x 28mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:941
 msgid "\"RA\" and \"SRA\" Sizes"
-msgstr "размеры \"RA\" и \"SRA\""
+msgstr "Размеры «RA» и «SRA»"
 
 #: src/Helper/Helper_Abstract_Options.php:942
 msgid "RA0 (860 x 1220mm)"
@@ -608,7 +608,7 @@ msgstr "Юникод"
 
 #: src/Helper/Helper_Abstract_Options.php:981
 msgid "Indic"
-msgstr "Indic"
+msgstr "Индийские"
 
 #: src/Helper/Helper_Abstract_Options.php:986
 msgid "Arabic"
@@ -624,7 +624,7 @@ msgstr "Другое"
 
 #: src/Helper/Helper_Abstract_Options.php:1108
 msgid "Could not find Gravity PDF Font"
-msgstr "Не смог найти Шрифт PDF Gravity"
+msgstr "Не удалось найти шрифт Gravity PDF"
 
 #: src/Helper/Helper_Abstract_Options.php:1120
 #: src/Helper/Helper_PDF_List_Table.php:301
@@ -657,15 +657,15 @@ msgstr "Извлечь"
 
 #: src/Helper/Helper_Abstract_Options.php:1127
 msgid "Assemble"
-msgstr "Соберите"
+msgstr "Сборка"
 
-#: src/Helper/Helper_Abstract_Options.php:1243
+#: src/Helper/Helper_Abstract_Options.php:1244
 msgid "Settings updated."
 msgstr "Настройки обновлены."
 
-#: src/Helper/Helper_Abstract_Options.php:1397
-#: src/Helper/Helper_Abstract_Options.php:1405
-#: src/Helper/Helper_Abstract_Options.php:1413
+#: src/Helper/Helper_Abstract_Options.php:1398
+#: src/Helper/Helper_Abstract_Options.php:1406
+#: src/Helper/Helper_Abstract_Options.php:1414
 msgid ""
 "PDF Settings could not be saved. Please enter all required information "
 "below."
@@ -673,49 +673,49 @@ msgstr ""
 "Настройки PDF не могут быть сохранены. Пожалуйста, введите всю необходимую "
 "информацию ниже."
 
-#: src/Helper/Helper_Abstract_Options.php:1780
-msgid "License key set by the site administrator."
-msgstr "Ключ лицензии установлен администратором сайта."
-
 #: src/Helper/Helper_Abstract_Options.php:1781
+msgid "License key set by the site administrator."
+msgstr "Лицензионный ключ установлен администратором сайта."
+
+#: src/Helper/Helper_Abstract_Options.php:1782
 msgid "Learn more."
 msgstr "Узнать больше."
 
-#: src/Helper/Helper_Abstract_Options.php:1801
+#: src/Helper/Helper_Abstract_Options.php:1802
 #, php-format
 msgid "%s license key"
-msgstr "%s лицензионный ключ"
+msgstr "Лицензионный ключ %s"
 
-#: src/Helper/Helper_Abstract_Options.php:1819
+#: src/Helper/Helper_Abstract_Options.php:1820
 msgid "Deactivate License"
 msgstr "Деактивировать лицензию"
 
-#: src/Helper/Helper_Abstract_Options.php:2184
 #: src/Helper/Helper_Abstract_Options.php:2185
+#: src/Helper/Helper_Abstract_Options.php:2186
 msgid "Select Media"
 msgstr "Выбрать медиа"
 
-#: src/Helper/Helper_Abstract_Options.php:2186
+#: src/Helper/Helper_Abstract_Options.php:2187
 msgid "Upload File"
 msgstr "Загрузить файл"
 
-#: src/Helper/Helper_Abstract_Options.php:2426
+#: src/Helper/Helper_Abstract_Options.php:2427
 msgid "Width"
 msgstr "Ширина"
 
-#: src/Helper/Helper_Abstract_Options.php:2438
+#: src/Helper/Helper_Abstract_Options.php:2439
 msgid "Height"
 msgstr "Высота"
 
-#: src/Helper/Helper_Abstract_Options.php:2455
+#: src/Helper/Helper_Abstract_Options.php:2456
 msgid "mm"
 msgstr "мм"
 
-#: src/Helper/Helper_Abstract_Options.php:2456
+#: src/Helper/Helper_Abstract_Options.php:2457
 msgid "inches"
 msgstr "дюймов"
 
-#: src/Helper/Helper_Abstract_Options.php:2524
+#: src/Helper/Helper_Abstract_Options.php:2525
 #, php-format
 msgid "The callback used for the %s setting is missing."
 msgstr "Обратный вызов, используемый для параметра %s, отсутствует."
@@ -746,7 +746,7 @@ msgid ""
 "This license key expired on %%s. %1$sPlease renew your license to continue "
 "receiving updates and support%2$s."
 msgstr ""
-"Срок действия этого лицензионного ключа истек %%с. %1$sПожалуйста, обновите "
+"Срок действия этого лицензионного ключа истек %%s. %1$sПожалуйста, обновите "
 "лицензию, чтобы продолжить получать обновления и поддержку%2$s."
 
 #: src/Helper/Helper_Data.php:184
@@ -882,7 +882,7 @@ msgid ""
 "deactivated. Login to your GravityPDF.com account and check if your site "
 "has been unlinked from the key."
 msgstr ""
-"Произошла ошибка, и возможно ваш ключ лицензии не был корректно "
+"Произошла ошибка, и, возможно, ваш лицензионный ключ не был корректно "
 "деактивирован. Войдите в свой аккаунт на GravityPDF.com и проверьте, был ли "
 "ваш сайт отвязан от ключа."
 
@@ -948,7 +948,7 @@ msgstr "Эта форма не имеет PDF-файлов."
 
 #: src/Helper/Helper_Data.php:263
 msgid "Let's go create one"
-msgstr "Пойдем, создадим"
+msgstr "Давайте создадим его"
 
 #: src/Helper/Helper_Data.php:264
 msgid "Installed PDFs"
@@ -960,7 +960,7 @@ msgstr "Поиск установленных шаблонов"
 
 #: src/Helper/Helper_Data.php:267
 msgid "Search the Gravity PDF Knowledgebase..."
-msgstr "Поиск в базе знаний PDF Gravity..."
+msgstr "Поиск в базе знаний Gravity PDF..."
 
 #: src/Helper/Helper_Data.php:268
 msgid "Gravity PDF Documentation"
@@ -1056,11 +1056,11 @@ msgstr "ВСЕ ОСНОВНЫЕ ШРИФТЫ УСПЕШНО УСТАНОВЛЕН
 #: src/Helper/Helper_Data.php:293
 #, php-format
 msgid "%s CORE FONT(S) DID NOT INSTALL CORRECTLY"
-msgstr "%s ОСНОВНОЙ ШРИФТ (С) НЕ УСТАНОВЛЕН ПРАВИЛЬНО"
+msgstr "НЕ УДАЛОСЬ ПРАВИЛЬНО УСТАНОВИТЬ ОСНОВНЫЕ ШРИФТЫ: %s"
 
 #: src/Helper/Helper_Data.php:294
 msgid "Could not download Core Font list. Try again."
-msgstr "Не удалось загрузить основной список шрифтов. Попробуйте еще раз."
+msgstr "Не удалось загрузить список основных шрифтов. Попробуйте еще раз."
 
 #: src/Helper/Helper_Data.php:295
 #, php-format
@@ -1170,7 +1170,7 @@ msgid ""
 "the Regular type is required."
 msgstr ""
 "Выберите или перетащите файл шрифта .ttf для приведенных ниже вариантов. "
-"Требуется только шрифт Regular."
+"Обязателен только вариант «Обычный»."
 
 #: src/Helper/Helper_Data.php:321
 msgid "Add a .ttf font file."
@@ -1197,7 +1197,7 @@ msgid ""
 msgstr ""
 "Добавьте этот фрагмент %1$sв пользовательский шаблон%3$s, чтобы выборочно "
 "установить шрифт для блоков текста. Если вы хотите применить шрифт ко всему "
-"PDF, %2$sиспользуйте параметр Font%3$s при настройке PDF на форме."
+"PDF, %2$sиспользуйте параметр «Шрифт»%3$s при настройке PDF в форме."
 
 #: src/Helper/Helper_Data.php:326
 msgid "Update font"
@@ -1221,7 +1221,7 @@ msgstr "Шрифты, соответствующие вашему запросу
 
 #: src/Helper/Helper_Data.php:333
 msgid "Clear Search."
-msgstr "Чистый поиск."
+msgstr "Очистить поиск."
 
 #: src/Helper/Helper_Data.php:334
 msgid "Your font has been saved."
@@ -1253,8 +1253,8 @@ msgstr ""
 #, php-format
 msgid "%1$sFont file(s) are malformed%2$s and cannot be used with Gravity PDF."
 msgstr ""
-"%1$sФайл(ы) шрифта имеют неправильную форму%2$s и не могут быть "
-"использованы в Gravity PDF."
+"%1$sФайл(ы) шрифта повреждены%2$s и не могут быть использованы в Gravity "
+"PDF."
 
 #: src/Helper/Helper_Data.php:340
 msgid ""
@@ -1267,8 +1267,8 @@ msgstr ""
 #: src/Helper/Helper_Data.php:341
 msgid "WARNING: You are about to delete this PDF. 'Cancel' to stop, 'OK' to delete."
 msgstr ""
-"ПРЕДУПРЕЖДЕНИЕ: Вы собираетесь удалить этот PDF-файл. отмена\" - для "
-"остановки, \"OK\" - для удаления."
+"ВНИМАНИЕ: вы собираетесь удалить этот PDF. «Отмена» — для остановки, «OK» — "
+"для удаления."
 
 #: src/Helper/Helper_Data.php:344
 msgid "Search the Gravity PDF Documentation..."
@@ -1294,6 +1294,10 @@ msgstr "Отклонено"
 msgid "Unapproved"
 msgstr "Не одобрено"
 
+#: src/Helper/Helper_Data.php:559
+msgid "Empty"
+msgstr "Пусто"
+
 #: src/Helper/Helper_Options_Fields.php:67
 msgid "Default Template"
 msgstr "Шаблон по умолчанию"
@@ -1305,9 +1309,9 @@ msgid ""
 "shop%2$s. You can also %3$sbuild your own%4$s or %5$shire us%6$s to create "
 "a custom solution."
 msgstr ""
-"Выберите существующий шаблон или купите больше %1$sв нашем магазине "
-"шаблонов%2$s. вы также можете %3$sпостроить свой собственный%4$s или "
-"%5$sнанять нас%6$s для создания пользовательского решения."
+"Выберите существующий шаблон или купите другие %1$sв нашем магазине "
+"шаблонов%2$s. Вы также можете %3$sсоздать свой собственный%4$s или "
+"%5$sнанять нас%6$s для создания индивидуального решения."
 
 #: src/Helper/Helper_Options_Fields.php:72
 #, php-format
@@ -1317,10 +1321,11 @@ msgid ""
 "shop, hire us to integrate existing PDFs or, with a bit of technical "
 "know-how, build your own."
 msgstr ""
-"Gravity PDF поставляется с %1$sчетыре полностью бесплатных и настраиваемых "
-"дизайна%2$s. Вы также можете приобрести дополнительные шаблоны в нашем "
-"магазине шаблонов, нанять нас для интеграции существующих PDF-файлов или, с "
-"небольшим техническим ноу-хау, создать свой собственный."
+"Gravity PDF поставляется с %1$sчетырьмя полностью бесплатными и легко "
+"настраиваемыми дизайнами%2$s. Вы также можете приобрести дополнительные "
+"шаблоны в нашем магазине шаблонов, нанять нас для интеграции существующих "
+"PDF-файлов или, обладая некоторыми техническими знаниями, создать свой "
+"собственный."
 
 #: src/Helper/Helper_Options_Fields.php:77
 msgid "Default Font"
@@ -1371,7 +1376,7 @@ msgstr "Обратный текст (RTL)"
 
 #: src/Helper/Helper_Options_Fields.php:105
 msgid "Script like Arabic and Hebrew are written right to left."
-msgstr "Такие шрифты, как арабский и иврит, пишутся справа налево."
+msgstr "Такие письменности, как арабская и еврейская, пишутся справа налево."
 
 #: src/Helper/Helper_Options_Fields.php:108
 msgid ""
@@ -1399,7 +1404,7 @@ msgstr "Установите цвет шрифта по умолчанию, ис
 
 #: src/Helper/Helper_Options_Fields.php:137
 msgid "Entry View"
-msgstr "Вид входа"
+msgstr "Просмотр записи"
 
 #: src/Helper/Helper_Options_Fields.php:138
 #, php-format
@@ -1407,8 +1412,8 @@ msgid ""
 "Select the default action used when accessing a PDF from the %1$sGravity "
 "Forms entries list%2$s page."
 msgstr ""
-"Выберите действие по умолчанию, используемое при доступе к PDF-файлу, со "
-"страницы списка %1$sGravity Forms%2$s."
+"Выберите действие по умолчанию при открытии PDF-файла со страницы "
+"%1$sсписка записей Gravity Forms%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:141
 #: src/Model/Model_System_Report.php:349
@@ -1434,9 +1439,8 @@ msgid ""
 "handled in a background task. %1$sRequires Background tasks to be "
 "enabled%2$s."
 msgstr ""
-"При включении отправка формы и повторная отправка уведомлений в формате PDF "
-"обрабатываются в фоновом режиме. %1$sТребуются фоновые задачи для "
-"включения%2$s."
+"При включении отправка формы и повторная отправка уведомлений с PDF-файлами "
+"выполняются в фоновом режиме. %1$sТребуется включить фоновые задачи%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:157
 #: src/Model/Model_System_Report.php:361
@@ -1455,16 +1459,22 @@ msgstr ""
 #: src/Helper/Helper_Options_Fields.php:179
 #: src/Model/Model_System_Report.php:379
 msgid "Logged Out Timeout"
-msgstr "Зарегистрированный выход Тайм-аут"
+msgstr "Тайм-аут для не вошедших пользователей"
 
 #: src/Helper/Helper_Options_Fields.php:172
 #, php-format
 msgid ""
-"Limit how long a %1$slogged out%2$s users has direct access to the PDF "
-"after completing the form."
+"Limit how long %1$slogged out%2$s users have direct access to the PDF after "
+"completing the form."
 msgstr ""
 "Ограничьте время, в течение которого %1$sне вошедшие%2$s пользователи имеют "
 "прямой доступ к PDF после заполнения формы."
+
+#: src/Helper/Helper_Options_Fields.php:172
+msgid "Access is tied to the IP address, so anyone sharing it can open the PDF."
+msgstr ""
+"Доступ привязан к IP-адресу, поэтому любой, кто использует этот адрес, "
+"может открыть PDF."
 
 #: src/Helper/Helper_Options_Fields.php:173
 msgid "minutes"
@@ -1476,7 +1486,7 @@ msgid ""
 "the Gravity Form entry. Because IP addresses can change, a time-based "
 "restriction also applies."
 msgstr ""
-"Вышедшие из системы пользователи могут просматривать PDF-файлы, когда их "
+"Не вошедшие в систему пользователи могут просматривать PDF-файлы, когда их "
 "IP-адрес совпадает с IP-адресом, назначенным записи Gravity Form. Поскольку "
 "IP-адреса могут изменяться, также применяется ограничение по времени."
 
@@ -1492,7 +1502,7 @@ msgid ""
 msgstr ""
 "Установка прав владельца PDF по умолчанию. Если эта опция включена, "
 "владелец исходной записи НЕ сможет просматривать PDF-файлы (если только у "
-"него не установлена возможность ограничения пользователя)."
+"него нет права, выбранного в параметре «Ограничение пользователей»)."
 
 #: src/Helper/Helper_Options_Fields.php:188
 #: src/Helper/Helper_Options_Fields.php:482
@@ -1505,7 +1515,7 @@ msgid ""
 "This can be set on a per-PDF basis."
 msgstr ""
 "Включите этот параметр, если ваши PDF-файлы не должны быть доступны для "
-"просмотра конечному пользователю. Это может быть установлено на основе PDF."
+"просмотра конечному пользователю. Его можно задать отдельно для каждого PDF."
 
 #: src/Helper/Helper_Options_Fields.php:193
 #: src/Helper/Helper_Options_Fields.php:199
@@ -1517,7 +1527,7 @@ msgid ""
 "Restrict PDF access to users with any of these capabilities. The "
 "Administrator Role always has full access."
 msgstr ""
-"Ограничьте доступ к PDF для пользователей с любой из этих возможностей. "
+"Ограничьте доступ к PDF пользователями, у которых есть любое из этих прав. "
 "Роль администратора всегда имеет полный доступ."
 
 #: src/Helper/Helper_Options_Fields.php:199
@@ -1526,10 +1536,9 @@ msgid ""
 "they don't have ownership of. Ownership refers to an end user who completed "
 "the original Gravity Form entry."
 msgstr ""
-"Только зарегистрированные пользователи с любой выбранной возможностью могут "
-"просматривать сгенерированные PDF-файлы, владельцем которых они не "
-"являются. Право собственности относится к конечному пользователю, который "
-"заполнил оригинальную форму Gravity Form."
+"Только вошедшие пользователи с любым из выбранных прав могут просматривать "
+"созданные PDF-файлы, владельцами которых они не являются. Владелец — это "
+"конечный пользователь, отправивший исходную запись Gravity Form."
 
 #: src/Helper/Helper_Options_Fields.php:227
 msgid ""
@@ -1580,11 +1589,11 @@ msgid ""
 "digitize and automate your existing documents, %2$suse our Bespoke PDF "
 "service%4$s. Developers can also %3$sbuild their own templates%4$s."
 msgstr ""
-"Шаблоны определяют общий вид и настроение PDF-файлов, а дополнительные "
-"шаблоны можно %1$sприобрести в интернет-магазине%4$s. Если вы хотите "
-"оцифровать и автоматизировать существующие документы, %2$sвоспользуйтесь "
-"нашей услугой Bespoke PDF%4$s. Разработчики также могут %3$sсоздавать свои "
-"собственные шаблоны%4$s."
+"Шаблоны определяют общий внешний вид PDF-файлов, а дополнительные шаблоны "
+"можно %1$sприобрести в интернет-магазине%4$s. Если вы хотите оцифровать и "
+"автоматизировать существующие документы, %2$sвоспользуйтесь нашей услугой "
+"Bespoke PDF%4$s. Разработчики также могут %3$sсоздавать свои собственные "
+"шаблоны%4$s."
 
 #: src/Helper/Helper_Options_Fields.php:269
 #: src/Helper/Helper_PDF_List_Table.php:99
@@ -1619,9 +1628,9 @@ msgid ""
 "Mergetags are supported, and invalid characters %s are automatically "
 "converted to an underscore."
 msgstr ""
-"Задайте имя файла для создаваемого PDF (без учета расширения .pdf). "
-"Поддерживаются слияния, а недопустимые символы %s автоматически "
-"преобразуются в символ подчеркивания."
+"Задайте имя файла для создаваемого PDF (без расширения .pdf). "
+"Поддерживаются теги слияния, а недопустимые символы %s автоматически "
+"заменяются символом подчеркивания."
 
 #: src/Helper/Helper_Options_Fields.php:287
 msgid "Conditional Logic"
@@ -1655,11 +1664,11 @@ msgstr "Ориентация бумаги"
 
 #: src/Helper/Helper_Options_Fields.php:337
 msgid "Portrait"
-msgstr "Портрет"
+msgstr "Книжная"
 
 #: src/Helper/Helper_Options_Fields.php:338
 msgid "Landscape"
-msgstr "Пейзаж"
+msgstr "Альбомная"
 
 #: src/Helper/Helper_Options_Fields.php:345
 msgid "Font"
@@ -1707,8 +1716,8 @@ msgid ""
 "PDF/A-1b or PDF/X-1a formats."
 msgstr ""
 "Создайте документ в соответствии с выбранным форматом PDF. Водяные знаки, "
-"альфа-прозрачность и PDF Security автоматически отключаются при "
-"использовании форматов PDF/A-1b или PDF/X-1a."
+"альфа-прозрачность и защита PDF автоматически отключаются при использовании "
+"форматов PDF/A-1b или PDF/X-1a."
 
 #: src/Helper/Helper_Options_Fields.php:420
 msgid "Enable PDF Security"
@@ -1729,8 +1738,8 @@ msgid ""
 "Password protect the PDF, or leave blank to disable. Mergetags are "
 "supported."
 msgstr ""
-"Защитить PDF паролем или оставить пустым, чтобы отключить. Поддерживаются "
-"мергетаги."
+"Защитите PDF паролем или оставьте поле пустым, чтобы отключить защиту. "
+"Поддерживаются теги слияния."
 
 #: src/Helper/Helper_Options_Fields.php:435
 msgid "Privileges"
@@ -1753,7 +1762,7 @@ msgstr "Выберите права конечного пользователя 
 
 #: src/Helper/Helper_Options_Fields.php:460
 msgid "Image DPI"
-msgstr "DPI Изображения"
+msgstr "DPI изображения"
 
 #: src/Helper/Helper_Options_Fields.php:464
 msgid ""
@@ -1777,7 +1786,7 @@ msgstr ""
 "Когда включен публичный доступ, все протоколы безопасности отключены, и "
 "%3$sлюбой желающий может просмотреть PDF-документ для ВСЕХ записей вашей "
 "формы%4$s. Для большей безопасности %1$sиспользуйте функцию подписанных "
-"PDF-урлов%2$s."
+"URL-адресов PDF%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:483
 #, php-format
@@ -1787,7 +1796,7 @@ msgid ""
 msgstr ""
 "Если эта настройка включена, владелец исходной записи НЕ сможет "
 "просматривать PDF-файлы. Эта настройка переопределяется %1$sпри "
-"использовании подписанных PDF-урлов%2$s."
+"использовании подписанных URL-адресов PDF%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:521
 msgid "Enable Advanced Templating"
@@ -1831,8 +1840,8 @@ msgid ""
 "Display form page names on the PDF. Requires the use of the %1$sPage Break "
 "field%2$s."
 msgstr ""
-"Отобразить названия страниц формы в PDF. Требует использования поля "
-"%1$sПоле разрыва страницы%2$s."
+"Отображать названия страниц формы в PDF. Требуется использование %1$sполя "
+"«Разрыв страницы»%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:614
 msgid "Show HTML Fields"
@@ -1844,7 +1853,7 @@ msgstr "Отображение полей HTML в PDF."
 
 #: src/Helper/Helper_Options_Fields.php:633
 msgid "Show Section Break Description"
-msgstr "Показать описание раздела"
+msgstr "Показать описание разрыва раздела"
 
 #: src/Helper/Helper_Options_Fields.php:634
 msgid "Display the Section Break field description in the PDF."
@@ -1872,7 +1881,7 @@ msgstr "Показать пустые поля в PDF."
 
 #: src/Helper/Helper_Options_Fields.php:691
 msgid "Header"
-msgstr "Заголовок"
+msgstr "Верхний колонтитул"
 
 #: src/Helper/Helper_Options_Fields.php:694
 #, php-format
@@ -1880,24 +1889,24 @@ msgid ""
 "The header is included at the top of each page. For simple columns %1$stry "
 "this HTML table snippet%2$s."
 msgstr ""
-"Заголовок включен вверху каждой страницы. Для простых столбцов "
+"Верхний колонтитул размещается вверху каждой страницы. Для простых столбцов "
 "%1$sпопробуйте этот фрагмент таблицы HTML%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:712
 msgid "First Page Header"
-msgstr "Заголовок первой страницы"
+msgstr "Верхний колонтитул первой страницы"
 
 #: src/Helper/Helper_Options_Fields.php:715
 msgid "Override the header on the first page of the PDF."
-msgstr "Переопределите заголовок на первой странице PDF."
+msgstr "Переопределите верхний колонтитул на первой странице PDF."
 
 #: src/Helper/Helper_Options_Fields.php:717
 msgid "Use different header on first page of PDF?"
-msgstr "Использовать другой заголовок на первой странице PDF?"
+msgstr "Использовать другой верхний колонтитул на первой странице PDF?"
 
 #: src/Helper/Helper_Options_Fields.php:734
 msgid "Footer"
-msgstr "Футер"
+msgstr "Нижний колонтитул"
 
 #: src/Helper/Helper_Options_Fields.php:737
 #, php-format
@@ -1915,15 +1924,15 @@ msgstr ""
 
 #: src/Helper/Helper_Options_Fields.php:755
 msgid "First Page Footer"
-msgstr "Footer первой страницы"
+msgstr "Нижний колонтитул первой страницы"
 
 #: src/Helper/Helper_Options_Fields.php:758
 msgid "Override the footer on the first page of the PDF."
-msgstr "Переопределите Footer на первой странице PDF."
+msgstr "Переопределите нижний колонтитул на первой странице PDF."
 
 #: src/Helper/Helper_Options_Fields.php:760
 msgid "Use different footer on first page of PDF?"
-msgstr "Использовать другой Footer на первой странице PDF?"
+msgstr "Использовать другой нижний колонтитул на первой странице PDF?"
 
 #: src/Helper/Helper_Options_Fields.php:777
 msgid "Background Color"
@@ -1948,16 +1957,16 @@ msgstr ""
 "бумаги, и прогоните его через инструмент оптимизации изображений перед "
 "загрузкой."
 
-#: src/Helper/Helper_PDF.php:408
+#: src/Helper/Helper_PDF.php:409
 #, php-format
 msgid ""
 "The PDF Template %1$s requires Gravity PDF version %2$s. Upgrade to the "
 "latest version."
 msgstr ""
-"Шаблон PDF %1$s требует версию PDF Gravity %2$s. Обновите до последней "
+"Шаблон PDF %1$s требует Gravity PDF версии %2$s. Обновите до последней "
 "версии."
 
-#: src/Helper/Helper_PDF.php:967
+#: src/Helper/Helper_PDF.php:972
 msgid ""
 "This method has been removed because mPDF no longer supports setting the "
 "image DPI after the class is initialised."
@@ -2063,13 +2072,13 @@ msgstr "Для установки обновления обратитесь к �
 #. translators: 1. opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate.
 #, php-format
 msgid "%1$sView version %2$s details%3$s."
-msgstr "%1$s Посмотреть версию %2$s подробности%3$s."
+msgstr "%1$sПосмотреть подробности версии %2$s%3$s."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:346
 #. translators: 1: Opening <a> tag, 2: Version number, 3: Closing </a> tag, 4: Opening <a> tag, 5: Closing </a> tag
 #, php-format
 msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
-msgstr "%1$sПросмотреть версию %2$s подробности%3$s или %4$sобновить сейчас%5$s."
+msgstr "%1$sПосмотреть подробности версии %2$s%3$s или %4$sобновить сейчас%5$s."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:366
 msgid "Update now."
@@ -2077,7 +2086,7 @@ msgstr "Обновить сейчас."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:576
 msgid "You do not have permission to install plugin updates"
-msgstr "У Вас нет прав на установку обновлений плагина"
+msgstr "У вас нет прав на установку обновлений плагина"
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:576
 msgid "Error"
@@ -2135,48 +2144,52 @@ msgstr "Подписано (+1 год)"
 msgid "PDF URLs"
 msgstr "URL-адреса PDF-файлов"
 
-#: src/Model/Model_PDF.php:402
+#: src/Model/Model_PDF.php:424
 msgid "The PDF configuration is not currently active."
 msgstr "Конфигурация PDF в настоящее время не активна."
 
-#: src/Model/Model_PDF.php:424
+#: src/Model/Model_PDF.php:444
+msgid "The entry is not currently active."
+msgstr "Запись в настоящее время не активна."
+
+#: src/Model/Model_PDF.php:465
 msgid "PDF conditional logic requirements have not been met."
 msgstr "Требования условной логики PDF не были выполнены."
 
-#: src/Model/Model_PDF.php:509
+#: src/Model/Model_PDF.php:550
 msgid "Your PDF is no longer accessible."
 msgstr "Ваш PDF больше не доступен."
 
-#: src/Model/Model_PDF.php:627
-#: src/Model/Model_PDF.php:653
+#: src/Model/Model_PDF.php:668
+#: src/Model/Model_PDF.php:694
 msgid "You do not have access to view this PDF."
 msgstr "У вас нет доступа для просмотра этого PDF."
 
-#: src/Model/Model_PDF.php:1043
+#: src/Model/Model_PDF.php:1084
 msgid "PDFs"
 msgstr "PDF-файлы"
 
-#: src/Model/Model_PDF.php:1153
+#: src/Model/Model_PDF.php:1194
 #. translators: %s: PDF name linked to its settings
 #, php-format
 msgid "The PDF %s could not be generated and was not attached to this notification."
 msgstr "Не удалось создать PDF %s, поэтому он не был прикреплён к этому уведомлению."
 
-#: src/Model/Model_PDF.php:1160
+#: src/Model/Model_PDF.php:1201
 #. translators: 1: Notification name, 2: Notification ID
 #, php-format
 msgid "%1$s (ID: %2$s)"
 msgstr "%1$s (ID: %2$s)"
 
-#: src/Model/Model_PDF.php:1221
+#: src/Model/Model_PDF.php:1262
 msgid "The PDF could not be saved."
 msgstr "PDF не может быть сохранен."
 
-#: src/Model/Model_PDF.php:2362
+#: src/Model/Model_PDF.php:2403
 msgid "Could not find PDF configuration requested"
 msgstr "Не удалось найти запрошенную конфигурацию PDF"
 
-#: src/Model/Model_PDF.php:2697
+#: src/Model/Model_PDF.php:2738
 #, php-format
 msgid "Page %d"
 msgstr "Страница %d"
@@ -2199,21 +2212,21 @@ msgid ""
 "deactivated. %1$sLogin to your GravityPDF.com account%2$s and check if your "
 "site has been unlinked from the key."
 msgstr ""
-"Произошла ошибка API, и возможно ваш ключ лицензии не был корректно "
+"Произошла ошибка API, и, возможно, ваш лицензионный ключ не был корректно "
 "деактивирован. %1$sВойдите в свой аккаунт на GravityPDF.com%2$s и "
 "проверьте, был ли ваш сайт отвязан от ключа."
 
 #: src/Model/Model_Settings.php:437
 msgid "License key deactivated."
-msgstr "Ключ лицензии деактивирован."
+msgstr "Лицензионный ключ деактивирован."
 
 #: src/Model/Model_Settings.php:438
 msgid "Access Pass license key deactivated."
-msgstr "Ключ лицензии Access Pass деактивирован."
+msgstr "Лицензионный ключ Access Pass деактивирован."
 
 #: src/Model/Model_System_Report.php:156
 msgid "Gravity PDF Environment"
-msgstr "Гравитация PDF Окружающая среда"
+msgstr "Окружение Gravity PDF"
 
 #: src/Model/Model_System_Report.php:164
 msgid "PHP"
@@ -2241,7 +2254,7 @@ msgstr "Набор символов по умолчанию"
 
 #: src/Model/Model_System_Report.php:261
 msgid "Internal Encoding"
-msgstr "Внутреннее кодирование"
+msgstr "Внутренняя кодировка"
 
 #: src/Model/Model_System_Report.php:270
 msgid "PDF Working Directory"
@@ -2261,7 +2274,7 @@ msgstr "Расположение временной папки"
 
 #: src/Model/Model_System_Report.php:294
 msgid "Temporary Folder permissions"
-msgstr "Разрешения временных папок"
+msgstr "Права доступа к временной папке"
 
 #: src/Model/Model_System_Report.php:303
 msgid "Temporary Folder protected"
@@ -2269,7 +2282,7 @@ msgstr "Временная папка под защитой"
 
 #: src/Model/Model_System_Report.php:310
 msgid "mPDF Temporary location"
-msgstr "временное расположение mPDF"
+msgstr "Временное расположение mPDF"
 
 #: src/Model/Model_System_Report.php:320
 msgid "Outdated Templates"
@@ -2286,11 +2299,11 @@ msgstr ""
 
 #: src/Model/Model_System_Report.php:340
 msgid "Canonical Release"
-msgstr "Выпуск Canonical"
+msgstr "Канонический выпуск"
 
 #: src/Model/Model_System_Report.php:347
 msgid "PDF Entry List Action"
-msgstr "Действие со списком записей PDF"
+msgstr "Действие PDF в списке записей"
 
 #: src/Model/Model_System_Report.php:356
 #: src/Model/Model_System_Report.php:363
@@ -2299,7 +2312,7 @@ msgstr "Выкл"
 
 #: src/Model/Model_System_Report.php:373
 msgid "User Restrictions"
-msgstr "Права Пользователей"
+msgstr "Ограничения пользователей"
 
 #: src/Model/Model_System_Report.php:381
 msgid "minute(s)"
@@ -2309,7 +2322,7 @@ msgstr "минут(ы)"
 msgid "The report sections are keyed by name rather than by position."
 msgstr "Разделы отчета индексируются по имени, а не по позиции."
 
-#: src/Model/Model_System_Report.php:575
+#: src/Model/Model_System_Report.php:566
 msgid "Folder permissions"
 msgstr "Права доступа к папкам"
 
@@ -2321,11 +2334,11 @@ msgstr "Загрузка и удаление шаблонов отключены
 msgid "Only a network administrator can upload or delete templates."
 msgstr "Загружать и удалять шаблоны может только администратор сети."
 
-#: src/Model/Model_Templates.php:480
+#: src/Model/Model_Templates.php:482
 msgid "No valid PDF template found in Zip archive."
 msgstr "Не найден действительный шаблон PDF в Zip-архиве."
 
-#: src/Model/Model_Templates.php:506
+#: src/Model/Model_Templates.php:508
 #, php-format
 msgid ""
 "The filename %s contains invalid characters. Only alphanumeric, hyphen, and "
@@ -2334,12 +2347,12 @@ msgstr ""
 "Имя файла %s содержит недопустимые символы. Допускаются только "
 "алфавитно-цифровые символы, дефис и символ подчеркивания."
 
-#: src/Model/Model_Templates.php:520
+#: src/Model/Model_Templates.php:522
 #, php-format
 msgid "The PHP file %s is not a valid PDF Template."
-msgstr "Файл PHP% s не является допустимым шаблоном PDF."
+msgstr "Файл PHP %s не является допустимым шаблоном PDF."
 
-#: src/Model/Model_Templates.php:527
+#: src/Model/Model_Templates.php:529
 #. translators: %s: filename
 #, php-format
 msgid ""
@@ -2349,7 +2362,7 @@ msgstr ""
 "Для шаблона PDF %s требуется плагин Gravity PDF Developer Toolkit. "
 "Установите и активируйте плагин, затем повторите попытку."
 
-#: src/Model/Model_Uninstall.php:196
+#: src/Model/Model_Uninstall.php:204
 #, php-format
 msgid ""
 "There was a problem removing the Gravity Form \"%s\" PDF configuration. Try "
@@ -2358,10 +2371,10 @@ msgstr ""
 "При удалении конфигурации PDF с Gravity Form \"%s\" возникла ошибка. "
 "Попробуйте удалить вручную."
 
-#: src/Model/Model_Uninstall.php:231
+#: src/Model/Model_Uninstall.php:239
 #, php-format
 msgid "There was a problem removing the %s directory. Clean up manually via (S)FTP."
-msgstr "Не удалось удалить каталог %s. Очистить вручную через (S) FTP."
+msgstr "Не удалось удалить каталог %s. Выполните очистку вручную через (S)FTP."
 
 #: src/Statics/Deprecation.php:246
 #. translators: %s: The name of the deprecated feature
@@ -2427,19 +2440,19 @@ msgstr "Вторичный цвет"
 
 #: src/templates/config/focus-gravity.php:85
 msgid "The secondary color is used with the field labels and for alternate rows."
-msgstr "Вторичный цвет используется с метками полей и для альтернативных строк."
+msgstr "Вторичный цвет используется для меток полей и чередующихся строк."
 
 #: src/templates/config/focus-gravity.php:93
 msgid "Combine the field label and value or have a distinct label/value."
-msgstr "Объедините метку поля и значение или получите отдельную метку / значение."
+msgstr "Объедините метку поля и значение или используйте отдельные метку и значение."
 
 #: src/templates/config/focus-gravity.php:95
 msgid "Combined Label"
-msgstr "Комбинированная этикетка"
+msgstr "Объединённая метка"
 
 #: src/templates/config/focus-gravity.php:96
 msgid "Split Label"
-msgstr "Разделительная этикетка"
+msgstr "Раздельная метка"
 
 #: src/templates/config/rubix.php:69
 msgid "Container Background Color"
@@ -2459,11 +2472,11 @@ msgstr "Управляйте цветом границы поля."
 
 #: src/View/html/Actions/action_buttons.php:29
 msgid "Dismiss Notice"
-msgstr "Уведомление о прекращении"
+msgstr "Закрыть уведомление"
 
 #: src/View/html/Actions/core_font.php:21
 msgid "Gravity PDF needs to download the Core PDF fonts."
-msgstr "Gravity PDF необходимо загрузить шрифты Core PDF."
+msgstr "Gravity PDF необходимо загрузить основные шрифты PDF."
 
 #: src/View/html/Actions/core_font.php:25
 msgid ""
@@ -2479,7 +2492,7 @@ msgid "This site uses deprecated Gravity PDF functionality:"
 msgstr "Этот сайт использует устаревший функционал Gravity PDF:"
 
 #: src/View/html/Actions/deprecated_features.php:32
-#: src/View/View_System_Report.php:476
+#: src/View/View_System_Report.php:491
 msgid "Learn how to upgrade"
 msgstr "Узнайте, как обновиться"
 
@@ -2519,7 +2532,7 @@ msgstr "Добавить новый PDF"
 #: src/View/html/GravityForms/fieldset.php:67
 #, php-format
 msgid "Toggle %s Section"
-msgstr "Тумблер %s Раздел"
+msgstr "Свернуть/развернуть раздел «%s»"
 
 #: src/View/html/PDF/entry_detailed_pdf.php:32
 #, php-format
@@ -2536,7 +2549,7 @@ msgstr "Просмотр PDF-файлов"
 
 #: src/View/html/PDF/entry_list_pdf_single.php:29
 msgid "View PDF"
-msgstr "Просмотр в PDF"
+msgstr "Просмотр PDF"
 
 #: src/View/html/PDF/entry_no_valid_pdf.php:20
 msgid "No PDFs available for this entry."
@@ -2600,9 +2613,7 @@ msgstr "(Только для администратора)"
 
 #: src/View/html/Shortcodes/invalid_pdf_config.php:20
 msgid "Could not get Gravity PDF configuration using the PDF and Entry IDs passed."
-msgstr ""
-"Не удалось получить конфигурацию Gravity PDF с использованием переданных "
-"идентификаторов PDF и Entry ID."
+msgstr "Не удалось получить конфигурацию Gravity PDF по переданным ID PDF и записи."
 
 #: src/View/html/Shortcodes/no_entry_id.php:20
 msgid ""
@@ -2611,10 +2622,10 @@ msgid ""
 "\"lid\" as the query string name – or by passing an ID directly to the "
 "shortcode."
 msgstr ""
-"ID Gravity Form не передается в Gravity PDF. Убедитесь, что вы передаете "
-"идентификатор записи через строку запроса URL-адреса подтверждения - "
-"используя «entry» или «lid» в качестве имени строки запроса - или передавая "
-"идентификатор непосредственно в шорткод."
+"ID записи Gravity Form не передан в Gravity PDF. Убедитесь, что вы "
+"передаете ID записи через строку запроса URL-адреса подтверждения "
+"(используя «entry» или «lid» в качестве имени параметра) либо напрямую в "
+"шорткод."
 
 #: src/View/html/Shortcodes/pdf_not_active.php:20
 msgid "PDF link not displayed because PDF is inactive."
@@ -2683,11 +2694,11 @@ msgstr ""
 "формы, чтобы отобразить ссылку на скачивание PDF-файла. %1$sПолучить "
 "дополнительную информацию%2$s."
 
-#: src/View/View_System_Report.php:78
+#: src/View/View_System_Report.php:85
 msgid "Unlimited"
 msgstr "Неограниченно"
 
-#: src/View/View_System_Report.php:85
+#: src/View/View_System_Report.php:92
 #, php-format
 msgid ""
 "We strongly recommend you have at least 128MB of available WP Memory (RAM) "
@@ -2697,7 +2708,7 @@ msgstr ""
 "минимум 128 МБ доступной памяти WP (RAM). %1$sУзнайте, как увеличить этот "
 "предел%2$s."
 
-#: src/View/View_System_Report.php:98
+#: src/View/View_System_Report.php:105
 #, php-format
 msgid ""
 "We detected the PHP runtime configuration setting %1$sallow_url_fopen%2$s "
@@ -2706,7 +2717,7 @@ msgstr ""
 "Мы обнаружили, что параметр конфигурации времени выполнения PHP "
 "%1$sallow_url_fopen%2$s отключен."
 
-#: src/View/View_System_Report.php:99
+#: src/View/View_System_Report.php:106
 msgid ""
 "You may notice image display issues in your PDFs. Contact your web hosting "
 "provider for assistance enabling this feature."
@@ -2715,7 +2726,16 @@ msgstr ""
 "Обратитесь к своему хостинг-провайдеру за помощью в подключении этой "
 "функции."
 
-#: src/View/View_System_Report.php:112
+#: src/View/View_System_Report.php:124
+#, php-format
+msgid ""
+"We couldn't check whether the PDFs saved in Gravity PDF's %1$stmp%2$s "
+"directory can be publicly accessed."
+msgstr ""
+"Нам не удалось проверить, находятся ли PDF-файлы, сохраненные в каталоге "
+"%1$stmp%2$s программы Gravity PDF, в открытом доступе."
+
+#: src/View/View_System_Report.php:126
 #, php-format
 msgid ""
 "We've detected the PDFs saved in Gravity PDF's %1$stmp%2$s directory can be "
@@ -2724,7 +2744,7 @@ msgstr ""
 "Мы обнаружили, что PDF-файлы, сохраненные в каталоге %1$stmp%2$s программы "
 "Gravity PDF, могут находиться в открытом доступе."
 
-#: src/View/View_System_Report.php:113
+#: src/View/View_System_Report.php:129
 #, php-format
 msgid ""
 "We recommend you use our %1$sgfpdf_tmp_location%2$s filter to %3$smove the "
@@ -2733,45 +2753,45 @@ msgstr ""
 "Мы рекомендуем использовать наш фильтр %1$sgfpdf_tmp_location%2$s, чтобы "
 "%3$sпереместить папку за пределы каталога общедоступного веб-сайта%4$s."
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Writable"
 msgstr "Доступно для записи"
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Not writable"
 msgstr "Недоступно для записи"
 
-#: src/View/View_System_Report.php:145
+#: src/View/View_System_Report.php:160
 #, php-format
 msgid "%1$s version %2$s is out of date. The core version is %3$s"
-msgstr "%1$s версия %2$s устарела. Основная версия %3$s"
+msgstr "Версия %2$s файла %1$s устарела. Версия в ядре — %3$s"
 
-#: src/View/View_System_Report.php:163
+#: src/View/View_System_Report.php:178
 msgid "Learn how to update"
 msgstr "Узнайте, как обновить"
 
-#: src/View/View_System_Report.php:254
+#: src/View/View_System_Report.php:269
 #. translators: %1$s: The template file name
 #, php-format
 msgid "%1$s (not configured on a form)"
 msgstr "%1$s (не настроено в форме)"
 
-#: src/View/View_System_Report.php:257
+#: src/View/View_System_Report.php:272
 #. translators: 1: The template file name, 2: Comma separated list of form IDs
 #, php-format
 msgid "%1$s (form ID %2$s)"
 msgid_plural "%1$s (form IDs %2$s)"
 msgstr[0] "%1$s (ID формы %2$s)"
-msgstr[1] "%1$s (ID формы %2$s)"
+msgstr[1] "%1$s (ID форм %2$s)"
 msgstr[2] "%1$s (ID форм %2$s)"
 
-#: src/View/View_System_Report.php:283
+#: src/View/View_System_Report.php:298
 #. translators: %s: Comma separated list of form IDs
 #, php-format
 msgid "In use on form ID %s"
 msgstr "Используется в форме с ID %s"
 
-#: src/View/View_System_Report.php:325
+#: src/View/View_System_Report.php:340
 #. translators: 1: Filter name, 2: Number of callbacks attached to it
 #, php-format
 msgid "%1$s has %2$d listener"
@@ -2780,11 +2800,11 @@ msgstr[0] "У фильтра %1$s %2$d слушатель"
 msgstr[1] "У фильтра %1$s %2$d слушателя"
 msgstr[2] "У фильтра %1$s %2$d слушателей"
 
-#: src/View/View_System_Report.php:402
+#: src/View/View_System_Report.php:417
 msgid "Unsupported"
 msgstr "Не поддерживается"
 
-#: src/View/View_System_Report.php:403
+#: src/View/View_System_Report.php:418
 msgid ""
 "These features have been removed and any Gravity PDF document that relied "
 "on them will stop working."
@@ -2792,11 +2812,11 @@ msgstr ""
 "Эти функции были удалены, и любые документы Gravity PDF, которые на них "
 "опирались, перестанут работать."
 
-#: src/View/View_System_Report.php:407
+#: src/View/View_System_Report.php:422
 msgid "Deprecated"
 msgstr "Устаревший"
 
-#: src/View/View_System_Report.php:408
+#: src/View/View_System_Report.php:423
 msgid ""
 "Legacy functionality that will be removed in an upcoming release. It's "
 "important to fix each item to keep your PDFs working correctly."
@@ -2804,11 +2824,11 @@ msgstr ""
 "Устаревший функционал, который будет удалён в следующем релизе. Важно "
 "исправить каждый пункт, чтобы ваши PDF работали правильно."
 
-#: src/View/View_System_Report.php:428
+#: src/View/View_System_Report.php:443
 msgid "Your PDFs are ready for the next Gravity PDF release"
 msgstr "Ваши PDF готовы к следующему релизу Gravity PDF"
 
-#: src/View/View_System_Report.php:434
+#: src/View/View_System_Report.php:449
 msgid ""
 "Nothing on this site uses Gravity PDF functionality that is scheduled for "
 "removal."
@@ -2816,25 +2836,25 @@ msgstr ""
 "На этом сайте не используются функции Gravity PDF, запланированные к "
 "удалению."
 
-#: src/View/View_System_Report.php:444
+#: src/View/View_System_Report.php:459
 msgid "Your site uses Gravity PDF functionality that is scheduled for removal"
 msgstr "Ваш сайт использует функциональность Gravity PDF, запланированную к удалению"
 
-#: src/View/View_System_Report.php:462
+#: src/View/View_System_Report.php:477
 msgid "View the Gravity Forms system report"
 msgstr "Просмотреть системный отчет Gravity Forms"
 
-#: src/View/View_System_Report.php:513
+#: src/View/View_System_Report.php:528
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s functionality"
-msgstr "%s функциональность"
+msgstr "Функциональность: %s"
 
-#: src/View/View_System_Report.php:514
+#: src/View/View_System_Report.php:529
 msgid "None detected"
 msgstr "Не обнаружено"
 
-#: src/View/View_System_Report.php:522
+#: src/View/View_System_Report.php:537
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s Features"

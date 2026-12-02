@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-25T22:30:02+00:00\n"
-"PO-Revision-Date: 2026-10-25T22:31:47+00:00\n"
+"POT-Creation-Date: 2026-12-02T23:15:35+00:00\n"
+"PO-Revision-Date: 2026-12-02T23:15:43+00:00\n"
 "X-Generator: Poedit 3.5\n"
 "X-Domain: gravity-pdf\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -25,10 +25,10 @@ msgstr ""
 
 #: pdf.php:3
 #: src/Helper/Helper_Data.php:147
-#: src/Model/Model_PDF.php:1006
+#: src/Model/Model_PDF.php:1047
 #: src/Statics/Notes.php:66
-#: src/View/View_System_Report.php:431
-#: src/View/View_System_Report.php:531
+#: src/View/View_System_Report.php:446
+#: src/View/View_System_Report.php:546
 #. Plugin Name of the plugin
 msgid "Gravity PDF"
 msgstr "Gravity PDF"
@@ -68,21 +68,23 @@ msgstr ""
 #: api.php:511
 #: api.php:786
 msgid "Make sure to pass in a valid Gravity Forms Entry ID"
-msgstr "Vergewissern Sie sich, dass Sie eine gültige Gravity Forms Entry ID eingeben"
+msgstr ""
+"Vergewissere dich, dass du eine gültige Eintrags-ID von Gravity Forms "
+"übergibst"
 
 #: api.php:380
 #: api.php:518
 #: api.php:791
 msgid "Could not located the PDF Settings. Ensure you pass in a valid PDF ID."
 msgstr ""
-"Die PDF-Einstellungen konnten nicht gefunden werden. Stellen Sie sicher, "
-"dass Sie eine gültige PDF-ID eingeben."
+"Die PDF-Einstellungen konnten nicht gefunden werden. Stelle sicher, dass du "
+"eine gültige PDF-ID eingibst."
 
 #: api.php:447
 #, php-format
 msgid "The option key %s already exists. Use GPDFAPI::update_plugin_option instead"
 msgstr ""
-"Der Optionsschlüssel %s existiert bereits. Verwenden Sie stattdessen "
+"Der Optionsschlüssel %s existiert bereits. Verwende stattdessen "
 "GPDFAPI::update_plugin_option"
 
 #: api.php:671
@@ -105,7 +107,7 @@ msgid ""
 "WordPress version %1$s is required: upgrade to the latest version. %2$sGet "
 "more information%3$s."
 msgstr ""
-"WordPress Version %1$s ist erforderlich: Aktualisieren Sie auf die neueste "
+"WordPress Version %1$s ist erforderlich: Aktualisiere auf die neueste "
 "Version. %2$sMehr Informationen%3$s."
 
 #: pdf.php:227
@@ -135,9 +137,8 @@ msgid ""
 "You are running an %1$soutdated version of PHP%2$s. Contact your web "
 "hosting provider to update. %3$sGet more information%4$s."
 msgstr ""
-"Sie verwenden eine %1$sveraltete Version von PHP%2$s. Wenden Sie sich für "
-"ein Update an Ihren Webhosting-Anbieter. %3$sErhalten Sie weitere "
-"Informationen%4$s."
+"Du verwendest eine %1$sveraltete Version von PHP%2$s. Wende dich für ein "
+"Update an deinen Webhosting-Anbieter. %3$sErhalte weitere Informationen%4$s."
 
 #: pdf.php:281
 #: pdf.php:318
@@ -150,9 +151,9 @@ msgid ""
 "The PHP extension %3$s could not be detected. Contact your web hosting "
 "provider to fix. %1$sGet more information%2$s."
 msgstr ""
-"Die PHP-Erweiterung %3$s konnte nicht erkannt werden. Wenden Sie sich an "
-"Ihren Webhosting-Anbieter, um das Problem zu beheben. %1$sErhalten Sie "
-"weitere Informationen%2$s."
+"Die PHP-Erweiterung %3$s konnte nicht erkannt werden. Wende dich an deinen "
+"Webhosting-Anbieter, um das Problem zu beheben. %1$sErhalte weitere "
+"Informationen%2$s."
 
 #: pdf.php:402
 #. translators: 1. RAM value in MB 2. HTML Anchor Open Tag 3. HTML Anchor Close Tag
@@ -162,9 +163,9 @@ msgid ""
 "these methods to increase your memory limit%3$s, otherwise contact your web "
 "hosting provider to fix."
 msgstr ""
-"Sie benötigen 128 MB WP-Speicher (RAM), aber wir haben nur %1$s verfügbar. "
-"%2$sVersuchen Sie diese Methoden, um Ihr Speicherlimit zu erhöhen%3$s, "
-"andernfalls kontaktieren Sie Ihren Webhosting-Provider, um das Problem zu "
+"Du benötigst 128 MB WP-Speicher (RAM), aber wir haben nur %1$s verfügbar. "
+"%2$sVersuche diese Methoden, um dein Speicherlimit zu erhöhen%3$s, "
+"andernfalls kontaktiere deinen Webhosting-Provider, um das Problem zu "
 "beheben."
 
 #: pdf.php:487
@@ -176,8 +177,8 @@ msgid ""
 "The minimum requirements for Gravity PDF have not been met. Please fix the "
 "issue(s) below to use the plugin:"
 msgstr ""
-"Die Mindestanforderungen für Gravity PDF sind nicht erfüllt. Bitte beheben "
-"Sie das/die unten stehende(n) Problem(e), um das Plugin zu verwenden:"
+"Die Mindestanforderungen für Gravity PDF sind nicht erfüllt. Bitte behebe "
+"das/die unten stehende(n) Problem(e), um das Plugin zu verwenden:"
 
 #: pdf.php:496
 msgid ""
@@ -185,8 +186,7 @@ msgid ""
 "Please contact the site administrator for assistance."
 msgstr ""
 "Die Mindestanforderungen für das Gravity-PDF-Plugin wurden nicht erfüllt. "
-"Bitte wenden Sie sich an den Administrator der Website, um Hilfe zu "
-"erhalten."
+"Bitte wende dich an den Administrator der Website, um Hilfe zu erhalten."
 
 #: pdf.php:515
 #: pdf.php:560
@@ -197,8 +197,8 @@ msgid ""
 "plugin%2$s."
 msgstr ""
 "Das Gravity PDF-Plugin hat ein neues Zuhause! Um Updates direkt von "
-"GravityPDF.com %1$s zu erhalten, müssen Sie einen einmaligen Download des "
-"Plugins%2$s durchführen."
+"GravityPDF.com zu erhalten, %1$smusst du das Plugin einmalig "
+"herunterladen%2$s."
 
 #: src/bootstrap.php:311
 msgid "View Gravity PDF Settings"
@@ -249,7 +249,7 @@ msgstr "Vorlagen"
 #: src/Controller/Controller_Actions.php:139
 #: src/Helper/Helper_Options_Fields.php:226
 msgid "Install Core Fonts"
-msgstr "Hauptschriftarten installieren"
+msgstr "Kernschriftarten installieren"
 
 #: src/Controller/Controller_Actions.php:147
 #: src/Controller/Controller_Actions.php:184
@@ -262,13 +262,11 @@ msgstr "Systembericht anzeigen"
 #: src/Model/Model_Form_Settings.php:329
 #: src/View/View_Settings.php:429
 msgid "You do not have permission to access this page"
-msgstr "Sie haben keine Berechtigung, um auf diese Seite zuzugreifen"
+msgstr "Du hast keine Berechtigung, um auf diese Seite zuzugreifen"
 
 #: src/Controller/Controller_Actions.php:287
 msgid "There was a problem processing the action. Please try again."
-msgstr ""
-"Es gab ein Problem bei der Bearbeitung der Aktion. Bitte versuchen Sie es "
-"erneut."
+msgstr "Es gab ein Problem bei der Bearbeitung der Aktion. Bitte versuche es erneut."
 
 #: src/Controller/Controller_Custom_Fonts.php:126
 #: src/Controller/Controller_Custom_Fonts.php:155
@@ -280,34 +278,34 @@ msgid ""
 "The path to the `regular` font file. Pass empty value if it should be "
 "deleted"
 msgstr ""
-"Der Pfad zu der `regulären` Schriftartdatei. Übergeben Sie einen leeren "
-"Wert, wenn die Datei gelöscht werden soll"
+"Der Pfad zur Schriftartdatei `regular`. Übergib einen leeren Wert, wenn die "
+"Datei gelöscht werden soll"
 
 #: src/Controller/Controller_Custom_Fonts.php:167
 msgid ""
 "The path to the `italics` font file. Pass empty value if it should be "
 "deleted"
 msgstr ""
-"Der Pfad zu der Schriftartdatei `italics`. Übergeben Sie einen leeren Wert, "
-"wenn die Datei gelöscht werden soll"
+"Der Pfad zu der Schriftartdatei `italics`. Übergib einen leeren Wert, wenn "
+"die Datei gelöscht werden soll"
 
 #: src/Controller/Controller_Custom_Fonts.php:173
 msgid "The path to the `bold` font file. Pass empty value if it should be deleted"
 msgstr ""
-"Der Pfad zur Datei der Schriftart `bold`. Übergeben Sie einen leeren Wert, "
-"wenn die Datei gelöscht werden soll"
+"Der Pfad zur Datei der Schriftart `bold`. Übergib einen leeren Wert, wenn "
+"die Datei gelöscht werden soll"
 
 #: src/Controller/Controller_Custom_Fonts.php:179
 msgid ""
 "The path to the `bolditalics` font file. Pass empty value if it should be "
 "deleted"
 msgstr ""
-"Der Pfad zu der Schriftartdatei `bolditalics`. Übergeben Sie einen leeren "
-"Wert, wenn die Datei gelöscht werden soll"
+"Der Pfad zu der Schriftartdatei `bolditalics`. Übergib einen leeren Wert, "
+"wenn die Datei gelöscht werden soll"
 
 #: src/Controller/Controller_Custom_Fonts.php:232
 msgid "The Regular font is required"
-msgstr "Die Standard-Schriftart ist erforderlich"
+msgstr "Die Schriftart Regulär ist erforderlich"
 
 #: src/Controller/Controller_Custom_Fonts.php:357
 msgid "Kashida needs to be a value between 0-100"
@@ -324,7 +322,7 @@ msgid ""
 "The font file could not be saved. Ask your web host to check the PHP upload "
 "settings"
 msgstr ""
-"Die Schriftartdatei konnte nicht gespeichert werden. Bitten Sie Ihren "
+"Die Schriftartdatei konnte nicht gespeichert werden. Bitte deinen "
 "Webhosting-Anbieter, die PHP-Upload-Einstellungen zu prüfen"
 
 #: src/Controller/Controller_Custom_Fonts.php:585
@@ -341,16 +339,16 @@ msgstr "Kann %s nicht finden."
 msgid "PDF: %s"
 msgstr "PDF: %s"
 
-#: src/Controller/Controller_PDF.php:467
+#: src/Controller/Controller_PDF.php:491
 #: src/View/View_PDF.php:251
 msgid "There was a problem generating your PDF"
-msgstr "Bei der Erstellung Ihrer PDF-Datei ist ein Problem aufgetreten"
+msgstr "Bei der Erstellung deiner PDF-Datei ist ein Problem aufgetreten"
 
 #: src/Controller/Controller_System_Report.php:100
 msgid "Deprecated Gravity PDF functionality"
 msgstr "Veraltete Gravity PDF-Funktionalität"
 
-#: src/Helper/Fields/Field_Consent.php:142
+#: src/Helper/Fields/Field_Consent.php:143
 msgid "Consent not given."
 msgstr "Zustimmung nicht erteilt."
 
@@ -363,7 +361,7 @@ msgstr "Zwischensumme"
 msgid "Shipping (%s)"
 msgstr "Versand (%s)"
 
-#: src/Helper/Fields/Field_Tos.php:101
+#: src/Helper/Fields/Field_Tos.php:106
 msgid "Not accepted"
 msgstr "Nicht akzeptiert"
 
@@ -377,9 +375,9 @@ msgid ""
 "%1$sRegister your copy of %2$s%3$s to receive access to automatic upgrades "
 "and support. Need a license key? %4$sPurchase one now%5$s."
 msgstr ""
-"%1$sRegistrieren Sie Ihre Kopie von %2$s%3$s, um Zugang zu automatischen "
-"Upgrades und Support zu erhalten. Sie benötigen einen Lizenzschlüssel? "
-"%4$sKaufen Sie jetzt einen%5$s."
+"%1$sRegistriere deine Kopie von %2$s%3$s, um Zugang zu automatischen "
+"Upgrades und Support zu erhalten. Du benötigst einen Lizenzschlüssel? "
+"%4$sKaufe jetzt einen%5$s."
 
 #: src/Helper/Helper_Abstract_Addon.php:1138
 msgid "View plugin Documentation"
@@ -388,11 +386,11 @@ msgstr "Plugin-Dokumentation ansehen"
 #: src/Helper/Helper_Abstract_Options.php:432
 #: src/Helper/Helper_Abstract_Options.php:451
 msgid "You must pass in a valid form ID"
-msgstr "Sie müssen eine gültige Formular-ID angeben"
+msgstr "Du musst eine gültige Formular-ID angeben"
 
 #: src/Helper/Helper_Abstract_Options.php:493
 msgid "You must pass in a valid PDF ID"
-msgstr "Sie müssen eine gültige PDF-ID einreichen"
+msgstr "Du musst eine gültige PDF-ID übergeben"
 
 #: src/Helper/Helper_Abstract_Options.php:891
 msgid "Common Sizes"
@@ -426,7 +424,7 @@ msgstr "Benutzerdefiniertes Papierformat"
 
 #: src/Helper/Helper_Abstract_Options.php:900
 msgid "\"A\" Sizes"
-msgstr "\"A\" Größen"
+msgstr "\"A\"-Größen"
 
 #: src/Helper/Helper_Abstract_Options.php:901
 msgid "A0 (841 x 1189mm)"
@@ -470,7 +468,7 @@ msgstr "A10 (26 x 37mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:913
 msgid "\"B\" Sizes"
-msgstr "\"B\" Größen"
+msgstr "\"B\"-Größen"
 
 #: src/Helper/Helper_Abstract_Options.php:914
 msgid "B0 (1414 x 1000mm)"
@@ -518,7 +516,7 @@ msgstr "B10 (44 x 31 mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:927
 msgid "\"C\" Sizes"
-msgstr "\"C\" Größen"
+msgstr "\"C\"-Größen"
 
 #: src/Helper/Helper_Abstract_Options.php:928
 msgid "C0 (1297 x 917mm)"
@@ -566,7 +564,7 @@ msgstr "C10 (40 x 28mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:941
 msgid "\"RA\" and \"SRA\" Sizes"
-msgstr "größen \"RA\" und \"SRA\""
+msgstr "\"RA\"- und \"SRA\"-Größen"
 
 #: src/Helper/Helper_Abstract_Options.php:942
 msgid "RA0 (860 x 1220mm)"
@@ -614,7 +612,7 @@ msgstr "Unicode"
 
 #: src/Helper/Helper_Abstract_Options.php:981
 msgid "Indic"
-msgstr "Anzeige"
+msgstr "Indisch"
 
 #: src/Helper/Helper_Abstract_Options.php:986
 msgid "Arabic"
@@ -663,65 +661,65 @@ msgstr "Extrahieren"
 
 #: src/Helper/Helper_Abstract_Options.php:1127
 msgid "Assemble"
-msgstr "Montieren Sie"
+msgstr "Zusammenstellen"
 
-#: src/Helper/Helper_Abstract_Options.php:1243
+#: src/Helper/Helper_Abstract_Options.php:1244
 msgid "Settings updated."
 msgstr "Einstellungen aktualisiert."
 
-#: src/Helper/Helper_Abstract_Options.php:1397
-#: src/Helper/Helper_Abstract_Options.php:1405
-#: src/Helper/Helper_Abstract_Options.php:1413
+#: src/Helper/Helper_Abstract_Options.php:1398
+#: src/Helper/Helper_Abstract_Options.php:1406
+#: src/Helper/Helper_Abstract_Options.php:1414
 msgid ""
 "PDF Settings could not be saved. Please enter all required information "
 "below."
 msgstr ""
-"Die PDF-Einstellungen konnten nicht gespeichert werden. Bitte geben Sie "
-"unten alle erforderlichen Informationen ein."
+"Die PDF-Einstellungen konnten nicht gespeichert werden. Bitte gib unten "
+"alle erforderlichen Informationen ein."
 
-#: src/Helper/Helper_Abstract_Options.php:1780
+#: src/Helper/Helper_Abstract_Options.php:1781
 msgid "License key set by the site administrator."
 msgstr "Lizenzschlüssel vom Seitenadministrator gesetzt."
 
-#: src/Helper/Helper_Abstract_Options.php:1781
+#: src/Helper/Helper_Abstract_Options.php:1782
 msgid "Learn more."
 msgstr "Mehr erfahren."
 
-#: src/Helper/Helper_Abstract_Options.php:1801
+#: src/Helper/Helper_Abstract_Options.php:1802
 #, php-format
 msgid "%s license key"
 msgstr "%s Lizenzschlüssel"
 
-#: src/Helper/Helper_Abstract_Options.php:1819
+#: src/Helper/Helper_Abstract_Options.php:1820
 msgid "Deactivate License"
 msgstr "Lizenz deaktivieren"
 
-#: src/Helper/Helper_Abstract_Options.php:2184
 #: src/Helper/Helper_Abstract_Options.php:2185
+#: src/Helper/Helper_Abstract_Options.php:2186
 msgid "Select Media"
 msgstr "Medien auswählen"
 
-#: src/Helper/Helper_Abstract_Options.php:2186
+#: src/Helper/Helper_Abstract_Options.php:2187
 msgid "Upload File"
 msgstr "Datei hochladen"
 
-#: src/Helper/Helper_Abstract_Options.php:2426
+#: src/Helper/Helper_Abstract_Options.php:2427
 msgid "Width"
 msgstr "Breite"
 
-#: src/Helper/Helper_Abstract_Options.php:2438
+#: src/Helper/Helper_Abstract_Options.php:2439
 msgid "Height"
 msgstr "Höhe"
 
-#: src/Helper/Helper_Abstract_Options.php:2455
+#: src/Helper/Helper_Abstract_Options.php:2456
 msgid "mm"
 msgstr "mm"
 
-#: src/Helper/Helper_Abstract_Options.php:2456
+#: src/Helper/Helper_Abstract_Options.php:2457
 msgid "inches"
 msgstr "Zoll"
 
-#: src/Helper/Helper_Abstract_Options.php:2524
+#: src/Helper/Helper_Abstract_Options.php:2525
 #, php-format
 msgid "The callback used for the %s setting is missing."
 msgstr "Der für die Einstellung %s verwendete Callback fehlt."
@@ -744,7 +742,7 @@ msgstr "PDF"
 #: src/Helper/Helper_Data.php:181
 #: src/Helper/Helper_Data.php:182
 msgid "Your support license key has been activated for this domain."
-msgstr "Ihr Support-Lizenzschlüssel wurde für diese Domain aktiviert."
+msgstr "Dein Support-Lizenzschlüssel wurde für diese Domain aktiviert."
 
 #: src/Helper/Helper_Data.php:183
 #, php-format
@@ -752,7 +750,7 @@ msgid ""
 "This license key expired on %%s. %1$sPlease renew your license to continue "
 "receiving updates and support%2$s."
 msgstr ""
-"Dieser Lizenzschlüssel ist am %%s abgelaufen. %1$sBitte erneuern Sie Ihre "
+"Dieser Lizenzschlüssel ist am %%s abgelaufen. %1$sBitte erneuere deine "
 "Lizenz, um weiterhin Updates und Support zu erhalten%2$s."
 
 #: src/Helper/Helper_Data.php:184
@@ -763,15 +761,14 @@ msgid ""
 "%1$sPlease consider purchasing a new license%2$s."
 msgstr ""
 "Dieser Lizenzschlüssel wurde storniert (höchstwahrscheinlich aufgrund einer "
-"Rückerstattungsanfrage). %1$sBitte erwägen Sie den Kauf einer neuen "
-"Lizenz%2$s."
+"Rückerstattungsanfrage). %1$sBitte erwäge den Kauf einer neuen Lizenz%2$s."
 
 #: src/Helper/Helper_Data.php:186
 msgid ""
 "This license key is invalid. Please check your key has been entered "
 "correctly."
 msgstr ""
-"Dieser Lizenzschlüssel ist ungültig. Bitte überprüfen Sie, ob Ihr Schlüssel "
+"Dieser Lizenzschlüssel ist ungültig. Bitte überprüfe, ob dein Schlüssel "
 "korrekt eingegeben wurde."
 
 #: src/Helper/Helper_Data.php:187
@@ -779,7 +776,7 @@ msgid ""
 "The license key is invalid. Please check your key has been entered "
 "correctly."
 msgstr ""
-"Der Lizenzschlüssel ist ungültig. Bitte überprüfen Sie, ob Ihr Schlüssel "
+"Der Lizenzschlüssel ist ungültig. Bitte überprüfe, ob dein Schlüssel "
 "korrekt eingegeben wurde."
 
 #: src/Helper/Helper_Data.php:188
@@ -788,10 +785,10 @@ msgid ""
 "occurs if the site was removed from your account. Please resave the "
 "settings to activate the license for this website."
 msgstr ""
-"Ihr Lizenzschlüssel ist gültig, aber auf keiner Website aktiviert. Dies "
-"passiert in der Regel, wenn die Website aus Ihrem Konto entfernt wurde. "
-"Bitte speichern Sie die Einstellungen erneut, um die Lizenz für diese "
-"Website zu aktivieren."
+"Dein Lizenzschlüssel ist gültig, aber auf keiner Website aktiviert. Dies "
+"passiert in der Regel, wenn die Website aus deinem Konto entfernt wurde. "
+"Bitte speichere die Einstellungen erneut, um die Lizenz für diese Website "
+"zu aktivieren."
 
 #: src/Helper/Helper_Data.php:189
 msgid ""
@@ -799,10 +796,10 @@ msgid ""
 "usually occurs if your domain URL changes. Please resave the settings to "
 "activate the license for this website."
 msgstr ""
-"Ihr Lizenzschlüssel ist gültig, passt aber nicht zu Ihrer aktuellen Domain. "
-"Dies tritt normalerweise auf, wenn sich die URL Ihrer Domain ändert. Bitte "
-"speichern Sie die Einstellungen erneut, um die Lizenz für diese Website zu "
-"aktivieren."
+"Dein Lizenzschlüssel ist gültig, passt aber nicht zu deiner aktuellen "
+"Domain. Dies tritt normalerweise auf, wenn sich die URL deiner Domain "
+"ändert. Bitte speichere die Einstellungen erneut, um die Lizenz für diese "
+"Website zu aktivieren."
 
 #: src/Helper/Helper_Data.php:190
 #: src/Helper/Helper_Data.php:191
@@ -811,8 +808,8 @@ msgid ""
 "This license key is not valid for %s. Please check your key is for this "
 "product."
 msgstr ""
-"Dieser Lizenzschlüssel ist nicht gültig für %s. Bitte überprüfen Sie, ob "
-"Ihr Schlüssel für dieses Produkt gültig ist."
+"Dieser Lizenzschlüssel ist nicht gültig für %s. Bitte überprüfe, ob dein "
+"Schlüssel für dieses Produkt gültig ist."
 
 #: src/Helper/Helper_Data.php:192
 #, php-format
@@ -821,8 +818,8 @@ msgid ""
 "license to increase the site limit (you only pay the difference)%2$s."
 msgstr ""
 "Dieser Lizenzschlüssel hat sein Aktivierungslimit erreicht. %1$sBitte "
-"aktualisieren Sie Ihre Lizenz, um das Site-Limit zu erhöhen (Sie zahlen nur "
-"die Differenz)%2$s."
+"aktualisiere deine Lizenz, um das Site-Limit zu erhöhen (du zahlst nur die "
+"Differenz)%2$s."
 
 #: src/Helper/Helper_Data.php:193
 #: src/Helper/Helper_Data.php:194
@@ -894,9 +891,9 @@ msgid ""
 "deactivated. Login to your GravityPDF.com account and check if your site "
 "has been unlinked from the key."
 msgstr ""
-"Ein Fehler ist aufgetreten und Ihr Lizenzschlüssel wurde möglicherweise "
-"nicht korrekt deaktiviert. Melden Sie sich bei Ihrem GravityPDF.com-Konto "
-"an und prüfen Sie, ob Ihre Seite vom Schlüssel getrennt wurde."
+"Ein Fehler ist aufgetreten und dein Lizenzschlüssel wurde möglicherweise "
+"nicht korrekt deaktiviert. Melde dich bei deinem GravityPDF.com-Konto an "
+"und prüfe, ob deine Seite vom Schlüssel getrennt wurde."
 
 #: src/Helper/Helper_Data.php:248
 msgid "No"
@@ -960,11 +957,11 @@ msgstr "Dieses Formular hat keine PDF-Dateien."
 
 #: src/Helper/Helper_Data.php:263
 msgid "Let's go create one"
-msgstr "Mit der Erstellungen beginnen"
+msgstr "Jetzt eines erstellen"
 
 #: src/Helper/Helper_Data.php:264
 msgid "Installed PDFs"
-msgstr "Installierte PDF’s"
+msgstr "Installierte PDFs"
 
 #: src/Helper/Helper_Data.php:265
 msgid "Search Installed Templates"
@@ -972,19 +969,19 @@ msgstr "Installierte Vorlagen suchen"
 
 #: src/Helper/Helper_Data.php:267
 msgid "Search the Gravity PDF Knowledgebase..."
-msgstr "Suchen Sie in der Gravity PDF Knowledgebase..."
+msgstr "Suche in der Gravity PDF-Wissensdatenbank..."
 
 #: src/Helper/Helper_Data.php:268
 msgid "Gravity PDF Documentation"
-msgstr "Schwerkraft PDF-Dokumentation"
+msgstr "Gravity PDF-Dokumentation"
 
 #: src/Helper/Helper_Data.php:269
 msgid "It doesn't look like there are any topics related to your issue."
-msgstr "Es sieht nicht so aus, als gäbe es irgendwelche Themen zu Ihrem Problem."
+msgstr "Es sieht nicht so aus, als gäbe es irgendwelche Themen zu deinem Problem."
 
 #: src/Helper/Helper_Data.php:270
 msgid "An error occurred. Please try again"
-msgstr "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut"
+msgstr "Es ist ein Fehler aufgetreten. Bitte versuche es erneut"
 
 #: src/Helper/Helper_Data.php:272
 #, php-format
@@ -997,7 +994,7 @@ msgid ""
 "This PDF template is not compatible with your version of Gravity PDF. This "
 "template required Gravity PDF v%s."
 msgstr ""
-"Diese PDF-Vorlage ist mit Ihrer Version von Gravity PDF nicht kompatibel. "
+"Diese PDF-Vorlage ist mit deiner Version von Gravity PDF nicht kompatibel. "
 "Diese Vorlage benötigt Gravity PDF v%s."
 
 #: src/Helper/Helper_Data.php:274
@@ -1019,8 +1016,8 @@ msgstr "Nächste Vorlage anzeigen"
 #: src/Helper/Helper_Data.php:281
 msgid "Drop PDF template .zip files anywhere to install"
 msgstr ""
-"Legen Sie .zip-Dateien mit PDF-Vorlagen an einer beliebigen Stelle ab, um "
-"sie zu installieren"
+"Lege .zip-Dateien mit PDF-Vorlagen an einer beliebigen Stelle ab, um sie zu "
+"installieren"
 
 #: src/Helper/Helper_Data.php:282
 msgid "Installing PDF template(s)..."
@@ -1036,13 +1033,13 @@ msgstr "Vorlage erfolgreich aktualisiert"
 
 #: src/Helper/Helper_Data.php:285
 msgid "PDF Template(s) Successfully Installed / Updated"
-msgstr "PDF-Vorlage(n) Erfolgreich installiert / aktualisiert"
+msgstr "PDF-Vorlage(n) erfolgreich installiert / aktualisiert"
 
 #: src/Helper/Helper_Data.php:286
 msgid "There was a problem with the upload. Reload the page and try again."
 msgstr ""
-"Es gab ein Problem mit dem Upload. Laden Sie die Seite neu und versuchen "
-"Sie es erneut."
+"Es gab ein Problem mit dem Upload. Lade die Seite neu und versuche es "
+"erneut."
 
 #: src/Helper/Helper_Data.php:287
 #, php-format
@@ -1050,8 +1047,8 @@ msgid ""
 "Do you really want to delete this PDF template?%sClick 'Cancel' to go back, "
 "'OK' to confirm the delete."
 msgstr ""
-"Wollen Sie diese PDF-Vorlage wirklich löschen?%sKlicken Sie auf "
-"'Abbrechen', um zurückzugehen, auf 'OK', um das Löschen zu bestätigen."
+"Willst du diese PDF-Vorlage wirklich löschen?%sKlicke auf 'Abbrechen', um "
+"zurückzugehen, auf 'OK', um das Löschen zu bestätigen."
 
 #: src/Helper/Helper_Data.php:288
 msgid "Could not delete template."
@@ -1060,16 +1057,16 @@ msgstr "Die Vorlage konnte nicht gelöscht werden."
 #: src/Helper/Helper_Data.php:289
 msgid "Upload a template zip. An existing template will be overridden."
 msgstr ""
-"Laden Sie eine .zip-Datei mit einer Vorlage hoch. Eine vorhandene Vorlage "
-"wird überschrieben."
+"Lade eine .zip-Datei mit einer Vorlage hoch. Eine vorhandene Vorlage wird "
+"überschrieben."
 
 #: src/Helper/Helper_Data.php:290
 msgid "Learn to create your own template."
-msgstr "Erfahren Sie, wie Sie Ihre eigene Vorlage erstellen."
+msgstr "Erfahre, wie du deine eigene Vorlage erstellst."
 
 #: src/Helper/Helper_Data.php:292
 msgid "ALL CORE FONTS SUCCESSFULLY INSTALLED"
-msgstr "ALLE HAUPTSCHRIFTARTEN ERFOLGREICH INSTALLIERT"
+msgstr "ALLE KERNSCHRIFTARTEN ERFOLGREICH INSTALLIERT"
 
 #: src/Helper/Helper_Data.php:293
 #, php-format
@@ -1079,13 +1076,13 @@ msgstr "%s KERNSCHRIFTART(EN) NICHT KORREKT INSTALLIERT"
 #: src/Helper/Helper_Data.php:294
 msgid "Could not download Core Font list. Try again."
 msgstr ""
-"Die Core Font-Liste konnte nicht heruntergeladen werden. Versuchen Sie es "
-"erneut."
+"Die Liste der Kernschriftarten konnte nicht heruntergeladen werden. "
+"Versuche es erneut."
 
 #: src/Helper/Helper_Data.php:295
 #, php-format
 msgid "Downloading %s..."
-msgstr "Herunterladen %s..."
+msgstr "%s wird heruntergeladen..."
 
 #: src/Helper/Helper_Data.php:296
 #, php-format
@@ -1107,7 +1104,7 @@ msgstr "Fehlgeschlagene Downloads wiederholen?"
 
 #: src/Helper/Helper_Data.php:300
 msgid "Core font installation"
-msgstr "Installation der Hauptschriftart"
+msgstr "Installation der Kernschriftarten"
 
 #: src/Helper/Helper_Data.php:303
 msgid "Font Manager"
@@ -1128,7 +1125,7 @@ msgstr "Regulär"
 #: src/Helper/Helper_Data.php:308
 #, php-format
 msgid "Regular %1$s(required)%2$s"
-msgstr "Regelmäßig %1$s(erforderlich)%2$s"
+msgstr "Regulär %1$s(erforderlich)%2$s"
 
 #: src/Helper/Helper_Data.php:309
 msgid "Italics"
@@ -1152,14 +1149,14 @@ msgstr "Schriftart aktualisieren"
 
 #: src/Helper/Helper_Data.php:314
 msgid "Install new fonts for use in your PDF documents."
-msgstr "Installieren Sie neue Schriftarten zur Verwendung in Ihren PDF-Dokumenten."
+msgstr "Installiere neue Schriftarten zur Verwendung in deinen PDF-Dokumenten."
 
 #: src/Helper/Helper_Data.php:315
 msgid ""
 "Once saved, PDFs configured to use this font will have your changes applied "
 "automatically for newly-generated documents."
 msgstr ""
-"Nach dem Speichern werden Ihre Änderungen automatisch auf neu erstellte "
+"Nach dem Speichern werden deine Änderungen automatisch auf neu erstellte "
 "PDF-Dokumente angewendet, die für die Verwendung dieser Schriftart "
 "konfiguriert sind."
 
@@ -1177,8 +1174,8 @@ msgid ""
 "Please choose a name contains letters and/or numbers (and a space if you "
 "want it)."
 msgstr ""
-"Bitte wählen Sie einen Namen, der Buchstaben und/oder Zahlen enthält (und "
-"ein Leerzeichen, wenn Sie es wünschen)."
+"Bitte wähle einen Namen, der Buchstaben und/oder Zahlen enthält (und ein "
+"Leerzeichen, wenn du es wünschst)."
 
 #: src/Helper/Helper_Data.php:319
 msgid "Font Files"
@@ -1189,12 +1186,12 @@ msgid ""
 "Select or drag and drop your .ttf font file for the variants below. Only "
 "the Regular type is required."
 msgstr ""
-"Wählen Sie Ihre .ttf-Schriftartdatei für die Varianten unten aus oder "
-"ziehen Sie sie per Drag & Drop. Nur die Schriftart Regular ist erforderlich."
+"Wähle deine .ttf-Schriftartdatei für die Varianten unten aus oder ziehe sie "
+"per Drag & Drop. Nur die Variante Regulär ist erforderlich."
 
 #: src/Helper/Helper_Data.php:321
 msgid "Add a .ttf font file."
-msgstr "Fügen Sie eine .ttf-Schriftartdatei hinzu."
+msgstr "Füge eine .ttf-Schriftartdatei hinzu."
 
 #: src/Helper/Helper_Data.php:322
 msgid "View template usage"
@@ -1206,7 +1203,7 @@ msgstr "← Abbrechen"
 
 #: src/Helper/Helper_Data.php:324
 msgid "Are you sure you want to delete this font?"
-msgstr "Sind Sie sicher, dass Sie diese Schriftart löschen möchten?"
+msgstr "Bist du sicher, dass du diese Schriftart löschen möchtest?"
 
 #: src/Helper/Helper_Data.php:325
 #, php-format
@@ -1215,15 +1212,14 @@ msgid ""
 "on blocks of text. If you want to apply the font to the entire PDF, %2$suse "
 "the Font setting%3$s when configuring the PDF on the form."
 msgstr ""
-"Fügen Sie dieses Snippet %1$sin eine benutzerdefinierte Vorlage%3$s ein, um "
-"die Schriftart selektiv auf Textblöcke anzuwenden. Wenn Sie die Schriftart "
-"auf die gesamte PDF-Datei anwenden möchten, %2$sverwenden Sie die "
-"Einstellung Schriftart%3$s, wenn Sie die PDF-Datei im Formular "
-"konfigurieren."
+"Füge dieses Snippet %1$sin eine benutzerdefinierte Vorlage%3$s ein, um die "
+"Schriftart selektiv auf Textblöcke anzuwenden. Wenn du die Schriftart auf "
+"die gesamte PDF-Datei anwenden möchtest, %2$sverwende die Einstellung "
+"Schriftart%3$s, wenn du die PDF-Datei im Formular konfigurierst."
 
 #: src/Helper/Helper_Data.php:326
 msgid "Update font"
-msgstr "Update Schrift"
+msgstr "Schriftart aktualisieren"
 
 #: src/Helper/Helper_Data.php:327
 msgid "Select font"
@@ -1239,7 +1235,7 @@ msgstr "Schriftenliste leer."
 
 #: src/Helper/Helper_Data.php:332
 msgid "No fonts matching your search found."
-msgstr "Keine Schriftarten zu Ihrer Suche gefunden."
+msgstr "Keine Schriftarten zu deiner Suche gefunden."
 
 #: src/Helper/Helper_Data.php:333
 msgid "Clear Search."
@@ -1247,7 +1243,7 @@ msgstr "Suche löschen."
 
 #: src/Helper/Helper_Data.php:334
 msgid "Your font has been saved."
-msgstr "Ihre Schriftart wurde gespeichert."
+msgstr "Deine Schriftart wurde gespeichert."
 
 #: src/Helper/Helper_Data.php:335
 #, php-format
@@ -1255,14 +1251,12 @@ msgid ""
 "%1$sThe action could not be completed.%2$s Resolve the highlighted issues "
 "above and then try again."
 msgstr ""
-"%1$sDie Aktion konnte nicht abgeschlossen werden.%2$s Lösen Sie die oben "
-"hervorgehobenen Probleme und versuchen Sie es dann erneut."
+"%1$sDie Aktion konnte nicht abgeschlossen werden.%2$s Löse die oben "
+"hervorgehobenen Probleme und versuche es dann erneut."
 
 #: src/Helper/Helper_Data.php:336
 msgid "A problem occurred. Reload the page and try again."
-msgstr ""
-"Es ist ein Problem aufgetreten. Laden Sie die Seite neu und versuchen Sie "
-"es erneut."
+msgstr "Es ist ein Problem aufgetreten. Lade die Seite neu und versuche es erneut."
 
 #: src/Helper/Helper_Data.php:337
 #, php-format
@@ -1270,8 +1264,8 @@ msgid ""
 "%1$sFont file(s) missing from the server.%2$s Please upload the font(s) "
 "again and then save."
 msgstr ""
-"%1$sSchriftartdatei(en) fehlen auf dem Server.%2$s Bitte laden Sie die "
-"Schriftart(en) erneut hoch und speichern Sie dann."
+"%1$sSchriftartdatei(en) fehlen auf dem Server.%2$s Bitte lade die "
+"Schriftart(en) erneut hoch und speichere dann."
 
 #: src/Helper/Helper_Data.php:338
 #, php-format
@@ -1292,20 +1286,20 @@ msgstr ""
 #: src/Helper/Helper_Data.php:341
 msgid "WARNING: You are about to delete this PDF. 'Cancel' to stop, 'OK' to delete."
 msgstr ""
-"WARNUNG: Sie sind im Begriff, diese PDF-Datei zu löschen. 'Abbrechen' zum "
+"WARNUNG: Du bist im Begriff, diese PDF-Datei zu löschen. 'Abbrechen' zum "
 "Abbrechen, 'OK' zum Löschen."
 
 #: src/Helper/Helper_Data.php:344
 msgid "Search the Gravity PDF Documentation..."
-msgstr "Durchsuchen Sie die Gravity PDF-Dokumentation..."
+msgstr "Durchsuche die Gravity PDF-Dokumentation..."
 
 #: src/Helper/Helper_Data.php:345
 msgid "Submit your search query."
-msgstr "Geben Sie Ihre Suchanfrage ein."
+msgstr "Gib deine Suchanfrage ein."
 
 #: src/Helper/Helper_Data.php:346
 msgid "Clear your search query."
-msgstr "Löschen Sie Ihre Suchanfrage."
+msgstr "Lösche deine Suchanfrage."
 
 #: src/Helper/Helper_Data.php:504
 msgid "Approved"
@@ -1319,9 +1313,13 @@ msgstr "Abgelehnt"
 msgid "Unapproved"
 msgstr "Nicht genehmigt"
 
+#: src/Helper/Helper_Data.php:559
+msgid "Empty"
+msgstr "Leer"
+
 #: src/Helper/Helper_Options_Fields.php:67
 msgid "Default Template"
-msgstr "Standard-Template"
+msgstr "Standardvorlage"
 
 #: src/Helper/Helper_Options_Fields.php:68
 #, php-format
@@ -1330,8 +1328,8 @@ msgid ""
 "shop%2$s. You can also %3$sbuild your own%4$s or %5$shire us%6$s to create "
 "a custom solution."
 msgstr ""
-"Wählen Sie eine vorhandene Vorlage oder kaufen Sie weitere %1$sin unserem "
-"Vorlagen-Shop%2$s. Sie können auch %3$sIhre eigene Vorlage erstellen%4$s "
+"Wähle eine vorhandene Vorlage oder kaufe weitere %1$sin unserem "
+"Vorlagen-Shop%2$s. Du kannst auch %3$sdeine eigene Vorlage erstellen%4$s "
 "oder %5$suns mit der Erstellung einer maßgeschneiderten Lösung "
 "beauftragen%6$s."
 
@@ -1344,21 +1342,21 @@ msgid ""
 "know-how, build your own."
 msgstr ""
 "Gravity PDF wird mit %1$svier völlig kostenlosen und stark anpassbaren "
-"Designs%2$s geliefert. Sie können auch weitere Vorlagen in unserem "
+"Designs%2$s geliefert. Du kannst auch weitere Vorlagen in unserem "
 "Vorlagen-Shop erwerben, uns mit der Integration vorhandener PDFs "
-"beauftragen oder mit etwas technischem Know-how Ihre eigenen erstellen."
+"beauftragen oder mit etwas technischem Know-how deine eigenen erstellen."
 
 #: src/Helper/Helper_Options_Fields.php:77
 msgid "Default Font"
-msgstr "Standard Schrift"
+msgstr "Standardschriftart"
 
 #: src/Helper/Helper_Options_Fields.php:78
 msgid ""
 "Set the default font type used in PDFs. Choose an existing font or install "
 "your own."
 msgstr ""
-"Legen Sie die in PDFs verwendete Standardschriftart fest. Wählen Sie eine "
-"vorhandene Schriftart oder installieren Sie Ihre eigene."
+"Lege die in PDFs verwendete Standardschriftart fest. Wähle eine vorhandene "
+"Schriftart oder installiere deine eigene."
 
 #: src/Helper/Helper_Options_Fields.php:81
 #: src/Helper/Helper_Options_Fields.php:234
@@ -1371,9 +1369,8 @@ msgid ""
 "use a specific font type? Use the font installer (found in the Tools tab)."
 msgstr ""
 "Gravity PDF wird mit Schriftarten für die meisten Sprachen der Welt "
-"ausgeliefert. Sie möchten eine bestimmte Schriftart verwenden? Verwenden "
-"Sie das Schriftarten-Installationsprogramm (zu finden auf der Registerkarte "
-"Tools)."
+"ausgeliefert. Du möchtest eine bestimmte Schriftart verwenden? Verwende das "
+"Schriftarten-Installationsprogramm (zu finden auf der Registerkarte Tools)."
 
 #: src/Helper/Helper_Options_Fields.php:87
 msgid "Default Paper Size"
@@ -1382,13 +1379,13 @@ msgstr "Standard-Papierformat"
 #: src/Helper/Helper_Options_Fields.php:88
 msgid "Set the default paper size used when generating PDFs."
 msgstr ""
-"Legen Sie die Standard-Papiergröße fest, die beim Generieren von "
-"PDF-Dateien verwendet wird."
+"Lege die Standard-Papiergröße fest, die beim Generieren von PDF-Dateien "
+"verwendet wird."
 
 #: src/Helper/Helper_Options_Fields.php:97
 #: src/Helper/Helper_Options_Fields.php:324
 msgid "Control the exact paper size. Can be set in millimeters or inches."
-msgstr "Die genaue Papiergröße. Einstellbar in Millimeter oder Zoll."
+msgstr "Lege die genaue Papiergröße fest. Einstellbar in Millimetern oder Zoll."
 
 #: src/Helper/Helper_Options_Fields.php:104
 #: src/Helper/Helper_Options_Fields.php:108
@@ -1407,28 +1404,28 @@ msgid ""
 "Enable RTL if you are writing in Arabic, Hebrew, Syriac, N'ko, Thaana, "
 "Tifinar, Urdu or other RTL languages."
 msgstr ""
-"Aktivieren Sie RTL, wenn Sie in Arabisch, Hebräisch, Syrisch, N'ko, Thaana, "
-"Tifinar, Urdu oder anderen RTL-Sprachen schreiben."
+"Aktiviere RTL, wenn du in Arabisch, Hebräisch, Syrisch, N'ko, Thaana, "
+"Tifinar, Urdu oder anderen RTL-Sprachen schreibst."
 
 #: src/Helper/Helper_Options_Fields.php:113
 msgid "Default Font Size"
-msgstr "Standard Schriftgröße"
+msgstr "Standardschriftgröße"
 
 #: src/Helper/Helper_Options_Fields.php:114
 msgid "Set the default font size used in PDFs."
-msgstr "Legen Sie die Standardschriftgröße für PDFs fest."
+msgstr "Lege die Standardschriftgröße für PDFs fest."
 
 #: src/Helper/Helper_Options_Fields.php:124
 msgid "Default Font Color"
-msgstr "Standard Schriftfarbe"
+msgstr "Standardschriftfarbe"
 
 #: src/Helper/Helper_Options_Fields.php:127
 msgid "Set the default font color used in PDFs."
-msgstr "Legen Sie die Standard-Schriftfarbe für PDFs fest."
+msgstr "Lege die Standard-Schriftfarbe für PDFs fest."
 
 #: src/Helper/Helper_Options_Fields.php:137
 msgid "Entry View"
-msgstr "Eingang Ansicht"
+msgstr "Eintragsansicht"
 
 #: src/Helper/Helper_Options_Fields.php:138
 #, php-format
@@ -1436,8 +1433,8 @@ msgid ""
 "Select the default action used when accessing a PDF from the %1$sGravity "
 "Forms entries list%2$s page."
 msgstr ""
-"Wählen Sie die Standardaktion für den Zugriff auf eine PDF-Datei von der "
-"%1$sGravity Forms-Einträge-Liste%2$s Seite aus."
+"Wähle die Standardaktion für den Zugriff auf ein PDF über die Seite "
+"%1$sEintragsliste von Gravity Forms%2$s aus."
 
 #: src/Helper/Helper_Options_Fields.php:141
 #: src/Model/Model_System_Report.php:349
@@ -1470,7 +1467,7 @@ msgstr ""
 #: src/Helper/Helper_Options_Fields.php:157
 #: src/Model/Model_System_Report.php:361
 msgid "Debug Mode"
-msgstr "Debug Modus"
+msgstr "Debug-Modus"
 
 #: src/Helper/Helper_Options_Fields.php:160
 msgid ""
@@ -1484,16 +1481,22 @@ msgstr ""
 #: src/Helper/Helper_Options_Fields.php:179
 #: src/Model/Model_System_Report.php:379
 msgid "Logged Out Timeout"
-msgstr "Ausgeloggt Zeitüberschreitung"
+msgstr "Zeitlimit für abgemeldete Benutzer"
 
 #: src/Helper/Helper_Options_Fields.php:172
 #, php-format
 msgid ""
-"Limit how long a %1$slogged out%2$s users has direct access to the PDF "
-"after completing the form."
+"Limit how long %1$slogged out%2$s users have direct access to the PDF after "
+"completing the form."
 msgstr ""
-"Begrenzen Sie, wie lange ein %1$sabgemeldeter%2$s Benutzer nach dem "
-"Ausfüllen des Formulars direkten Zugriff auf die PDF-Datei hat."
+"Begrenze, wie lange %1$sabgemeldete%2$s Benutzer nach dem Ausfüllen des "
+"Formulars direkten Zugriff auf die PDF-Datei haben."
+
+#: src/Helper/Helper_Options_Fields.php:172
+msgid "Access is tied to the IP address, so anyone sharing it can open the PDF."
+msgstr ""
+"Der Zugriff ist an die IP-Adresse gebunden, daher kann jeder, der diese "
+"IP-Adresse nutzt, die PDF-Datei öffnen."
 
 #: src/Helper/Helper_Options_Fields.php:173
 msgid "minutes"
@@ -1519,10 +1522,10 @@ msgid ""
 "owner will NOT be able to view the PDFs (unless they have a User "
 "Restriction capability)."
 msgstr ""
-"Legen Sie die Standardberechtigungen für den PDF-Eigentümer fest. Wenn "
-"diese Option aktiviert ist, kann der Eigentümer des ursprünglichen Eintrags "
-"die PDFs NICHT einsehen (es sei denn, er verfügt über eine "
-"Benutzereinschränkungsfunktion)."
+"Lege die Standardberechtigungen für den PDF-Eigentümer fest. Wenn diese "
+"Option aktiviert ist, kann der Eigentümer des ursprünglichen Eintrags die "
+"PDFs NICHT einsehen (es sei denn, er verfügt über eine unter "
+"„Benutzer-Einschränkung“ ausgewählte Berechtigung)."
 
 #: src/Helper/Helper_Options_Fields.php:188
 #: src/Helper/Helper_Options_Fields.php:482
@@ -1534,7 +1537,7 @@ msgid ""
 "Enable this setting if your PDFs should not be viewable by the end user. "
 "This can be set on a per-PDF basis."
 msgstr ""
-"Aktivieren Sie diese Einstellung, wenn Ihre PDFs für den Endbenutzer nicht "
+"Aktiviere diese Einstellung, wenn deine PDFs für den Endbenutzer nicht "
 "einsehbar sein sollen. Dies kann für jedes einzelne PDF festgelegt werden."
 
 #: src/Helper/Helper_Options_Fields.php:193
@@ -1547,8 +1550,8 @@ msgid ""
 "Restrict PDF access to users with any of these capabilities. The "
 "Administrator Role always has full access."
 msgstr ""
-"Schränken Sie den PDF-Zugriff auf Benutzer mit einer dieser Fähigkeiten "
-"ein. Die Administrator-Rolle hat immer vollen Zugriff."
+"Schränke den PDF-Zugriff auf Benutzer mit einer dieser Berechtigungen ein. "
+"Die Administrator-Rolle hat immer vollen Zugriff."
 
 #: src/Helper/Helper_Options_Fields.php:199
 msgid ""
@@ -1556,10 +1559,10 @@ msgid ""
 "they don't have ownership of. Ownership refers to an end user who completed "
 "the original Gravity Form entry."
 msgstr ""
-"Nur angemeldete Benutzer mit einer ausgewählten Fähigkeit können generierte "
-"PDFs einsehen, für die sie nicht die Eigentümerschaft besitzen. Die "
-"Eigentümerschaft bezieht sich auf den Endbenutzer, der den ursprünglichen "
-"Gravity Form-Eintrag ausgefüllt hat."
+"Nur angemeldete Benutzer mit einer der ausgewählten Berechtigungen können "
+"generierte PDFs einsehen, für die sie nicht die Eigentümerschaft besitzen. "
+"Die Eigentümerschaft bezieht sich auf den Endbenutzer, der den "
+"ursprünglichen Gravity Form-Eintrag ausgefüllt hat."
 
 #: src/Helper/Helper_Options_Fields.php:227
 msgid ""
@@ -1567,14 +1570,14 @@ msgid ""
 "action only needs to be run once, as the fonts are preserved during plugin "
 "updates."
 msgstr ""
-"Installieren Sie automatisch die wichtigsten Schriftarten, die für die "
-"Erstellung von PDF-Dokumenten benötigt werden. Diese Aktion muss nur einmal "
-"ausgeführt werden, da die Schriften bei Plugin-Updates erhalten bleiben."
+"Installiere automatisch die Kernschriftarten, die für die Erstellung von "
+"PDF-Dokumenten benötigt werden. Diese Aktion muss nur einmal ausgeführt "
+"werden, da die Schriften bei Plugin-Updates erhalten bleiben."
 
 #: src/Helper/Helper_Options_Fields.php:227
 #: src/View/html/Actions/core_font.php:29
 msgid "Get more info."
-msgstr "Erfahren Sie mehr."
+msgstr "Erfahre mehr."
 
 #: src/Helper/Helper_Options_Fields.php:229
 msgid "Download Core Fonts"
@@ -1586,21 +1589,21 @@ msgid ""
 "Install custom fonts for use in your PDF documents. Only %1$s.ttf%2$s font "
 "files are supported."
 msgstr ""
-"Installieren Sie benutzerdefinierte Schriftarten zur Verwendung in Ihren "
+"Installiere benutzerdefinierte Schriftarten zur Verwendung in deinen "
 "PDF-Dokumenten. Es werden nur %1$s.ttf%2$s Schriftdateien unterstützt."
 
 #: src/Helper/Helper_Options_Fields.php:251
 #: src/Helper/Helper_PDF_List_Table.php:97
 msgid "Label"
-msgstr "Label"
+msgstr "Bezeichnung"
 
 #: src/Helper/Helper_Options_Fields.php:254
 msgid ""
 "Add a descriptive label to help you  differentiate between multiple PDF "
 "settings."
 msgstr ""
-"Fügen Sie ein beschreibendes Etikett hinzu, damit Sie zwischen mehreren "
-"PDF-Einstellungen unterscheiden können."
+"Füge eine beschreibende Bezeichnung hinzu, damit du zwischen mehreren "
+"PDF-Einstellungen unterscheiden kannst."
 
 #: src/Helper/Helper_Options_Fields.php:260
 #, php-format
@@ -1611,10 +1614,10 @@ msgid ""
 "service%4$s. Developers can also %3$sbuild their own templates%4$s."
 msgstr ""
 "Vorlagen bestimmen das allgemeine Aussehen der PDFs, und zusätzliche "
-"Vorlagen können %1$sim Online-Store%4$s erworben werden. Wenn Sie Ihre "
-"bestehenden Dokumente digitalisieren und automatisieren möchten, %2$snutzen "
-"Sie unseren Bespoke PDF Service%4$s. Entwickler können auch %3$sihre "
-"eigenen Vorlagen erstellen%4$s."
+"Vorlagen können %1$sim Online-Store%4$s erworben werden. Wenn du deine "
+"bestehenden Dokumente digitalisieren und automatisieren möchtest, %2$snutze "
+"unseren Bespoke PDF Service%4$s. Entwickler können auch %3$sihre eigenen "
+"Vorlagen erstellen%4$s."
 
 #: src/Helper/Helper_Options_Fields.php:269
 #: src/Helper/Helper_PDF_List_Table.php:99
@@ -1629,10 +1632,10 @@ msgid ""
 "%2$suse the [gravitypdf] shortcode%3$s directly in your Notification "
 "message."
 msgstr ""
-"Senden Sie die PDF-Datei als E-Mail-Anhang für die ausgewählte(n) "
-"Benachrichtigung(en). %1$sSchützen Sie die PDF-Datei mit einem "
-"Passwort%3$s, wenn Sie Wert auf Sicherheit legen. Alternativ %2$skönnen Sie "
-"den Shortcode [gravitypdf]%3$s direkt in Ihrer Benachrichtigung verwenden."
+"Sende die PDF-Datei als E-Mail-Anhang für die ausgewählte(n) "
+"Benachrichtigung(en). %1$sSchütze die PDF-Datei mit einem Passwort%3$s, "
+"wenn du Wert auf Sicherheit legst. Alternativ %2$skannst du den Shortcode "
+"[gravitypdf]%3$s direkt in deiner Benachrichtigung verwenden."
 
 #: src/Helper/Helper_Options_Fields.php:273
 msgid "Choose a Notification"
@@ -1649,9 +1652,9 @@ msgid ""
 "Mergetags are supported, and invalid characters %s are automatically "
 "converted to an underscore."
 msgstr ""
-"Legen Sie den Dateinamen für die generierte PDF-Datei fest (ohne die "
-"Erweiterung .pdf). Mergetags werden unterstützt, und ungültige Zeichen %s "
-"werden automatisch in einen Unterstrich umgewandelt."
+"Lege den Dateinamen für die generierte PDF-Datei fest (ohne die Erweiterung "
+".pdf). Mergetags werden unterstützt, und ungültige Zeichen %s werden "
+"automatisch in einen Unterstrich umgewandelt."
 
 #: src/Helper/Helper_Options_Fields.php:287
 msgid "Conditional Logic"
@@ -1659,7 +1662,7 @@ msgstr "Bedingte Logik"
 
 #: src/Helper/Helper_Options_Fields.php:289
 msgid "Enable conditional logic"
-msgstr "Bedingungsgesteuerte Logik aktivieren"
+msgstr "Bedingte Logik aktivieren"
 
 #: src/Helper/Helper_Options_Fields.php:292
 msgid ""
@@ -1667,10 +1670,10 @@ msgid ""
 "not show up in the admin area, cannot be viewed, and will not be attached "
 "to notifications."
 msgstr ""
-"Fügen Sie Regeln hinzu, um die PDF dynamisch zu aktivieren oder zu "
-"deaktivieren. Wenn sie deaktiviert sind, werden PDFs nicht im "
-"Verwaltungsbereich angezeigt, können nicht angezeigt werden und werden "
-"nicht an Benachrichtigungen angehängt."
+"Füge Regeln hinzu, um die PDF dynamisch zu aktivieren oder zu deaktivieren. "
+"Wenn sie deaktiviert sind, werden PDFs nicht im Verwaltungsbereich "
+"angezeigt, können nicht angezeigt werden und werden nicht an "
+"Benachrichtigungen angehängt."
 
 #: src/Helper/Helper_Options_Fields.php:313
 msgid "Paper Size"
@@ -1678,9 +1681,7 @@ msgstr "Papierformat"
 
 #: src/Helper/Helper_Options_Fields.php:314
 msgid "Set the paper size used when generating PDFs."
-msgstr ""
-"Legen Sie das Papierformat fest, das bei der Erstellung von PDFs verwendet "
-"wird."
+msgstr "Lege das Papierformat fest, das bei der Erstellung von PDFs verwendet wird."
 
 #: src/Helper/Helper_Options_Fields.php:334
 msgid "Paper Orientation"
@@ -1701,7 +1702,7 @@ msgstr "Schriftart"
 #: src/Helper/Helper_Options_Fields.php:349
 msgid "Set the primary font used in PDFs. You can also install your own."
 msgstr ""
-"Legen Sie die in PDFs verwendete Hauptschriftart fest. Sie können auch Ihre "
+"Lege die in PDFs verwendete Hauptschriftart fest. Du kannst auch deine "
 "eigene installieren."
 
 #: src/Helper/Helper_Options_Fields.php:355
@@ -1710,7 +1711,7 @@ msgstr "Schriftgröße"
 
 #: src/Helper/Helper_Options_Fields.php:356
 msgid "Set the font size to use in the PDF."
-msgstr "Legen Sie die Schriftgröße in der PDF-Datei fest."
+msgstr "Lege die Schriftgröße in der PDF-Datei fest."
 
 #: src/Helper/Helper_Options_Fields.php:367
 msgid "Font Color"
@@ -1718,7 +1719,7 @@ msgstr "Schriftfarbe"
 
 #: src/Helper/Helper_Options_Fields.php:370
 msgid "Set the font color to use in the PDF."
-msgstr "Legen Sie die Schriftfarbe in der PDF-Datei fest."
+msgstr "Lege die Schriftfarbe in der PDF-Datei fest."
 
 #: src/Helper/Helper_Options_Fields.php:377
 msgid ""
@@ -1739,9 +1740,9 @@ msgid ""
 "alpha-transparency, and PDF Security are automatically disabled when using "
 "PDF/A-1b or PDF/X-1a formats."
 msgstr ""
-"Erzeugen Sie ein Dokument, das dem ausgewählten PDF-Format entspricht. "
+"Erzeuge ein Dokument, das dem ausgewählten PDF-Format entspricht. "
 "Wasserzeichen, Alpha-Transparenz und PDF-Sicherheit werden automatisch "
-"deaktiviert, wenn Sie die Formate PDF/A-1b oder PDF/X-1a verwenden."
+"deaktiviert, wenn du die Formate PDF/A-1b oder PDF/X-1a verwendest."
 
 #: src/Helper/Helper_Options_Fields.php:420
 msgid "Enable PDF Security"
@@ -1750,8 +1751,8 @@ msgstr "PDF-Sicherheit aktivieren"
 #: src/Helper/Helper_Options_Fields.php:421
 msgid "Password protect generated PDFs, and/or restrict user capabilities."
 msgstr ""
-"Schützen Sie die generierten PDFs mit einem Passwort und/oder schränken Sie "
-"die Benutzerfunktionen ein."
+"Schütze die generierten PDFs mit einem Passwort und/oder schränke die "
+"Benutzerfunktionen ein."
 
 #: src/Helper/Helper_Options_Fields.php:427
 msgid "Password"
@@ -1762,8 +1763,8 @@ msgid ""
 "Password protect the PDF, or leave blank to disable. Mergetags are "
 "supported."
 msgstr ""
-"Schützen Sie die PDF-Datei mit einem Passwort, oder lassen Sie das Feld "
-"leer, um es zu deaktivieren. Mergetags werden unterstützt."
+"Schütze die PDF-Datei mit einem Passwort, oder lass das Feld leer, um es zu "
+"deaktivieren. Mergetags werden unterstützt."
 
 #: src/Helper/Helper_Options_Fields.php:435
 msgid "Privileges"
@@ -1775,9 +1776,9 @@ msgid ""
 "Privileges are trivial to bypass and are only suitable to specify your "
 "intentions to the user (and not as a means of access control or security)."
 msgstr ""
-"Deaktivieren Sie Privilegien, um die Möglichkeiten des Endbenutzers in der "
+"Deaktiviere Privilegien, um die Möglichkeiten des Endbenutzers in der "
 "PDF-Datei einzuschränken. Privilegien sind leicht zu umgehen und eignen "
-"sich nur, um dem Benutzer Ihre Absichten mitzuteilen (und nicht als Mittel "
+"sich nur, um dem Benutzer deine Absichten mitzuteilen (und nicht als Mittel "
 "zur Zugriffskontrolle oder Sicherheit)."
 
 #: src/Helper/Helper_Options_Fields.php:449
@@ -1786,15 +1787,15 @@ msgstr "PDF-Berechtigungen für Endbenutzer auswählen"
 
 #: src/Helper/Helper_Options_Fields.php:460
 msgid "Image DPI"
-msgstr "Bild DPI"
+msgstr "Bild-DPI"
 
 #: src/Helper/Helper_Options_Fields.php:464
 msgid ""
 "Control the image DPI (dots per inch) in PDFs. Set to 300 when "
 "professionally printing document."
 msgstr ""
-"Kontrollieren Sie den DPI-Wert (Dots per Inch) in PDFs. Setzen Sie den Wert "
-"auf 300, wenn Sie ein Dokument professionell drucken."
+"Kontrolliere den DPI-Wert (Dots per Inch) in PDFs. Setze den Wert auf 300, "
+"wenn du ein Dokument professionell druckst."
 
 #: src/Helper/Helper_Options_Fields.php:475
 msgid "Enable Public Access"
@@ -1808,9 +1809,9 @@ msgid ""
 "security, %1$suse the signed PDF urls feature instead%2$s."
 msgstr ""
 "Wenn der öffentliche Zugang aktiviert ist, sind alle Sicherheitsprotokolle "
-"deaktiviert und %3$sjeder kann das PDF-Dokument für ALLE Einträge in Ihrem "
-"Formular einsehen%4$s. Für mehr Sicherheit verwenden Sie %1$sstattdessen "
-"die Funktion für signierte PDF-URLs%2$s."
+"deaktiviert und %3$sjeder kann das PDF-Dokument für ALLE Einträge in deinem "
+"Formular einsehen%4$s. Für mehr Sicherheit verwende %1$sstattdessen die "
+"Funktion für signierte PDF-URLs%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:483
 #, php-format
@@ -1820,11 +1821,11 @@ msgid ""
 msgstr ""
 "Wenn diese Option aktiviert ist, kann der Eigentümer des Originaleintrags "
 "die PDFs NICHT einsehen. Diese Einstellung wird außer Kraft gesetzt "
-"%1$swenn Sie signierte PDF-URLs verwenden%2$s."
+"%1$swenn du signierte PDF-URLs verwendest%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:521
 msgid "Enable Advanced Templating"
-msgstr "Aktivieren Sie erweiterte Vorlagen"
+msgstr "Erweiterte Vorlagen aktivieren"
 
 #: src/Helper/Helper_Options_Fields.php:522
 msgid ""
@@ -1843,8 +1844,8 @@ msgid ""
 "Set the PDF Owner Password which is used to prevent the PDF privileges "
 "being changed."
 msgstr ""
-"Legen Sie das PDF-Besitzerkennwort fest, mit dem Sie verhindern können, "
-"dass die PDF-Berechtigungen geändert werden."
+"Lege das PDF-Besitzerkennwort fest, mit dem du verhindern kannst, dass die "
+"PDF-Berechtigungen geändert werden."
 
 #: src/Helper/Helper_Options_Fields.php:575
 msgid "Show Form Title"
@@ -1852,7 +1853,7 @@ msgstr "Formular-Titel anzeigen"
 
 #: src/Helper/Helper_Options_Fields.php:576
 msgid "Display the form title at the beginning of the PDF."
-msgstr "Zeigen Sie den Titel des Formulars am Anfang der PDF-Datei an."
+msgstr "Zeige den Titel des Formulars am Anfang der PDF-Datei an."
 
 #: src/Helper/Helper_Options_Fields.php:595
 msgid "Show Page Names"
@@ -1877,17 +1878,15 @@ msgstr "HTML-Felder in der PDF-Datei anzeigen."
 
 #: src/Helper/Helper_Options_Fields.php:633
 msgid "Show Section Break Description"
-msgstr "Abschnitt anzeigen Pause Beschreibung"
+msgstr "Beschreibung des Abschnittswechsels anzeigen"
 
 #: src/Helper/Helper_Options_Fields.php:634
 msgid "Display the Section Break field description in the PDF."
-msgstr ""
-"Zeigen Sie die Beschreibung des Feldes Abschnittswechsel in der PDF-Datei "
-"an."
+msgstr "Zeige die Beschreibung des Feldes Abschnittswechsel in der PDF-Datei an."
 
 #: src/Helper/Helper_Options_Fields.php:652
 msgid "Enable Conditional Logic"
-msgstr "Abhängigkeitsregel aktivieren"
+msgstr "Bedingte Logik aktivieren"
 
 #: src/Helper/Helper_Options_Fields.php:653
 msgid ""
@@ -1907,7 +1906,7 @@ msgstr "Leere Felder in der PDF-Datei anzeigen."
 
 #: src/Helper/Helper_Options_Fields.php:691
 msgid "Header"
-msgstr "Header"
+msgstr "Kopfzeile"
 
 #: src/Helper/Helper_Options_Fields.php:694
 #, php-format
@@ -1916,7 +1915,7 @@ msgid ""
 "this HTML table snippet%2$s."
 msgstr ""
 "Die Kopfzeile wird oben auf jeder Seite eingefügt. Für einfache Spalten "
-"%1$sversuchen Sie diesen HTML-Tabellenausschnitt%2$s."
+"%1$sversuche diesen HTML-Tabellenausschnitt%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:712
 msgid "First Page Header"
@@ -1924,7 +1923,7 @@ msgstr "Kopfzeile der ersten Seite"
 
 #: src/Helper/Helper_Options_Fields.php:715
 msgid "Override the header on the first page of the PDF."
-msgstr "Überschreiben Sie die Kopfzeile auf der ersten Seite der PDF-Datei."
+msgstr "Überschreibe die Kopfzeile auf der ersten Seite der PDF-Datei."
 
 #: src/Helper/Helper_Options_Fields.php:717
 msgid "Use different header on first page of PDF?"
@@ -1932,7 +1931,7 @@ msgstr "Eine andere Kopfzeile auf der ersten Seite der PDF-Datei verwenden?"
 
 #: src/Helper/Helper_Options_Fields.php:734
 msgid "Footer"
-msgstr "Footer"
+msgstr "Fußzeile"
 
 #: src/Helper/Helper_Options_Fields.php:737
 #, php-format
@@ -1943,10 +1942,10 @@ msgid ""
 "%3$s{PAGENO}%4$s and %3$s{nbpg}%4$s tags to display page numbering. "
 msgstr ""
 "Die Fußzeile wird am unteren Rand jeder Seite eingefügt. Für einfache "
-"Textfußzeilen verwenden Sie die Schaltflächen für die linke, mittlere und "
-"rechte Ausrichtung im Editor. Für einfache Spalten %1$sversuchen Sie diesen "
-"HTML-Tabellenausschnitt%2$s. Verwenden Sie die speziellen %3$s{PAGENO}%4$s "
-"und %3$s{nbpg}%4$s Tags, um eine Seitennummerierung anzuzeigen. "
+"Textfußzeilen verwende die Schaltflächen für die linke, mittlere und rechte "
+"Ausrichtung im Editor. Für einfache Spalten %1$sversuche diesen "
+"HTML-Tabellenausschnitt%2$s. Verwende die speziellen %3$s{PAGENO}%4$s und "
+"%3$s{nbpg}%4$s Tags, um eine Seitennummerierung anzuzeigen. "
 
 #: src/Helper/Helper_Options_Fields.php:755
 msgid "First Page Footer"
@@ -1954,7 +1953,7 @@ msgstr "Fußzeile der ersten Seite"
 
 #: src/Helper/Helper_Options_Fields.php:758
 msgid "Override the footer on the first page of the PDF."
-msgstr "Überschreiben Sie die Fußzeile auf der ersten Seite der PDF-Datei."
+msgstr "Überschreibe die Fußzeile auf der ersten Seite der PDF-Datei."
 
 #: src/Helper/Helper_Options_Fields.php:760
 msgid "Use different footer on first page of PDF?"
@@ -1966,7 +1965,7 @@ msgstr "Hintergrundfarbe"
 
 #: src/Helper/Helper_Options_Fields.php:780
 msgid "Set the background color for all pages."
-msgstr "Legen Sie die Hintergrundfarbe für alle Seiten fest."
+msgstr "Lege die Hintergrundfarbe für alle Seiten fest."
 
 #: src/Helper/Helper_Options_Fields.php:797
 msgid "Background Image"
@@ -1979,20 +1978,20 @@ msgid ""
 "optimization tool before upload."
 msgstr ""
 "Das Hintergrundbild ist auf allen Seiten enthalten. Um ein optimales "
-"Ergebnis zu erzielen, verwenden Sie ein Bild mit denselben Abmessungen wie "
-"das Papierformat und lassen Sie es vor dem Hochladen durch ein "
-"Bildoptimierungstool laufen."
+"Ergebnis zu erzielen, verwende ein Bild mit denselben Abmessungen wie das "
+"Papierformat und lass es vor dem Hochladen durch ein Bildoptimierungstool "
+"laufen."
 
-#: src/Helper/Helper_PDF.php:408
+#: src/Helper/Helper_PDF.php:409
 #, php-format
 msgid ""
 "The PDF Template %1$s requires Gravity PDF version %2$s. Upgrade to the "
 "latest version."
 msgstr ""
-"Die PDF-Vorlage %1$s erfordert die Gravity PDF-Version %2$s. Aktualisieren "
-"Sie auf die neueste Version."
+"Die PDF-Vorlage %1$s erfordert die Gravity PDF-Version %2$s. Aktualisiere "
+"auf die neueste Version."
 
-#: src/Helper/Helper_PDF.php:967
+#: src/Helper/Helper_PDF.php:972
 msgid ""
 "This method has been removed because mPDF no longer supports setting the "
 "image DPI after the class is initialised."
@@ -2020,7 +2019,7 @@ msgstr "PDF herunterladen"
 #: src/Helper/Helper_PDF_List_Table.php:289
 #, php-format
 msgid "Copy the %s PDF shortcode to the clipboard"
-msgstr "Kopieren Sie den %s PDF-Shortcode in die Zwischenablage"
+msgstr "Kopiere den %s PDF-Shortcode in die Zwischenablage"
 
 #: src/Helper/Helper_PDF_List_Table.php:304
 msgid "Copied"
@@ -2044,7 +2043,7 @@ msgstr "Bearbeiten"
 
 #: src/Helper/Helper_PDF_List_Table.php:366
 msgid "Duplicate this PDF"
-msgstr "Duplizieren diese PDF-Datei"
+msgstr "Dieses PDF duplizieren"
 
 #: src/Helper/Helper_PDF_List_Table.php:366
 msgid "Duplicate"
@@ -2052,7 +2051,7 @@ msgstr "Duplizieren"
 
 #: src/Helper/Helper_PDF_List_Table.php:367
 msgid "Delete this PDF"
-msgstr "Lösche diese PDF-Datei"
+msgstr "Dieses PDF löschen"
 
 #: src/Helper/Helper_PDF_List_Table.php:375
 #, php-format
@@ -2062,7 +2061,7 @@ msgstr "%s PDF"
 #: src/Helper/Helper_PDF_List_Table.php:405
 #, php-format
 msgid "This form doesn't have any PDFs. Let's go %1$screate one%2$s."
-msgstr "Dieses Formular hat keine PDFs. Lassen Sie uns %1$seines erstellen%2$s."
+msgstr "Dieses Formular hat keine PDFs. Lass uns %1$seines erstellen%2$s."
 
 #: src/Helper/Helper_Templates.php:240
 msgid "Requires Gravity PDF"
@@ -2082,7 +2081,7 @@ msgstr "Der Upload überschreitet die Grenze von %s."
 
 #: src/Helper/Helper_Templates.php:572
 msgid "Upload is not a valid template. Upload a .zip file."
-msgstr "Upload ist keine gültige Vorlage. Laden Sie eine .zip-Datei hoch."
+msgstr "Upload ist keine gültige Vorlage. Lade eine .zip-Datei hoch."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:316
 #. translators: the plugin name.
@@ -2092,7 +2091,7 @@ msgstr "Es ist eine neue Version von %1$s verfügbar."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:322
 msgid "Contact your network administrator to install the update."
-msgstr "Wenden dich an deinen Netzwerkadministrator, um das Update zu installieren."
+msgstr "Wende dich an deinen Netzwerkadministrator, um das Update zu installieren."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:328
 #. translators: 1. opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate.
@@ -2104,7 +2103,7 @@ msgstr "%1$sDetails zur Version %2$s anzeigen%3$s."
 #. translators: 1: Opening <a> tag, 2: Version number, 3: Closing </a> tag, 4: Opening <a> tag, 5: Closing </a> tag
 #, php-format
 msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
-msgstr "%1$s Sehe dir Version %2$s Details an%3$s oder %4$sjetzt aktualisieren%5$s."
+msgstr "%1$sDetails zu Version %2$s anzeigen%3$s oder %4$sjetzt aktualisieren%5$s."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:366
 msgid "Update now."
@@ -2112,9 +2111,7 @@ msgstr "Jetzt aktualisieren."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:576
 msgid "You do not have permission to install plugin updates"
-msgstr ""
-"Du hast keine Berechtigung, um Aktualisierungen für Erweiterungen "
-"durchzuführen"
+msgstr "Du hast keine Berechtigung, Plugin-Updates zu installieren"
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:576
 msgid "Error"
@@ -2134,14 +2131,14 @@ msgstr "PDF hinzufügen"
 #: src/Model/Model_Form_Settings.php:514
 msgid "There was a problem saving your PDF settings. Please try again."
 msgstr ""
-"Beim Speichern Ihrer PDF-Einstellungen ist ein Problem aufgetreten. Bitte "
-"versuchen Sie es erneut."
+"Beim Speichern deiner PDF-Einstellungen ist ein Problem aufgetreten. Bitte "
+"versuche es erneut."
 
 #: src/Model/Model_Form_Settings.php:378
 msgid "PDF could not be saved. Please enter all required information below."
 msgstr ""
-"PDF konnte nicht gespeichert werden. Bitte geben Sie unten alle "
-"erforderlichen Informationen ein."
+"PDF konnte nicht gespeichert werden. Bitte gib unten alle erforderlichen "
+"Informationen ein."
 
 #: src/Model/Model_Form_Settings.php:400
 #, php-format
@@ -2162,38 +2159,42 @@ msgstr "Signiert (+1 Woche)"
 
 #: src/Model/Model_Mergetags.php:396
 msgid "Signed (+1 month)"
-msgstr "Unterschrieben (+1 Monat)"
+msgstr "Signiert (+1 Monat)"
 
 #: src/Model/Model_Mergetags.php:405
 msgid "Signed (+1 year)"
-msgstr "Unterzeichnet (+1 Jahr)"
+msgstr "Signiert (+1 Jahr)"
 
 #: src/Model/Model_Mergetags.php:416
 msgid "PDF URLs"
 msgstr "PDF-URLs"
 
-#: src/Model/Model_PDF.php:402
+#: src/Model/Model_PDF.php:424
 msgid "The PDF configuration is not currently active."
 msgstr "Die PDF-Konfiguration ist derzeit nicht aktiv."
 
-#: src/Model/Model_PDF.php:424
+#: src/Model/Model_PDF.php:444
+msgid "The entry is not currently active."
+msgstr "Der Eintrag ist derzeit nicht aktiv."
+
+#: src/Model/Model_PDF.php:465
 msgid "PDF conditional logic requirements have not been met."
 msgstr "Die Anforderungen der PDF-Bedingungslogik wurden nicht erfüllt."
 
-#: src/Model/Model_PDF.php:509
+#: src/Model/Model_PDF.php:550
 msgid "Your PDF is no longer accessible."
-msgstr "Ihr PDF ist nicht mehr zugänglich."
+msgstr "Dein PDF ist nicht mehr zugänglich."
 
-#: src/Model/Model_PDF.php:627
-#: src/Model/Model_PDF.php:653
+#: src/Model/Model_PDF.php:668
+#: src/Model/Model_PDF.php:694
 msgid "You do not have access to view this PDF."
-msgstr "Sie haben keinen Zugang, um diese PDF-Datei anzusehen."
+msgstr "Du hast keinen Zugang, um diese PDF-Datei anzusehen."
 
-#: src/Model/Model_PDF.php:1043
+#: src/Model/Model_PDF.php:1084
 msgid "PDFs"
 msgstr "PDFs"
 
-#: src/Model/Model_PDF.php:1153
+#: src/Model/Model_PDF.php:1194
 #. translators: %s: PDF name linked to its settings
 #, php-format
 msgid "The PDF %s could not be generated and was not attached to this notification."
@@ -2201,21 +2202,21 @@ msgstr ""
 "Die PDF-Datei %s konnte nicht erstellt werden und wurde dieser "
 "Benachrichtigung nicht angehängt."
 
-#: src/Model/Model_PDF.php:1160
+#: src/Model/Model_PDF.php:1201
 #. translators: 1: Notification name, 2: Notification ID
 #, php-format
 msgid "%1$s (ID: %2$s)"
 msgstr "%1$s (ID: %2$s)"
 
-#: src/Model/Model_PDF.php:1221
+#: src/Model/Model_PDF.php:1262
 msgid "The PDF could not be saved."
 msgstr "Die PDF-Datei konnte nicht gespeichert werden."
 
-#: src/Model/Model_PDF.php:2362
+#: src/Model/Model_PDF.php:2403
 msgid "Could not find PDF configuration requested"
 msgstr "Die angeforderte PDF-Konfiguration konnte nicht gefunden werden"
 
-#: src/Model/Model_PDF.php:2697
+#: src/Model/Model_PDF.php:2738
 #, php-format
 msgid "Page %d"
 msgstr "Seite %d"
@@ -2227,10 +2228,10 @@ msgid ""
 "deactivated. %1$sLogin to your GravityPDF.com account%2$s and check if your "
 "site has been unlinked from the key."
 msgstr ""
-"Es ist ein unbekannter Fehler aufgetreten, und Ihr Lizenzschlüssel wurde "
-"möglicherweise nicht korrekt deaktiviert. %1$sMelden Sie sich bei Ihrem "
-"GravityPDF.com-Konto%2$s an und überprüfen Sie, ob Ihre Website vom "
-"Schlüssel entkoppelt wurde."
+"Es ist ein unbekannter Fehler aufgetreten, und dein Lizenzschlüssel wurde "
+"möglicherweise nicht korrekt deaktiviert. %1$sMelde dich bei deinem "
+"GravityPDF.com-Konto%2$s an und überprüfe, ob deine Website vom Schlüssel "
+"entkoppelt wurde."
 
 #: src/Model/Model_Settings.php:412
 #, php-format
@@ -2239,9 +2240,9 @@ msgid ""
 "deactivated. %1$sLogin to your GravityPDF.com account%2$s and check if your "
 "site has been unlinked from the key."
 msgstr ""
-"Bei der API ist ein Fehler aufgetreten und Ihr Lizenzschlüssel wurde "
-"möglicherweise nicht korrekt deaktiviert. %1$sMelden Sie sich bei Ihrem "
-"GravityPDF.com-Konto an%2$s und prüfen Sie, ob Ihre Seite vom Schlüssel "
+"Bei der API ist ein Fehler aufgetreten und dein Lizenzschlüssel wurde "
+"möglicherweise nicht korrekt deaktiviert. %1$sMelde dich bei deinem "
+"GravityPDF.com-Konto an%2$s und prüfe, ob deine Seite vom Schlüssel "
 "getrennt wurde."
 
 #: src/Model/Model_Settings.php:437
@@ -2254,7 +2255,7 @@ msgstr "Access Pass-Lizenzschlüssel deaktiviert."
 
 #: src/Model/Model_System_Report.php:156
 msgid "Gravity PDF Environment"
-msgstr "Schwerkraft PDF Umgebung"
+msgstr "Gravity PDF-Umgebung"
 
 #: src/Model/Model_System_Report.php:164
 msgid "PHP"
@@ -2274,7 +2275,7 @@ msgstr "Sicherheitseinstellungen"
 
 #: src/Model/Model_System_Report.php:242
 msgid "WP Memory"
-msgstr "WP Speicher"
+msgstr "WP-Speicher"
 
 #: src/Model/Model_System_Report.php:255
 msgid "Default Charset"
@@ -2290,7 +2291,7 @@ msgstr "PDF-Arbeitsverzeichnis"
 
 #: src/Model/Model_System_Report.php:276
 msgid "PDF Working Directory URL"
-msgstr "PDF Arbeitsverzeichnis URL"
+msgstr "URL des PDF-Arbeitsverzeichnisses"
 
 #: src/Model/Model_System_Report.php:282
 msgid "Font Folder location"
@@ -2310,7 +2311,7 @@ msgstr "Temporärer Ordner geschützt"
 
 #: src/Model/Model_System_Report.php:310
 msgid "mPDF Temporary location"
-msgstr "mPDF Temporärer Speicherort"
+msgstr "Temporärer Speicherort von mPDF"
 
 #: src/Model/Model_System_Report.php:320
 msgid "Outdated Templates"
@@ -2322,8 +2323,8 @@ msgid ""
 "In order to get updates direct from GravityPDF.com %1$syou need to perform "
 "a one-time download of the plugin%2$s."
 msgstr ""
-"Um Updates direkt von GravityPDF.com %1$s zu erhalten, müssen Sie einen "
-"einmaligen Download des Plugins%2$s durchführen."
+"Um Updates direkt von GravityPDF.com zu erhalten, %1$smusst du das Plugin "
+"einmalig herunterladen%2$s."
 
 #: src/Model/Model_System_Report.php:340
 msgid "Canonical Release"
@@ -2331,7 +2332,7 @@ msgstr "Kanonische Veröffentlichung"
 
 #: src/Model/Model_System_Report.php:347
 msgid "PDF Entry List Action"
-msgstr "PDF-Eingabeliste Aktion"
+msgstr "PDF-Aktion in der Eintragsliste"
 
 #: src/Model/Model_System_Report.php:356
 #: src/Model/Model_System_Report.php:363
@@ -2340,7 +2341,7 @@ msgstr "Aus"
 
 #: src/Model/Model_System_Report.php:373
 msgid "User Restrictions"
-msgstr "URL-Einschränkungen"
+msgstr "Benutzereinschränkungen"
 
 #: src/Model/Model_System_Report.php:381
 msgid "minute(s)"
@@ -2350,7 +2351,7 @@ msgstr "Minute(n)"
 msgid "The report sections are keyed by name rather than by position."
 msgstr "Die Berichtabschnitte werden nach Namen und nicht nach Position indiziert."
 
-#: src/Model/Model_System_Report.php:575
+#: src/Model/Model_System_Report.php:566
 msgid "Folder permissions"
 msgstr "Ordnerberechtigungen"
 
@@ -2362,11 +2363,11 @@ msgstr "Das Hochladen und Löschen von Vorlagen wurde auf diesem Server deaktivi
 msgid "Only a network administrator can upload or delete templates."
 msgstr "Nur ein Netzwerkadministrator kann Vorlagen hochladen oder löschen."
 
-#: src/Model/Model_Templates.php:480
+#: src/Model/Model_Templates.php:482
 msgid "No valid PDF template found in Zip archive."
 msgstr "Keine gültige PDF-Vorlage im Zip-Archiv gefunden."
 
-#: src/Model/Model_Templates.php:506
+#: src/Model/Model_Templates.php:508
 #, php-format
 msgid ""
 "The filename %s contains invalid characters. Only alphanumeric, hyphen, and "
@@ -2375,12 +2376,12 @@ msgstr ""
 "Der Dateiname %s enthält ungültige Zeichen. Nur alphanumerische Zeichen, "
 "Bindestriche und Unterstriche sind erlaubt."
 
-#: src/Model/Model_Templates.php:520
+#: src/Model/Model_Templates.php:522
 #, php-format
 msgid "The PHP file %s is not a valid PDF Template."
 msgstr "Die PHP-Datei %s ist keine gültige PDF-Vorlage."
 
-#: src/Model/Model_Templates.php:527
+#: src/Model/Model_Templates.php:529
 #. translators: %s: filename
 #, php-format
 msgid ""
@@ -2388,23 +2389,23 @@ msgid ""
 "Install and activate the plugin, then try again."
 msgstr ""
 "Die PDF-Vorlage %s benötigt das Plugin Gravity PDF Developer Toolkit. "
-"Installieren und aktivieren Sie das Plugin und versuchen Sie es dann erneut."
+"Installiere und aktiviere das Plugin und versuche es dann erneut."
 
-#: src/Model/Model_Uninstall.php:196
+#: src/Model/Model_Uninstall.php:204
 #, php-format
 msgid ""
 "There was a problem removing the Gravity Form \"%s\" PDF configuration. Try "
 "delete manually."
 msgstr ""
 "Es gab ein Problem beim Entfernen der Gravity Form \"%s\" "
-"PDF-Konfiguration. Versuchen Sie, sie manuell zu löschen."
+"PDF-Konfiguration. Versuche, sie manuell zu löschen."
 
-#: src/Model/Model_Uninstall.php:231
+#: src/Model/Model_Uninstall.php:239
 #, php-format
 msgid "There was a problem removing the %s directory. Clean up manually via (S)FTP."
 msgstr ""
-"Es gab ein Problem beim Entfernen des Verzeichnisses %s. Bereinigen Sie "
-"manuell über (S)FTP."
+"Es gab ein Problem beim Entfernen des Verzeichnisses %s. Bereinige manuell "
+"über (S)FTP."
 
 #: src/Statics/Deprecation.php:246
 #. translators: %s: The name of the deprecated feature
@@ -2474,37 +2475,37 @@ msgstr "Sekundäre Farbe"
 msgid "The secondary color is used with the field labels and for alternate rows."
 msgstr ""
 "Die sekundäre Farbe wird für die Feldbeschriftungen und für die "
-"alternativen Zeilen verwendet."
+"abwechselnden Zeilen verwendet."
 
 #: src/templates/config/focus-gravity.php:93
 msgid "Combine the field label and value or have a distinct label/value."
 msgstr ""
-"Kombinieren Sie die Feldbezeichnung und den Wert oder haben Sie eine eigene "
+"Kombiniere die Feldbezeichnung und den Wert oder verwende eine eigene "
 "Bezeichnung/Wert."
 
 #: src/templates/config/focus-gravity.php:95
 msgid "Combined Label"
-msgstr "Kombiniertes Etikett"
+msgstr "Kombinierte Bezeichnung"
 
 #: src/templates/config/focus-gravity.php:96
 msgid "Split Label"
-msgstr "Etikett teilen"
+msgstr "Getrennte Bezeichnung"
 
 #: src/templates/config/rubix.php:69
 msgid "Container Background Color"
-msgstr "Container Hintergrundfarbe"
+msgstr "Container-Hintergrundfarbe"
 
 #: src/templates/config/rubix.php:71
 msgid "Control the color of the field background."
-msgstr "Steuern Sie die Farbe des Feldhintergrunds."
+msgstr "Steuere die Farbe des Feldhintergrunds."
 
 #: src/templates/config/zadani.php:69
 msgid "Field Border Color"
-msgstr "Feld Rahmen Farbe"
+msgstr "Feldrahmenfarbe"
 
 #: src/templates/config/zadani.php:71
 msgid "Control the color of the field border."
-msgstr "Steuern Sie die Farbe des Feldrandes."
+msgstr "Steuere die Farbe des Feldrandes."
 
 #: src/View/html/Actions/action_buttons.php:29
 msgid "Dismiss Notice"
@@ -2512,15 +2513,15 @@ msgstr "Hinweis ausblenden"
 
 #: src/View/html/Actions/core_font.php:21
 msgid "Gravity PDF needs to download the Core PDF fonts."
-msgstr "Gravity PDF muss die Core PDF-Schriften herunterladen."
+msgstr "Gravity PDF muss die PDF-Kernschriftarten herunterladen."
 
 #: src/View/html/Actions/core_font.php:25
 msgid ""
 "Before you can generate a PDF using Gravity Forms, the core fonts need to "
 "be saved to your server. This only needs to be done once."
 msgstr ""
-"Bevor Sie mit Gravity Forms eine PDF-Datei erstellen können, müssen die "
-"Hauptschriftarten auf Ihrem Server gespeichert werden. Dies muss nur einmal "
+"Bevor du mit Gravity Forms eine PDF-Datei erstellen kannst, müssen die "
+"Kernschriftarten auf deinem Server gespeichert werden. Dies muss nur einmal "
 "gemacht werden."
 
 #: src/View/html/Actions/deprecated_features.php:24
@@ -2528,9 +2529,9 @@ msgid "This site uses deprecated Gravity PDF functionality:"
 msgstr "Diese Seite verwendet veraltete Gravity PDF-Funktionalität:"
 
 #: src/View/html/Actions/deprecated_features.php:32
-#: src/View/View_System_Report.php:476
+#: src/View/View_System_Report.php:491
 msgid "Learn how to upgrade"
-msgstr "Erfahren Sie, wie Sie aktualisieren"
+msgstr "Erfahre, wie du aktualisierst"
 
 #: src/View/html/Actions/deprecated_features.php:37
 msgid ""
@@ -2546,7 +2547,7 @@ msgid ""
 "hosting provider to fix the issue."
 msgstr ""
 "Gravity PDF kann diese Verzeichnisse nicht erstellen oder nicht in sie "
-"schreiben. Wenden Sie sich an Ihren Webhosting-Anbieter, um das Problem zu "
+"schreiben. Wende dich an deinen Webhosting-Anbieter, um das Problem zu "
 "beheben."
 
 #: src/View/html/Actions/unwritable_folders.php:34
@@ -2554,13 +2555,13 @@ msgid ""
 "Dismissing this notice hides the directories above. Any found later are "
 "reported again."
 msgstr ""
-"Wenn Sie diesen Hinweis ausblenden, werden die oben genannten Verzeichnisse "
+"Wenn du diesen Hinweis ausblendest, werden die oben genannten Verzeichnisse "
 "ausgeblendet. Später gefundene Verzeichnisse werden erneut gemeldet."
 
 #: src/View/html/FormSettings/add_edit.php:62
 #: src/View/html/Settings/general.php:50
 msgid "Want more features? Take a look at our addons."
-msgstr "Sie möchten mehr Funktionen? Werfen Sie einen Blick auf unsere Addons."
+msgstr "Du möchtest mehr Funktionen? Wirf einen Blick auf unsere Addons."
 
 #: src/View/html/FormSettings/list.php:37
 msgid "Add new PDF"
@@ -2569,12 +2570,12 @@ msgstr "Neue PDF-Datei hinzufügen"
 #: src/View/html/GravityForms/fieldset.php:67
 #, php-format
 msgid "Toggle %s Section"
-msgstr "Toggle %s Abschnitt"
+msgstr "Abschnitt %s umschalten"
 
 #: src/View/html/PDF/entry_detailed_pdf.php:32
 #, php-format
 msgid "View or download %s.pdf"
-msgstr "Anzeigen oder herunterladen %s.pdf"
+msgstr "%s.pdf anzeigen oder herunterladen"
 
 #: src/View/html/PDF/entry_list_pdf_multiple.php:20
 msgid "Download PDFs"
@@ -2601,9 +2602,9 @@ msgid ""
 "Search the documentation for an answer to your question. If you need "
 "further assistance, contact support and our team will be happy to help."
 msgstr ""
-"Suchen Sie in der Dokumentation nach einer Antwort auf Ihre Frage. Wenn Sie "
-"weitere Hilfe benötigen, wenden Sie sich an den Support und unser Team wird "
-"Ihnen gerne weiterhelfen."
+"Suche in der Dokumentation nach einer Antwort auf deine Frage. Wenn du "
+"weitere Hilfe benötigst, wende dich an den Support und unser Team wird dir "
+"gerne weiterhelfen."
 
 #: src/View/html/Settings/help.php:34
 msgid "View Documentation"
@@ -2620,7 +2621,7 @@ msgid ""
 "time%2$s (public holidays excluded)."
 msgstr ""
 "Die Supportzeiten sind Montag bis Freitag von 9:00 bis 17:00 Uhr, "
-"%1$sSydney Australia time%2$s (Feiertage ausgenommen)."
+"%1$sOrtszeit Sydney, Australien%2$s (Feiertage ausgenommen)."
 
 #: src/View/html/Settings/licence-info.php:22
 #, php-format
@@ -2629,8 +2630,8 @@ msgid ""
 "below. %1$sYou can find your purchased licenses in your GravityPDF.com "
 "account%2$s."
 msgstr ""
-"Um automatische Updates zu nutzen, geben Sie unten Ihre Lizenzschlüssel ein "
-"und speichern Sie diese. %1$sIhre gekauften Lizenzen finden Sie in Ihrem "
+"Um automatische Updates zu nutzen, gib unten deine Lizenzschlüssel ein und "
+"speichere diese. %1$sDeine gekauften Lizenzen findest du in deinem "
 "GravityPDF.com-Konto%2$s."
 
 #: src/View/html/Shortcodes/conditional_logic_not_met.php:20
@@ -2646,13 +2647,13 @@ msgstr ""
 #: src/View/html/Shortcodes/no_entry_id.php:21
 #: src/View/html/Shortcodes/pdf_not_active.php:21
 msgid "(Admin Only Message)"
-msgstr "(Nur Admin Nachricht)"
+msgstr "(Nachricht nur für Admins)"
 
 #: src/View/html/Shortcodes/invalid_pdf_config.php:20
 msgid "Could not get Gravity PDF configuration using the PDF and Entry IDs passed."
 msgstr ""
-"Die Schwerkraft-PDF-Konfiguration konnte mit den übergebenen PDF- und "
-"Eingabe-IDs nicht abgerufen werden."
+"Die Gravity PDF-Konfiguration konnte mit den übergebenen PDF- und "
+"Eintrags-IDs nicht abgerufen werden."
 
 #: src/View/html/Shortcodes/no_entry_id.php:20
 msgid ""
@@ -2661,10 +2662,10 @@ msgid ""
 "\"lid\" as the query string name – or by passing an ID directly to the "
 "shortcode."
 msgstr ""
-"Keine Gravity Form-Eingangs-ID an Gravity PDF übergeben. Stellen Sie "
-"sicher, dass Sie die Eintrags-ID über den Query-String der Bestätigungs-URL "
-"übergeben - entweder mit \"entry\" oder \"lid\" als Query-String-Name - "
-"oder indem Sie eine ID direkt an den Shortcode übergeben."
+"Keine Gravity Forms-Eintrags-ID an Gravity PDF übergeben. Stelle sicher, "
+"dass du die Eintrags-ID über den Query-String der Bestätigungs-URL "
+"übergibst - entweder mit \"entry\" oder \"lid\" als Query-String-Name - "
+"oder indem du eine ID direkt an den Shortcode übergibst."
 
 #: src/View/html/Shortcodes/pdf_not_active.php:20
 msgid "PDF link not displayed because PDF is inactive."
@@ -2678,7 +2679,7 @@ msgid ""
 "will be removed."
 msgstr ""
 "Dieser Vorgang löscht ALLE Gravity PDF-Einstellungen und deaktiviert das "
-"Plugin. Wenn Sie fortfahren, werden alle Einstellungen, Konfigurationen, "
+"Plugin. Wenn du fortfährst, werden alle Einstellungen, Konfigurationen, "
 "benutzerdefinierten Vorlagen und Schriftarten entfernt."
 
 #: src/View/View_Form_Settings.php:42
@@ -2708,8 +2709,8 @@ msgstr "Standard-PDF-Optionen"
 #: src/View/View_Settings.php:244
 msgid "Control the default settings to use when you create new PDFs on your forms."
 msgstr ""
-"Legen Sie die Standardeinstellungen fest, die bei der Erstellung neuer PDFs "
-"in Ihren Formularen verwendet werden sollen."
+"Lege die Standardeinstellungen fest, die bei der Erstellung neuer PDFs in "
+"deinen Formularen verwendet werden sollen."
 
 #: src/View/View_Settings.php:268
 msgid "Security"
@@ -2721,7 +2722,7 @@ msgstr "Lizenzierung"
 
 #: src/View/View_Settings.php:460
 msgid "PDF Download Link"
-msgstr "PDF Download Link"
+msgstr "PDF-Download-Link"
 
 #: src/View/View_Settings.php:460
 #, php-format
@@ -2729,25 +2730,25 @@ msgid ""
 "Include the [gravitypdf] shortcode in the form's Confirmation or "
 "Notification settings to display a PDF download link. %1$sGet more info%2$s."
 msgstr ""
-"Fügen Sie den Shortcode [gravitypdf] in die Bestätigungs- oder "
+"Füge den Shortcode [gravitypdf] in die Bestätigungs- oder "
 "Benachrichtigungseinstellungen des Formulars ein, um einen "
 "PDF-Download-Link anzuzeigen. %1$sMehr Informationen%2$s."
 
-#: src/View/View_System_Report.php:78
+#: src/View/View_System_Report.php:85
 msgid "Unlimited"
 msgstr "Unbegrenzt"
 
-#: src/View/View_System_Report.php:85
+#: src/View/View_System_Report.php:92
 #, php-format
 msgid ""
 "We strongly recommend you have at least 128MB of available WP Memory (RAM) "
 "assigned to your website. %1$sFind out how to increase this limit%2$s."
 msgstr ""
-"Wir empfehlen dringend, dass Sie Ihrer Website mindestens 128 MB "
-"verfügbaren WP-Speicher (RAM) zuweisen. %1$sFinden Sie heraus, wie Sie "
-"diese Grenze erhöhen können%2$s."
+"Wir empfehlen dringend, dass du deiner Website mindestens 128 MB "
+"verfügbaren WP-Speicher (RAM) zuweist. %1$sFinde heraus, wie du diese "
+"Grenze erhöhen kannst%2$s."
 
-#: src/View/View_System_Report.php:98
+#: src/View/View_System_Report.php:105
 #, php-format
 msgid ""
 "We detected the PHP runtime configuration setting %1$sallow_url_fopen%2$s "
@@ -2756,16 +2757,25 @@ msgstr ""
 "Wir haben festgestellt, dass die PHP-Laufzeitkonfigurationseinstellung "
 "%1$sallow_url_fopen%2$s deaktiviert ist."
 
-#: src/View/View_System_Report.php:99
+#: src/View/View_System_Report.php:106
 msgid ""
 "You may notice image display issues in your PDFs. Contact your web hosting "
 "provider for assistance enabling this feature."
 msgstr ""
-"Möglicherweise bemerken Sie Probleme bei der Anzeige von Bildern in Ihren "
-"PDFs. Wenden Sie sich an Ihren Webhosting-Anbieter, um Hilfe bei der "
+"Möglicherweise bemerkst du Probleme bei der Anzeige von Bildern in deinen "
+"PDFs. Wende dich an deinen Webhosting-Anbieter, um Hilfe bei der "
 "Aktivierung dieser Funktion zu erhalten."
 
-#: src/View/View_System_Report.php:112
+#: src/View/View_System_Report.php:124
+#, php-format
+msgid ""
+"We couldn't check whether the PDFs saved in Gravity PDF's %1$stmp%2$s "
+"directory can be publicly accessed."
+msgstr ""
+"Wir konnten nicht überprüfen, ob die im Verzeichnis %1$stmp%2$s von Gravity "
+"PDF gespeicherten PDFs öffentlich zugänglich sind."
+
+#: src/View/View_System_Report.php:126
 #, php-format
 msgid ""
 "We've detected the PDFs saved in Gravity PDF's %1$stmp%2$s directory can be "
@@ -2774,40 +2784,40 @@ msgstr ""
 "Wir haben festgestellt, dass die im Verzeichnis %1$stmp%2$s von Gravity PDF "
 "gespeicherten PDFs öffentlich zugänglich sind."
 
-#: src/View/View_System_Report.php:113
+#: src/View/View_System_Report.php:129
 #, php-format
 msgid ""
 "We recommend you use our %1$sgfpdf_tmp_location%2$s filter to %3$smove the "
 "folder outside your public website directory%4$s."
 msgstr ""
-"Wir empfehlen Ihnen, unseren %1$sgfpdf_tmp_location%2$s Filter zu "
-"verwenden, um %3$sden Ordner außerhalb Ihres öffentlichen "
-"Website-Verzeichnisses zu verschieben%4$s."
+"Wir empfehlen dir, unseren %1$sgfpdf_tmp_location%2$s Filter zu verwenden, "
+"um %3$sden Ordner außerhalb deines öffentlichen Website-Verzeichnisses zu "
+"verschieben%4$s."
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Writable"
 msgstr "Beschreibbar"
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Not writable"
 msgstr "Nicht beschreibbar"
 
-#: src/View/View_System_Report.php:145
+#: src/View/View_System_Report.php:160
 #, php-format
 msgid "%1$s version %2$s is out of date. The core version is %3$s"
 msgstr "%1$s Version %2$s ist veraltet. Die aktuelle Version ist %3$s"
 
-#: src/View/View_System_Report.php:163
+#: src/View/View_System_Report.php:178
 msgid "Learn how to update"
-msgstr "Erfahren Sie, wie Sie veraltete Templates aktualisieren"
+msgstr "Erfahre, wie du Vorlagen aktualisierst"
 
-#: src/View/View_System_Report.php:254
+#: src/View/View_System_Report.php:269
 #. translators: %1$s: The template file name
 #, php-format
 msgid "%1$s (not configured on a form)"
 msgstr "%1$s (nicht auf einem Formular konfiguriert)"
 
-#: src/View/View_System_Report.php:257
+#: src/View/View_System_Report.php:272
 #. translators: 1: The template file name, 2: Comma separated list of form IDs
 #, php-format
 msgid "%1$s (form ID %2$s)"
@@ -2815,13 +2825,13 @@ msgid_plural "%1$s (form IDs %2$s)"
 msgstr[0] "%1$s (Formular-ID %2$s)"
 msgstr[1] "%1$s (Formular-IDs %2$s)"
 
-#: src/View/View_System_Report.php:283
+#: src/View/View_System_Report.php:298
 #. translators: %s: Comma separated list of form IDs
 #, php-format
 msgid "In use on form ID %s"
 msgstr "Wird auf Formular-ID %s verwendet"
 
-#: src/View/View_System_Report.php:325
+#: src/View/View_System_Report.php:340
 #. translators: 1: Filter name, 2: Number of callbacks attached to it
 #, php-format
 msgid "%1$s has %2$d listener"
@@ -2829,11 +2839,11 @@ msgid_plural "%1$s has %2$d listeners"
 msgstr[0] "%1$s hat %2$d Listener"
 msgstr[1] "%1$s hat %2$d Listener"
 
-#: src/View/View_System_Report.php:402
+#: src/View/View_System_Report.php:417
 msgid "Unsupported"
 msgstr "Nicht unterstützt"
 
-#: src/View/View_System_Report.php:403
+#: src/View/View_System_Report.php:418
 msgid ""
 "These features have been removed and any Gravity PDF document that relied "
 "on them will stop working."
@@ -2841,24 +2851,24 @@ msgstr ""
 "Diese Funktionen wurden entfernt und jedes Gravity PDF-Dokument, das davon "
 "abhängig war, funktioniert nicht mehr."
 
-#: src/View/View_System_Report.php:407
+#: src/View/View_System_Report.php:422
 msgid "Deprecated"
 msgstr "Veraltet"
 
-#: src/View/View_System_Report.php:408
+#: src/View/View_System_Report.php:423
 msgid ""
 "Legacy functionality that will be removed in an upcoming release. It's "
 "important to fix each item to keep your PDFs working correctly."
 msgstr ""
 "Legacy-Funktionalität, die in einer kommenden Version entfernt wird. Es ist "
-"wichtig, jeden Punkt zu beheben, damit Ihre PDFs weiterhin korrekt "
+"wichtig, jeden Punkt zu beheben, damit deine PDFs weiterhin korrekt "
 "funktionieren."
 
-#: src/View/View_System_Report.php:428
+#: src/View/View_System_Report.php:443
 msgid "Your PDFs are ready for the next Gravity PDF release"
-msgstr "Ihre PDFs sind bereit für die nächste Gravity PDF-Version"
+msgstr "Deine PDFs sind bereit für die nächste Gravity PDF-Version"
 
-#: src/View/View_System_Report.php:434
+#: src/View/View_System_Report.php:449
 msgid ""
 "Nothing on this site uses Gravity PDF functionality that is scheduled for "
 "removal."
@@ -2866,27 +2876,27 @@ msgstr ""
 "Auf dieser Website wird keine Gravity PDF-Funktionalität verwendet, deren "
 "Entfernung geplant ist."
 
-#: src/View/View_System_Report.php:444
+#: src/View/View_System_Report.php:459
 msgid "Your site uses Gravity PDF functionality that is scheduled for removal"
 msgstr ""
-"Ihre Website verwendet Gravity PDF-Funktionalität, deren Entfernung geplant "
-"ist"
+"Deine Website verwendet Gravity PDF-Funktionalität, deren Entfernung "
+"geplant ist"
 
-#: src/View/View_System_Report.php:462
+#: src/View/View_System_Report.php:477
 msgid "View the Gravity Forms system report"
 msgstr "Systembericht von Gravity Forms anzeigen"
 
-#: src/View/View_System_Report.php:513
+#: src/View/View_System_Report.php:528
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s functionality"
 msgstr "%s-Funktionalität"
 
-#: src/View/View_System_Report.php:514
+#: src/View/View_System_Report.php:529
 msgid "None detected"
 msgstr "Keine erkannt"
 
-#: src/View/View_System_Report.php:522
+#: src/View/View_System_Report.php:537
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s Features"

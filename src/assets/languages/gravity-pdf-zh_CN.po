@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-25T22:30:02+00:00\n"
-"PO-Revision-Date: 2026-10-25T22:31:47+00:00\n"
+"POT-Creation-Date: 2026-12-02T23:15:35+00:00\n"
+"PO-Revision-Date: 2026-12-02T23:15:43+00:00\n"
 "X-Generator: Poedit 3.5\n"
 "X-Domain: gravity-pdf\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -25,10 +25,10 @@ msgstr ""
 
 #: pdf.php:3
 #: src/Helper/Helper_Data.php:147
-#: src/Model/Model_PDF.php:1006
+#: src/Model/Model_PDF.php:1047
 #: src/Statics/Notes.php:66
-#: src/View/View_System_Report.php:431
-#: src/View/View_System_Report.php:531
+#: src/View/View_System_Report.php:446
+#: src/View/View_System_Report.php:546
 #. Plugin Name of the plugin
 msgid "Gravity PDF"
 msgstr "Gravity PDF"
@@ -57,14 +57,14 @@ msgstr "https://blueliquiddesigns.com.au"
 
 #: api.php:232
 msgid "The $type parameter is invalid. Only \"view\" and \"model\" are accepted"
-msgstr "参数 $type 无效。只接受 \"视图 \"和 \"模型"
+msgstr "参数 $type 无效。只接受“view”和“model”。"
 
 #: api.php:272
 #: api.php:374
 #: api.php:511
 #: api.php:786
 msgid "Make sure to pass in a valid Gravity Forms Entry ID"
-msgstr "确保输入有效的 Gravity Forms 入口 ID"
+msgstr "确保传入有效的 Gravity Forms 条目 ID"
 
 #: api.php:380
 #: api.php:518
@@ -118,7 +118,7 @@ msgstr "需要 %1$sGravity Forms%2$s %3$s 或更高版本。%4$s获取更多信�
 msgid ""
 "You are running an %1$soutdated version of PHP%2$s. Contact your web "
 "hosting provider to update. %3$sGet more information%4$s."
-msgstr "%1$s您运行的 PHP%2$s 版本已过时。请联系您的虚拟主机提供商进行更新。%3$s获取更多信息%4$s。"
+msgstr "您运行的是%1$s过时的 PHP 版本%2$s。请联系您的虚拟主机提供商进行更新。%3$s获取更多信息%4$s。"
 
 #: pdf.php:281
 #: pdf.php:318
@@ -130,7 +130,7 @@ msgstr "%1$s您运行的 PHP%2$s 版本已过时。请联系您的虚拟主机�
 msgid ""
 "The PHP extension %3$s could not be detected. Contact your web hosting "
 "provider to fix. %1$sGet more information%2$s."
-msgstr "无法检测到 PHP 扩展名 %3$s。请联系您的虚拟主机提供商进行修复。%1$s获取更多信息%2$s。"
+msgstr "无法检测到 PHP 扩展 %3$s。请联系您的虚拟主机提供商进行修复。%1$s获取更多信息%2$s。"
 
 #: pdf.php:402
 #. translators: 1. RAM value in MB 2. HTML Anchor Open Tag 3. HTML Anchor Close Tag
@@ -140,12 +140,12 @@ msgid ""
 "these methods to increase your memory limit%3$s, otherwise contact your web "
 "hosting provider to fix."
 msgstr ""
-"您需要 128MB 的 WP 内存 (RAM)，但我们发现只有 %1$s "
+"您需要 128MB 的 WP 内存（RAM），但我们发现只有 %1$s "
 "可用。%2$s请尝试以下方法提高内存上限%3$s，否则请联系虚拟主机提供商进行修复。"
 
 #: pdf.php:487
 msgid "Gravity PDF Installation Problem"
-msgstr "重力 PDF 安装问题"
+msgstr "Gravity PDF 安装问题"
 
 #: pdf.php:489
 msgid ""
@@ -166,11 +166,11 @@ msgid ""
 "The Gravity PDF plugin has a new home! In order to get updates direct from "
 "GravityPDF.com %1$syou need to perform a one-time download of the "
 "plugin%2$s."
-msgstr "Gravity PDF 插件有了新家！为了直接从 GravityPDF.com %1$s获取更新，您需要一次性下载该插件%2$s。"
+msgstr "Gravity PDF 插件有了新家！为了直接从 GravityPDF.com 获取更新，%1$s您需要一次性下载该插件%2$s。"
 
 #: src/bootstrap.php:311
 msgid "View Gravity PDF Settings"
-msgstr "查看重力 PDF 设置"
+msgstr "查看 Gravity PDF 设置"
 
 #: src/bootstrap.php:311
 #: src/View/View_Settings.php:176
@@ -198,7 +198,7 @@ msgstr "支持"
 
 #: src/bootstrap.php:333
 msgid "View Gravity PDF Extensions Shop"
-msgstr "查看重力 PDF 扩展商店"
+msgstr "查看 Gravity PDF 扩展商店"
 
 #: src/bootstrap.php:333
 #: src/View/View_Settings.php:210
@@ -207,7 +207,7 @@ msgstr "扩展"
 
 #: src/bootstrap.php:334
 msgid "View Gravity PDF Template Shop"
-msgstr "查看重力 PDF 模板商店"
+msgstr "查看 Gravity PDF 模板商店"
 
 #: src/bootstrap.php:334
 #: src/Helper/Helper_Options_Fields.php:72
@@ -245,23 +245,23 @@ msgstr "对象使用的字体标签"
 msgid ""
 "The path to the `regular` font file. Pass empty value if it should be "
 "deleted"
-msgstr "常规 \"字体文件的路径。如果应删除，则传递空值"
+msgstr "`regular` 字体文件的路径。如需删除，请传入空值"
 
 #: src/Controller/Controller_Custom_Fonts.php:167
 msgid ""
 "The path to the `italics` font file. Pass empty value if it should be "
 "deleted"
-msgstr "italics 字体文件的路径。如果应删除，则传递空值"
+msgstr "`italics` 字体文件的路径。如需删除，请传入空值"
 
 #: src/Controller/Controller_Custom_Fonts.php:173
 msgid "The path to the `bold` font file. Pass empty value if it should be deleted"
-msgstr "粗体 \"字体文件的路径。如果应删除，则传递空值"
+msgstr "`bold` 字体文件的路径。如需删除，请传入空值"
 
 #: src/Controller/Controller_Custom_Fonts.php:179
 msgid ""
 "The path to the `bolditalics` font file. Pass empty value if it should be "
 "deleted"
-msgstr "字体文件 `bolditalics` 的路径。如果应删除，则传递空值"
+msgstr "`bolditalics` 字体文件的路径。如需删除，请传入空值"
 
 #: src/Controller/Controller_Custom_Fonts.php:232
 msgid "The Regular font is required"
@@ -297,7 +297,7 @@ msgstr "无法找到 %s。"
 msgid "PDF: %s"
 msgstr "PDF：%s"
 
-#: src/Controller/Controller_PDF.php:467
+#: src/Controller/Controller_PDF.php:491
 #: src/View/View_PDF.php:251
 msgid "There was a problem generating your PDF"
 msgstr "生成 PDF 时出现问题"
@@ -306,7 +306,7 @@ msgstr "生成 PDF 时出现问题"
 msgid "Deprecated Gravity PDF functionality"
 msgstr "已弃用的 Gravity PDF 功能"
 
-#: src/Helper/Fields/Field_Consent.php:142
+#: src/Helper/Fields/Field_Consent.php:143
 msgid "Consent not given."
 msgstr "未经同意。"
 
@@ -317,9 +317,9 @@ msgstr "小计"
 #: src/Helper/Fields/Field_Products.php:221
 #, php-format
 msgid "Shipping (%s)"
-msgstr "运输 (%s)"
+msgstr "运费（%s）"
 
-#: src/Helper/Fields/Field_Tos.php:101
+#: src/Helper/Fields/Field_Tos.php:106
 msgid "Not accepted"
 msgstr "不接受"
 
@@ -341,7 +341,7 @@ msgstr "查看插件文档"
 #: src/Helper/Helper_Abstract_Options.php:432
 #: src/Helper/Helper_Abstract_Options.php:451
 msgid "You must pass in a valid form ID"
-msgstr "您必须输入有效的表格 ID"
+msgstr "您必须传入有效的表单 ID"
 
 #: src/Helper/Helper_Abstract_Options.php:493
 msgid "You must pass in a valid PDF ID"
@@ -361,11 +361,11 @@ msgstr "信纸（8.5 x 11 英寸）"
 
 #: src/Helper/Helper_Abstract_Options.php:894
 msgid "Legal (8.5 x 14in)"
-msgstr "标准（8.5 x 14 英寸）"
+msgstr "法律用纸（8.5 x 14 英寸）"
 
 #: src/Helper/Helper_Abstract_Options.php:895
 msgid "Ledger / Tabloid (11 x 17in)"
-msgstr "分类账/小开本（11 x 17 英寸）"
+msgstr "账簿纸/小报纸（11 x 17 英寸）"
 
 #: src/Helper/Helper_Abstract_Options.php:896
 msgid "Executive (7 x 10in)"
@@ -375,7 +375,7 @@ msgstr "行政（7 x 10 英寸）"
 #: src/Helper/Helper_Options_Fields.php:96
 #: src/Helper/Helper_Options_Fields.php:323
 msgid "Custom Paper Size"
-msgstr "顧客備註"
+msgstr "自定义纸张尺寸"
 
 #: src/Helper/Helper_Abstract_Options.php:900
 msgid "\"A\" Sizes"
@@ -567,7 +567,7 @@ msgstr "Unicode"
 
 #: src/Helper/Helper_Abstract_Options.php:981
 msgid "Indic"
-msgstr "指标"
+msgstr "印度语系"
 
 #: src/Helper/Helper_Abstract_Options.php:986
 msgid "Arabic"
@@ -618,61 +618,61 @@ msgstr "提取"
 msgid "Assemble"
 msgstr "组装"
 
-#: src/Helper/Helper_Abstract_Options.php:1243
+#: src/Helper/Helper_Abstract_Options.php:1244
 msgid "Settings updated."
-msgstr "设置更新。"
+msgstr "设置已更新。"
 
-#: src/Helper/Helper_Abstract_Options.php:1397
-#: src/Helper/Helper_Abstract_Options.php:1405
-#: src/Helper/Helper_Abstract_Options.php:1413
+#: src/Helper/Helper_Abstract_Options.php:1398
+#: src/Helper/Helper_Abstract_Options.php:1406
+#: src/Helper/Helper_Abstract_Options.php:1414
 msgid ""
 "PDF Settings could not be saved. Please enter all required information "
 "below."
 msgstr "无法保存 PDF 设置。请在下面输入所有必要信息。"
 
-#: src/Helper/Helper_Abstract_Options.php:1780
+#: src/Helper/Helper_Abstract_Options.php:1781
 msgid "License key set by the site administrator."
 msgstr "由站点管理员设置的许可证密钥。"
 
-#: src/Helper/Helper_Abstract_Options.php:1781
+#: src/Helper/Helper_Abstract_Options.php:1782
 msgid "Learn more."
 msgstr "了解更多。"
 
-#: src/Helper/Helper_Abstract_Options.php:1801
+#: src/Helper/Helper_Abstract_Options.php:1802
 #, php-format
 msgid "%s license key"
 msgstr "%s 许可证密钥"
 
-#: src/Helper/Helper_Abstract_Options.php:1819
+#: src/Helper/Helper_Abstract_Options.php:1820
 msgid "Deactivate License"
 msgstr "停用许可证"
 
-#: src/Helper/Helper_Abstract_Options.php:2184
 #: src/Helper/Helper_Abstract_Options.php:2185
+#: src/Helper/Helper_Abstract_Options.php:2186
 msgid "Select Media"
 msgstr "选择媒体"
 
-#: src/Helper/Helper_Abstract_Options.php:2186
+#: src/Helper/Helper_Abstract_Options.php:2187
 msgid "Upload File"
 msgstr "上传文件"
 
-#: src/Helper/Helper_Abstract_Options.php:2426
+#: src/Helper/Helper_Abstract_Options.php:2427
 msgid "Width"
 msgstr "宽"
 
-#: src/Helper/Helper_Abstract_Options.php:2438
+#: src/Helper/Helper_Abstract_Options.php:2439
 msgid "Height"
 msgstr "高"
 
-#: src/Helper/Helper_Abstract_Options.php:2455
+#: src/Helper/Helper_Abstract_Options.php:2456
 msgid "mm"
 msgstr "毫米"
 
-#: src/Helper/Helper_Abstract_Options.php:2456
+#: src/Helper/Helper_Abstract_Options.php:2457
 msgid "inches"
-msgstr "显示英寸"
+msgstr "英寸"
 
-#: src/Helper/Helper_Abstract_Options.php:2524
+#: src/Helper/Helper_Abstract_Options.php:2525
 #, php-format
 msgid "The callback used for the %s setting is missing."
 msgstr "用于 %s 设置的回调丢失。"
@@ -695,7 +695,7 @@ msgstr "PDF"
 #: src/Helper/Helper_Data.php:181
 #: src/Helper/Helper_Data.php:182
 msgid "Your support license key has been activated for this domain."
-msgstr "您的支持许可密钥已在此域激活。"
+msgstr "您的支持许可证密钥已在此域名激活。"
 
 #: src/Helper/Helper_Data.php:183
 #, php-format
@@ -788,7 +788,7 @@ msgstr "删除"
 #: src/Helper/Helper_PDF_List_Table.php:221
 #: src/Model/Model_Form_Settings.php:923
 msgid "Active"
-msgstr "活性"
+msgstr "已激活"
 
 #: src/Helper/Helper_Data.php:241
 #: src/Helper/Helper_PDF_List_Table.php:224
@@ -882,7 +882,7 @@ msgstr "添加新模板"
 
 #: src/Helper/Helper_Data.php:262
 msgid "This form doesn't have any PDFs."
-msgstr "此表格没有任何 PDF 文件。"
+msgstr "此表单没有任何 PDF。"
 
 #: src/Helper/Helper_Data.php:263
 msgid "Let's go create one"
@@ -898,11 +898,11 @@ msgstr "搜索已安装的模板"
 
 #: src/Helper/Helper_Data.php:267
 msgid "Search the Gravity PDF Knowledgebase..."
-msgstr "搜索 Gravity PDF 知识库..."
+msgstr "搜索 Gravity PDF 知识库…"
 
 #: src/Helper/Helper_Data.php:268
 msgid "Gravity PDF Documentation"
-msgstr "重力 PDF 文档"
+msgstr "Gravity PDF 文档"
 
 #: src/Helper/Helper_Data.php:269
 msgid "It doesn't look like there are any topics related to your issue."
@@ -910,12 +910,12 @@ msgstr "看起来没有与您的问题相关的主题。"
 
 #: src/Helper/Helper_Data.php:270
 msgid "An error occurred. Please try again"
-msgstr "发生错误. 请重试"
+msgstr "发生错误。请重试"
 
 #: src/Helper/Helper_Data.php:272
 #, php-format
 msgid "Requires Gravity PDF v%s"
-msgstr "需要重力 PDF v%s"
+msgstr "需要 Gravity PDF v%s"
 
 #: src/Helper/Helper_Data.php:273
 #, php-format
@@ -946,7 +946,7 @@ msgstr "将 PDF 模板 .zip 文件拖放到任意位置即可安装"
 
 #: src/Helper/Helper_Data.php:282
 msgid "Installing PDF template(s)..."
-msgstr "正在安装 PDF 模板..."
+msgstr "正在安装 PDF 模板…"
 
 #: src/Helper/Helper_Data.php:283
 msgid "Template successfully installed"
@@ -969,7 +969,7 @@ msgstr "上传过程中出现问题。请重新载入页面并再试一次。"
 msgid ""
 "Do you really want to delete this PDF template?%sClick 'Cancel' to go back, "
 "'OK' to confirm the delete."
-msgstr "您真的要删除此 PDF 模板吗？%s单击 \"取消 \"返回，单击 \"确定 \"确认删除。"
+msgstr "您真的要删除此 PDF 模板吗？%s单击“取消”返回，单击“确定”确认删除。"
 
 #: src/Helper/Helper_Data.php:288
 msgid "Could not delete template."
@@ -999,7 +999,7 @@ msgstr "无法下载核心字体列表。请再试一次。"
 #: src/Helper/Helper_Data.php:295
 #, php-format
 msgid "Downloading %s..."
-msgstr "下载 %s..."
+msgstr "正在下载 %s…"
 
 #: src/Helper/Helper_Data.php:296
 #, php-format
@@ -1013,7 +1013,7 @@ msgstr "安装 %s 失败"
 
 #: src/Helper/Helper_Data.php:298
 msgid "Fonts remaining:"
-msgstr "剩余字体:"
+msgstr "剩余字体："
 
 #: src/Helper/Helper_Data.php:299
 msgid "Retry Failed Downloads?"
@@ -1050,7 +1050,7 @@ msgstr "斜体字"
 
 #: src/Helper/Helper_Data.php:310
 msgid "Bold"
-msgstr "黑体"
+msgstr "粗体"
 
 #: src/Helper/Helper_Data.php:311
 msgid "Bold Italics"
@@ -1109,11 +1109,11 @@ msgstr "查看模板使用情况"
 
 #: src/Helper/Helper_Data.php:323
 msgid "← Cancel"
-msgstr "取消"
+msgstr "← 取消"
 
 #: src/Helper/Helper_Data.php:324
 msgid "Are you sure you want to delete this font?"
-msgstr "您确定要删除这个吗？"
+msgstr "您确定要删除此字体吗？"
 
 #: src/Helper/Helper_Data.php:325
 #, php-format
@@ -1122,8 +1122,8 @@ msgid ""
 "on blocks of text. If you want to apply the font to the entire PDF, %2$suse "
 "the Font setting%3$s when configuring the PDF on the form."
 msgstr ""
-"在自定义模板%3$s中添加此片段%1$s，以选择性地设置文本块的字体。如果要将字体应用到整个 PDF，%2$s请在表单上配置 PDF "
-"时使用字体设置%3$s。"
+"在%1$s自定义模板%3$s中添加此片段，以选择性地设置文本块的字体。如果要将字体应用到整个 PDF，请在表单上配置 PDF "
+"时%2$s使用字体设置%3$s。"
 
 #: src/Helper/Helper_Data.php:326
 msgid "Update font"
@@ -1158,7 +1158,7 @@ msgstr "您的字体已保存。"
 msgid ""
 "%1$sThe action could not be completed.%2$s Resolve the highlighted issues "
 "above and then try again."
-msgstr "%1$s操作无法完成。%2$s 解决上述突出显示的问题，然后再试一次。"
+msgstr "%1$s操作无法完成。%2$s请解决上方突出显示的问题，然后再试一次。"
 
 #: src/Helper/Helper_Data.php:336
 msgid "A problem occurred. Reload the page and try again."
@@ -1174,21 +1174,21 @@ msgstr "%1$s服务器上缺少字体文件。%2$s请重新上传字体，然后�
 #: src/Helper/Helper_Data.php:338
 #, php-format
 msgid "%1$sFont file(s) are malformed%2$s and cannot be used with Gravity PDF."
-msgstr "%1$s字体文件畸形%2$s，不能与 Gravity PDF 一起使用。"
+msgstr "%1$s字体文件格式错误%2$s，无法在 Gravity PDF 中使用。"
 
 #: src/Helper/Helper_Data.php:340
 msgid ""
 "Warning! ALL Gravity PDF data, including templates, will be deleted. This "
 "cannot be undone. 'OK' to delete, 'Cancel' to stop."
-msgstr "警告！所有 Gravity PDF 数据（包括模板）都将被删除。无法撤销。确定 \"删除，\"取消 \"停止。"
+msgstr "警告！所有 Gravity PDF 数据（包括模板）都将被删除。此操作无法撤销。点击“确定”删除，点击“取消”停止。"
 
 #: src/Helper/Helper_Data.php:341
 msgid "WARNING: You are about to delete this PDF. 'Cancel' to stop, 'OK' to delete."
-msgstr "警告：您即将删除此 PDF。取消 \"可停止，\"确定 \"可删除。"
+msgstr "警告：您即将删除此 PDF。点击“取消”停止，点击“确定”删除。"
 
 #: src/Helper/Helper_Data.php:344
 msgid "Search the Gravity PDF Documentation..."
-msgstr "搜索重力 PDF 文档..."
+msgstr "搜索 Gravity PDF 文档…"
 
 #: src/Helper/Helper_Data.php:345
 msgid "Submit your search query."
@@ -1200,15 +1200,19 @@ msgstr "清除搜索查询。"
 
 #: src/Helper/Helper_Data.php:504
 msgid "Approved"
-msgstr "批准"
+msgstr "已批准"
 
 #: src/Helper/Helper_Data.php:505
 msgid "Disapproved"
-msgstr "未获批准"
+msgstr "已拒绝"
 
 #: src/Helper/Helper_Data.php:506
 msgid "Unapproved"
-msgstr "未核准"
+msgstr "未审批"
+
+#: src/Helper/Helper_Data.php:559
+msgid "Empty"
+msgstr "空"
 
 #: src/Helper/Helper_Options_Fields.php:67
 msgid "Default Template"
@@ -1220,7 +1224,7 @@ msgid ""
 "Choose an existing template or purchased more %1$sfrom our template "
 "shop%2$s. You can also %3$sbuild your own%4$s or %5$shire us%6$s to create "
 "a custom solution."
-msgstr "选择现有模板或从我们的模板商店%2$s购买更多%1$s模板。您也可以 %3$s 自建%4$s 或 %5$s 聘请我们%6$s 为您量身定制解决方案。"
+msgstr "选择现有模板，或%1$s从我们的模板商店%2$s购买更多模板。您也可以%3$s自行创建%4$s或%5$s聘请我们%6$s为您量身定制解决方案。"
 
 #: src/Helper/Helper_Options_Fields.php:72
 #, php-format
@@ -1252,7 +1256,7 @@ msgstr "字体"
 msgid ""
 "Gravity PDF comes bundled with fonts for most languages world-wide. Want to "
 "use a specific font type? Use the font installer (found in the Tools tab)."
-msgstr "Gravity PDF 捆绑了全球大多数语言的字体。想要使用特定的字体类型？使用字体安装程序（可在 \"工具 \"选项卡中找到）。"
+msgstr "Gravity PDF 捆绑了全球大多数语言的字体。想要使用特定的字体类型？请使用字体安装程序（位于“工具”选项卡中）。"
 
 #: src/Helper/Helper_Options_Fields.php:87
 msgid "Default Paper Size"
@@ -1271,7 +1275,7 @@ msgstr "精确控制纸张尺寸。可以毫米或英寸为单位设置。"
 #: src/Helper/Helper_Options_Fields.php:108
 #: src/Helper/Helper_Options_Fields.php:376
 msgid "Reverse Text (RTL)"
-msgstr "反向文本 (RTL)"
+msgstr "反向文本（RTL）"
 
 #: src/Helper/Helper_Options_Fields.php:105
 msgid "Script like Arabic and Hebrew are written right to left."
@@ -1301,14 +1305,14 @@ msgstr "设置 PDF 中使用的默认字体颜色。"
 
 #: src/Helper/Helper_Options_Fields.php:137
 msgid "Entry View"
-msgstr "入口视图"
+msgstr "条目视图"
 
 #: src/Helper/Helper_Options_Fields.php:138
 #, php-format
 msgid ""
 "Select the default action used when accessing a PDF from the %1$sGravity "
 "Forms entries list%2$s page."
-msgstr "选择从 %1$sGravity 表单条目列表%2$s 页面访问 PDF 时使用的默认操作。"
+msgstr "选择从%1$sGravity Forms 条目列表%2$s页面访问 PDF 时使用的默认操作。"
 
 #: src/Helper/Helper_Options_Fields.php:141
 #: src/Model/Model_System_Report.php:349
@@ -1350,14 +1354,18 @@ msgstr "启用后，屏幕上将显示核心功能的调试信息。"
 #: src/Helper/Helper_Options_Fields.php:179
 #: src/Model/Model_System_Report.php:379
 msgid "Logged Out Timeout"
-msgstr "登录超时"
+msgstr "未登录用户超时"
 
 #: src/Helper/Helper_Options_Fields.php:172
 #, php-format
 msgid ""
-"Limit how long a %1$slogged out%2$s users has direct access to the PDF "
-"after completing the form."
-msgstr "限制 %1$s未登录%2$s 用户在完成表单后可直接访问 PDF 的时间。"
+"Limit how long %1$slogged out%2$s users have direct access to the PDF after "
+"completing the form."
+msgstr "限制%1$s未登录%2$s用户在完成表单后可直接访问 PDF 的时长。"
+
+#: src/Helper/Helper_Options_Fields.php:172
+msgid "Access is tied to the IP address, so anyone sharing it can open the PDF."
+msgstr "访问权限与 IP 地址绑定，因此共用该 IP 地址的任何人都可以打开 PDF。"
 
 #: src/Helper/Helper_Options_Fields.php:173
 msgid "minutes"
@@ -1368,18 +1376,20 @@ msgid ""
 "Logged out users can view PDFs when their IP matches the one assigned to "
 "the Gravity Form entry. Because IP addresses can change, a time-based "
 "restriction also applies."
-msgstr "如果注销用户的 IP 与分配给重力表单条目的 IP 相匹配，他们就可以查看 PDF。由于 IP 地址可以更改，因此也适用基于时间的限制。"
+msgstr ""
+"如果未登录用户的 IP 与分配给 Gravity Forms 条目的 IP 相匹配，他们就可以查看 PDF。由于 IP "
+"地址可能会变化，因此还会应用基于时间的限制。"
 
 #: src/Helper/Helper_Options_Fields.php:184
 msgid "Default Owner Restrictions"
-msgstr "默认用户限制"
+msgstr "默认所有者限制"
 
 #: src/Helper/Helper_Options_Fields.php:185
 msgid ""
 "Set the default PDF owner permissions. When enabled, the original entry "
 "owner will NOT be able to view the PDFs (unless they have a User "
 "Restriction capability)."
-msgstr "设置默认 PDF 所有者权限。启用后，原始条目所有者将无法查看 PDF（除非他们有用户限制功能）。"
+msgstr "设置默认的 PDF 所有者权限。启用后，原始条目所有者将无法查看 PDF（除非他们拥有“用户限制”中的权限）。"
 
 #: src/Helper/Helper_Options_Fields.php:188
 #: src/Helper/Helper_Options_Fields.php:482
@@ -1401,14 +1411,14 @@ msgstr "用户限制"
 msgid ""
 "Restrict PDF access to users with any of these capabilities. The "
 "Administrator Role always has full access."
-msgstr "限制具有上述任何功能的用户访问 PDF。管理员角色始终拥有完全访问权。"
+msgstr "将 PDF 访问限制为拥有其中任一权限的用户。管理员角色始终拥有完全访问权限。"
 
 #: src/Helper/Helper_Options_Fields.php:199
 msgid ""
 "Only logged in users with any selected capability can view generated PDFs "
 "they don't have ownership of. Ownership refers to an end user who completed "
 "the original Gravity Form entry."
-msgstr "只有具有任何选定功能的登录用户才能查看生成的、不属于自己的 PDF。所有权指的是完成原始重力表单输入的最终用户。"
+msgstr "只有拥有任一所选权限的已登录用户才能查看不属于自己的已生成 PDF。所有权指完成原始 Gravity Forms 条目的最终用户。"
 
 #: src/Helper/Helper_Options_Fields.php:227
 msgid ""
@@ -1452,8 +1462,8 @@ msgid ""
 "digitize and automate your existing documents, %2$suse our Bespoke PDF "
 "service%4$s. Developers can also %3$sbuild their own templates%4$s."
 msgstr ""
-"模板可以控制 PDF 的整体外观和感觉，还可以从在线商店%4$s%1$s购买其他模板。如果您想将现有文档数字化和自动化，%2$s请使用我们的定制 "
-"PDF 服务%4$s。开发人员也可以 %3$s 制作自己的模板%4$s。"
+"模板可以控制 PDF 的整体外观和感觉，还可以%1$s从在线商店购买其他模板%4$s。如果您想将现有文档数字化和自动化，%2$s请使用我们的定制 "
+"PDF 服务%4$s。开发人员也可以%3$s制作自己的模板%4$s。"
 
 #: src/Helper/Helper_Options_Fields.php:269
 #: src/Helper/Helper_PDF_List_Table.php:99
@@ -1485,7 +1495,7 @@ msgid ""
 "Set the filename for the generated PDF (excluding the .pdf extension). "
 "Mergetags are supported, and invalid characters %s are automatically "
 "converted to an underscore."
-msgstr "设置生成 PDF 的文件名（不包括 .pdf 扩展名）。支持合并标记，无效字符 %s 会自动转换为下划线。"
+msgstr "设置生成 PDF 的文件名（不包括 .pdf 扩展名）。支持合并标签，无效字符 %s 会自动转换为下划线。"
 
 #: src/Helper/Helper_Options_Fields.php:287
 msgid "Conditional Logic"
@@ -1512,15 +1522,15 @@ msgstr "设置生成PDF时使用的纸张尺寸。"
 
 #: src/Helper/Helper_Options_Fields.php:334
 msgid "Paper Orientation"
-msgstr "运单纸方向"
+msgstr "纸张方向"
 
 #: src/Helper/Helper_Options_Fields.php:337
 msgid "Portrait"
-msgstr "肖像"
+msgstr "纵向"
 
 #: src/Helper/Helper_Options_Fields.php:338
 msgid "Landscape"
-msgstr "景观"
+msgstr "横向"
 
 #: src/Helper/Helper_Options_Fields.php:345
 msgid "Font"
@@ -1580,7 +1590,7 @@ msgstr "密码"
 msgid ""
 "Password protect the PDF, or leave blank to disable. Mergetags are "
 "supported."
-msgstr "密码保护 PDF，或留空表示禁用。支持合并标记。"
+msgstr "对 PDF 进行密码保护，或留空以禁用。支持合并标签。"
 
 #: src/Helper/Helper_Options_Fields.php:435
 msgid "Privileges"
@@ -1626,7 +1636,7 @@ msgstr ""
 msgid ""
 "When enabled, the original entry owner will NOT be able to view the PDFs. "
 "This setting is overridden %1$swhen using signed PDF urls%2$s."
-msgstr "启用后，原始条目的所有者将无法查看 PDF。使用已签名的 PDF 网址%2$s时，此设置会被覆盖%1$s。"
+msgstr "启用后，原始条目的所有者将无法查看 PDF。%1$s使用已签名的 PDF 网址时%2$s，此设置会被覆盖。"
 
 #: src/Helper/Helper_Options_Fields.php:521
 msgid "Enable Advanced Templating"
@@ -1640,7 +1650,7 @@ msgstr "一种传统设置，可将模板视为 PHP，直接访问 PDF 引擎。
 
 #: src/Helper/Helper_Options_Fields.php:554
 msgid "Master Password"
-msgstr "库管理密码"
+msgstr "主密码"
 
 #: src/Helper/Helper_Options_Fields.php:556
 msgid ""
@@ -1681,7 +1691,7 @@ msgstr "显示分段说明"
 
 #: src/Helper/Helper_Options_Fields.php:634
 msgid "Display the Section Break field description in the PDF."
-msgstr "显示 PDF 中的分段字段说明。"
+msgstr "在 PDF 中显示分段字段说明。"
 
 #: src/Helper/Helper_Options_Fields.php:652
 msgid "Enable Conditional Logic"
@@ -1710,7 +1720,7 @@ msgstr "页眉"
 msgid ""
 "The header is included at the top of each page. For simple columns %1$stry "
 "this HTML table snippet%2$s."
-msgstr "页眉包含在每个页面的顶部。对于简单的列%1$s，请尝试此 HTML 表格片段%2$s。"
+msgstr "页眉包含在每个页面的顶部。对于简单的列，%1$s请尝试此 HTML 表格片段%2$s。"
 
 #: src/Helper/Helper_Options_Fields.php:712
 msgid "First Page Header"
@@ -1736,7 +1746,7 @@ msgid ""
 "columns %1$stry this HTML table snippet%2$s. Use the special "
 "%3$s{PAGENO}%4$s and %3$s{nbpg}%4$s tags to display page numbering. "
 msgstr ""
-"页脚位于每个页面的底部。对于简单的文本页脚，可使用编辑器中的左对齐、居中对齐和右对齐按钮。对于简单的列%1$s，请尝试此 HTML "
+"页脚位于每个页面的底部。对于简单的文本页脚，可使用编辑器中的左对齐、居中对齐和右对齐按钮。对于简单的列，%1$s请尝试此 HTML "
 "表格片段%2$s。使用特殊的 %3$s{PAGENO}%4$s 和 %3$s{nbpg}%4$s 标签显示页码。"
 
 #: src/Helper/Helper_Options_Fields.php:755
@@ -1770,14 +1780,14 @@ msgid ""
 "optimization tool before upload."
 msgstr "所有页面都包含背景图片。为获得最佳效果，请使用与纸张尺寸相同的图片，并在上传前通过图片优化工具进行优化。"
 
-#: src/Helper/Helper_PDF.php:408
+#: src/Helper/Helper_PDF.php:409
 #, php-format
 msgid ""
 "The PDF Template %1$s requires Gravity PDF version %2$s. Upgrade to the "
 "latest version."
 msgstr "PDF 模板 %1$s 需要 Gravity PDF 版本 %2$s。请升级到最新版本。"
 
-#: src/Helper/Helper_PDF.php:967
+#: src/Helper/Helper_PDF.php:972
 msgid ""
 "This method has been removed because mPDF no longer supports setting the "
 "image DPI after the class is initialised."
@@ -1785,7 +1795,7 @@ msgstr "删除该方法是因为 mPDF 不再支持在类初始化后设置图像
 
 #: src/Helper/Helper_PDF_List_Table.php:100
 msgid "Shortcode"
-msgstr "短代码"
+msgstr "简码"
 
 #: src/Helper/Helper_PDF_List_Table.php:139
 msgid "PDF List"
@@ -1807,15 +1817,15 @@ msgstr "将 %s PDF 简码复制到剪贴板"
 
 #: src/Helper/Helper_PDF_List_Table.php:304
 msgid "Copied"
-msgstr "复制"
+msgstr "已复制"
 
 #: src/Helper/Helper_PDF_List_Table.php:308
 msgid "Shortcode copied!"
-msgstr "复制短代码！"
+msgstr "简码已复制！"
 
 #: src/Helper/Helper_PDF_List_Table.php:312
 msgid "Copy Shortcode"
-msgstr "复制短代码"
+msgstr "复制简码"
 
 #: src/Helper/Helper_PDF_List_Table.php:365
 msgid "Edit this PDF"
@@ -1831,7 +1841,7 @@ msgstr "复制此 PDF"
 
 #: src/Helper/Helper_PDF_List_Table.php:366
 msgid "Duplicate"
-msgstr "重复"
+msgstr "复制"
 
 #: src/Helper/Helper_PDF_List_Table.php:367
 msgid "Delete this PDF"
@@ -1849,7 +1859,7 @@ msgstr "此表单没有任何 PDF 文件。让我们%1$s创建一个%2$s。"
 
 #: src/Helper/Helper_Templates.php:240
 msgid "Requires Gravity PDF"
-msgstr "需要重力 PDF"
+msgstr "需要 Gravity PDF"
 
 #: src/Helper/Helper_Templates.php:302
 #: src/Helper/Helper_Templates.php:365
@@ -1887,7 +1897,7 @@ msgstr "%1$s查看版本%2$s详细信息%3$s。"
 #. translators: 1: Opening <a> tag, 2: Version number, 3: Closing </a> tag, 4: Opening <a> tag, 5: Closing </a> tag
 #, php-format
 msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
-msgstr "%1$s查看版本%2$s详细信息%3$s 或%4$s更新现在%5$s。"
+msgstr "%1$s查看版本 %2$s 的详细信息%3$s或%4$s立即更新%5$s。"
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:366
 msgid "Update now."
@@ -1935,62 +1945,66 @@ msgstr "PDF 复制成功。"
 
 #: src/Model/Model_Mergetags.php:387
 msgid "Signed (+1 week)"
-msgstr "已签署（+1 周）"
+msgstr "已签名（+1 周）"
 
 #: src/Model/Model_Mergetags.php:396
 msgid "Signed (+1 month)"
-msgstr "已签署 (+1 个月)"
+msgstr "已签名（+1 个月）"
 
 #: src/Model/Model_Mergetags.php:405
 msgid "Signed (+1 year)"
-msgstr "已签署（+1 年）"
+msgstr "已签名（+1 年）"
 
 #: src/Model/Model_Mergetags.php:416
 msgid "PDF URLs"
 msgstr "PDF URL"
 
-#: src/Model/Model_PDF.php:402
+#: src/Model/Model_PDF.php:424
 msgid "The PDF configuration is not currently active."
 msgstr "PDF 配置当前未激活。"
 
-#: src/Model/Model_PDF.php:424
+#: src/Model/Model_PDF.php:444
+msgid "The entry is not currently active."
+msgstr "该条目当前未激活。"
+
+#: src/Model/Model_PDF.php:465
 msgid "PDF conditional logic requirements have not been met."
 msgstr "PDF 条件逻辑要求未得到满足。"
 
-#: src/Model/Model_PDF.php:509
+#: src/Model/Model_PDF.php:550
 msgid "Your PDF is no longer accessible."
 msgstr "您的 PDF 已无法访问。"
 
-#: src/Model/Model_PDF.php:627
-#: src/Model/Model_PDF.php:653
+#: src/Model/Model_PDF.php:668
+#: src/Model/Model_PDF.php:694
 msgid "You do not have access to view this PDF."
 msgstr "您没有权限查看此 PDF 文件。"
 
-#: src/Model/Model_PDF.php:1043
+#: src/Model/Model_PDF.php:1084
 msgid "PDFs"
 msgstr "PDF 文件"
 
-#: src/Model/Model_PDF.php:1153
+#: src/Model/Model_PDF.php:1194
 #. translators: %s: PDF name linked to its settings
 #, php-format
 msgid "The PDF %s could not be generated and was not attached to this notification."
 msgstr "无法生成 PDF %s，因此未将其附加到此通知。"
 
-#: src/Model/Model_PDF.php:1160
+#: src/Model/Model_PDF.php:1201
 #. translators: 1: Notification name, 2: Notification ID
 #, php-format
 msgid "%1$s (ID: %2$s)"
 msgstr "%1$s（ID：%2$s）"
 
-#: src/Model/Model_PDF.php:1221
+#: src/Model/Model_PDF.php:1262
 msgid "The PDF could not be saved."
 msgstr "无法保存 PDF。"
 
-#: src/Model/Model_PDF.php:2362
+#: src/Model/Model_PDF.php:2403
 msgid "Could not find PDF configuration requested"
 msgstr "无法找到所需的 PDF 配置"
 
-#: src/Model/Model_PDF.php:2697
+#: src/Model/Model_PDF.php:2738
 #, php-format
 msgid "Page %d"
 msgstr "第%d页"
@@ -2021,7 +2035,7 @@ msgstr "Access Pass 许可证密钥已停用。"
 
 #: src/Model/Model_System_Report.php:156
 msgid "Gravity PDF Environment"
-msgstr "重力 PDF 环境"
+msgstr "Gravity PDF 环境"
 
 #: src/Model/Model_System_Report.php:164
 msgid "PHP"
@@ -2073,7 +2087,7 @@ msgstr "临时文件夹权限"
 
 #: src/Model/Model_System_Report.php:303
 msgid "Temporary Folder protected"
-msgstr "受保护的临时文件夹"
+msgstr "临时文件夹已受保护"
 
 #: src/Model/Model_System_Report.php:310
 msgid "mPDF Temporary location"
@@ -2088,15 +2102,15 @@ msgstr "过时的模板"
 msgid ""
 "In order to get updates direct from GravityPDF.com %1$syou need to perform "
 "a one-time download of the plugin%2$s."
-msgstr "要直接从 GravityPDF.com %1$s获取更新，您需要一次性下载插件%2$s。"
+msgstr "要直接从 GravityPDF.com 获取更新，%1$s您需要一次性下载插件%2$s。"
 
 #: src/Model/Model_System_Report.php:340
 msgid "Canonical Release"
-msgstr "规范发布"
+msgstr "官方版本"
 
 #: src/Model/Model_System_Report.php:347
 msgid "PDF Entry List Action"
-msgstr "PDF 输入列表操作"
+msgstr "PDF 条目列表操作"
 
 #: src/Model/Model_System_Report.php:356
 #: src/Model/Model_System_Report.php:363
@@ -2115,7 +2129,7 @@ msgstr "分钟"
 msgid "The report sections are keyed by name rather than by position."
 msgstr "报告部分是按名称键控而非按位置。"
 
-#: src/Model/Model_System_Report.php:575
+#: src/Model/Model_System_Report.php:566
 msgid "Folder permissions"
 msgstr "文件夹权限"
 
@@ -2127,23 +2141,23 @@ msgstr "此服务器已禁用模板的上传和删除。"
 msgid "Only a network administrator can upload or delete templates."
 msgstr "只有网络管理员才能上传或删除模板。"
 
-#: src/Model/Model_Templates.php:480
+#: src/Model/Model_Templates.php:482
 msgid "No valid PDF template found in Zip archive."
 msgstr "压缩包中未发现有效的 PDF 模板。"
 
-#: src/Model/Model_Templates.php:506
+#: src/Model/Model_Templates.php:508
 #, php-format
 msgid ""
 "The filename %s contains invalid characters. Only alphanumeric, hyphen, and "
 "underscore allowed."
 msgstr "文件名 %s 包含无效字符。只允许字母数字、连字符和下划线。"
 
-#: src/Model/Model_Templates.php:520
+#: src/Model/Model_Templates.php:522
 #, php-format
 msgid "The PHP file %s is not a valid PDF Template."
 msgstr "PHP 文件 %s 不是有效的 PDF 模板。"
 
-#: src/Model/Model_Templates.php:527
+#: src/Model/Model_Templates.php:529
 #. translators: %s: filename
 #, php-format
 msgid ""
@@ -2151,14 +2165,14 @@ msgid ""
 "Install and activate the plugin, then try again."
 msgstr "PDF 模板 %s 需要 Gravity PDF Developer Toolkit 插件。请安装并激活该插件，然后重试。"
 
-#: src/Model/Model_Uninstall.php:196
+#: src/Model/Model_Uninstall.php:204
 #, php-format
 msgid ""
 "There was a problem removing the Gravity Form \"%s\" PDF configuration. Try "
 "delete manually."
-msgstr "移除重力表单\"%s\"时出现问题。PDF 配置。请尝试手动删除。"
+msgstr "移除 Gravity Forms 表单“%s”的 PDF 配置时出现问题。请尝试手动删除。"
 
-#: src/Model/Model_Uninstall.php:231
+#: src/Model/Model_Uninstall.php:239
 #, php-format
 msgid "There was a problem removing the %s directory. Clean up manually via (S)FTP."
 msgstr "删除 %s 目录时出现问题。通过 (S)FTP 手动清理。"
@@ -2217,7 +2231,7 @@ msgstr "强调色"
 msgid ""
 "The accent color is used for the page and section titles, as well as the "
 "border."
-msgstr "重点色用于页面和章节标题以及边框。"
+msgstr "强调色用于页面和章节标题以及边框。"
 
 #: src/templates/config/focus-gravity.php:83
 msgid "Secondary Color"
@@ -2225,7 +2239,7 @@ msgstr "次要颜色"
 
 #: src/templates/config/focus-gravity.php:85
 msgid "The secondary color is used with the field labels and for alternate rows."
-msgstr "辅助颜色用于字段标签和备用行。"
+msgstr "次要颜色用于字段标签和交替行。"
 
 #: src/templates/config/focus-gravity.php:93
 msgid "Combine the field label and value or have a distinct label/value."
@@ -2261,7 +2275,7 @@ msgstr "关闭通知"
 
 #: src/View/html/Actions/core_font.php:21
 msgid "Gravity PDF needs to download the Core PDF fonts."
-msgstr "Gravity PDF 需要下载 Core PDF 字体。"
+msgstr "Gravity PDF 需要下载核心 PDF 字体。"
 
 #: src/View/html/Actions/core_font.php:25
 msgid ""
@@ -2274,7 +2288,7 @@ msgid "This site uses deprecated Gravity PDF functionality:"
 msgstr "此站点使用了已弃用的 Gravity PDF 功能："
 
 #: src/View/html/Actions/deprecated_features.php:32
-#: src/View/View_System_Report.php:476
+#: src/View/View_System_Report.php:491
 msgid "Learn how to upgrade"
 msgstr "了解如何升级"
 
@@ -2333,7 +2347,7 @@ msgstr "此条目暂无 PDF 文件。"
 
 #: src/View/html/Settings/help.php:27
 msgid "Get help with Gravity PDF"
-msgstr "获得重力 PDF 方面的帮助"
+msgstr "获取 Gravity PDF 帮助"
 
 #: src/View/html/Settings/help.php:29
 msgid ""
@@ -2375,7 +2389,7 @@ msgstr "由于未满足条件逻辑要求，PDF 链接未显示。"
 #: src/View/html/Shortcodes/no_entry_id.php:21
 #: src/View/html/Shortcodes/pdf_not_active.php:21
 msgid "(Admin Only Message)"
-msgstr "(仅限管理员留言）"
+msgstr "（仅限管理员的消息）"
 
 #: src/View/html/Shortcodes/invalid_pdf_config.php:20
 msgid "Could not get Gravity PDF configuration using the PDF and Entry IDs passed."
@@ -2388,8 +2402,8 @@ msgid ""
 "\"lid\" as the query string name – or by passing an ID directly to the "
 "shortcode."
 msgstr ""
-"没有向 Gravity PDF 传递 Gravity 表单条目 ID。请确保通过确认 url 查询字符串传递条目 ID（使用 \"entry \"或 "
-"\"lid \"作为查询字符串名称），或直接将 ID 传递给简码。"
+"没有向 Gravity PDF 传递 Gravity Forms 条目 ID。请确保通过确认 URL 查询字符串传递条目 "
+"ID（使用“entry”或“lid”作为查询字符串名称），或直接将 ID 传递给简码。"
 
 #: src/View/html/Shortcodes/pdf_not_active.php:20
 msgid "PDF link not displayed because PDF is inactive."
@@ -2448,138 +2462,145 @@ msgstr "PDF 下载链接"
 msgid ""
 "Include the [gravitypdf] shortcode in the form's Confirmation or "
 "Notification settings to display a PDF download link. %1$sGet more info%2$s."
-msgstr "在表单的确认或通知设置中包含 [gravitypdf] 简码，以显示 PDF 下载链接。%1$s获取更多信息%2$s."
+msgstr "在表单的确认或通知设置中包含 [gravitypdf] 简码，以显示 PDF 下载链接。%1$s获取更多信息%2$s。"
 
-#: src/View/View_System_Report.php:78
+#: src/View/View_System_Report.php:85
 msgid "Unlimited"
 msgstr "无限"
 
-#: src/View/View_System_Report.php:85
+#: src/View/View_System_Report.php:92
 #, php-format
 msgid ""
 "We strongly recommend you have at least 128MB of available WP Memory (RAM) "
 "assigned to your website. %1$sFind out how to increase this limit%2$s."
-msgstr "我们强烈建议您为网站分配至少 128MB 的可用 WP 内存 (RAM)。%1$s了解如何提高此限制%2$s。"
+msgstr "我们强烈建议您为网站分配至少 128MB 的可用 WP 内存（RAM）。%1$s了解如何提高此限制%2$s。"
 
-#: src/View/View_System_Report.php:98
+#: src/View/View_System_Report.php:105
 #, php-format
 msgid ""
 "We detected the PHP runtime configuration setting %1$sallow_url_fopen%2$s "
 "is disabled."
 msgstr "我们检测到 PHP 运行时配置设置 %1$sallow_url_fopen%2$s 已被禁用。"
 
-#: src/View/View_System_Report.php:99
+#: src/View/View_System_Report.php:106
 msgid ""
 "You may notice image display issues in your PDFs. Contact your web hosting "
 "provider for assistance enabling this feature."
 msgstr "您可能会在 PDF 文件中发现图像显示问题。请联系您的网络托管服务提供商，以获取启用此功能的帮助。"
 
-#: src/View/View_System_Report.php:112
+#: src/View/View_System_Report.php:124
+#, php-format
+msgid ""
+"We couldn't check whether the PDFs saved in Gravity PDF's %1$stmp%2$s "
+"directory can be publicly accessed."
+msgstr "我们无法检查保存在 Gravity PDF 的 %1$stmp%2$s 目录中的 PDF 是否可以被公开访问。"
+
+#: src/View/View_System_Report.php:126
 #, php-format
 msgid ""
 "We've detected the PDFs saved in Gravity PDF's %1$stmp%2$s directory can be "
 "publicly accessed."
 msgstr "我们检测到保存在 Gravity PDF 的 %1$stmp%2$s 目录中的 PDF 可以被公开访问。"
 
-#: src/View/View_System_Report.php:113
+#: src/View/View_System_Report.php:129
 #, php-format
 msgid ""
 "We recommend you use our %1$sgfpdf_tmp_location%2$s filter to %3$smove the "
 "folder outside your public website directory%4$s."
-msgstr "我们建议您使用我们的 %1$sgfpdf_tmp_location%2$s 过滤器 %3$s 将文件夹移到公共网站目录之外%4$s。"
+msgstr "我们建议您使用我们的 %1$sgfpdf_tmp_location%2$s 过滤器%3$s将文件夹移到公共网站目录之外%4$s。"
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Writable"
 msgstr "可写"
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Not writable"
 msgstr "不可写"
 
-#: src/View/View_System_Report.php:145
+#: src/View/View_System_Report.php:160
 #, php-format
 msgid "%1$s version %2$s is out of date. The core version is %3$s"
 msgstr "%1$s版本%2$s已过期。核心版本是%3$s"
 
-#: src/View/View_System_Report.php:163
+#: src/View/View_System_Report.php:178
 msgid "Learn how to update"
 msgstr "了解如何更新它"
 
-#: src/View/View_System_Report.php:254
+#: src/View/View_System_Report.php:269
 #. translators: %1$s: The template file name
 #, php-format
 msgid "%1$s (not configured on a form)"
 msgstr "%1$s（未在表单中配置）"
 
-#: src/View/View_System_Report.php:257
+#: src/View/View_System_Report.php:272
 #. translators: 1: The template file name, 2: Comma separated list of form IDs
 #, php-format
 msgid "%1$s (form ID %2$s)"
 msgid_plural "%1$s (form IDs %2$s)"
 msgstr[0] "%1$s（表单 ID %2$s）"
 
-#: src/View/View_System_Report.php:283
+#: src/View/View_System_Report.php:298
 #. translators: %s: Comma separated list of form IDs
 #, php-format
 msgid "In use on form ID %s"
-msgstr "正在使用表单 ID %s"
+msgstr "已在表单 ID %s 中使用"
 
-#: src/View/View_System_Report.php:325
+#: src/View/View_System_Report.php:340
 #. translators: 1: Filter name, 2: Number of callbacks attached to it
 #, php-format
 msgid "%1$s has %2$d listener"
 msgid_plural "%1$s has %2$d listeners"
 msgstr[0] "%1$s 有 %2$d 个监听器"
 
-#: src/View/View_System_Report.php:402
+#: src/View/View_System_Report.php:417
 msgid "Unsupported"
 msgstr "不支持"
 
-#: src/View/View_System_Report.php:403
+#: src/View/View_System_Report.php:418
 msgid ""
 "These features have been removed and any Gravity PDF document that relied "
 "on them will stop working."
 msgstr "这些功能已被移除，任何依赖它们的 Gravity PDF 文档将停止工作。"
 
-#: src/View/View_System_Report.php:407
+#: src/View/View_System_Report.php:422
 msgid "Deprecated"
 msgstr "已弃用"
 
-#: src/View/View_System_Report.php:408
+#: src/View/View_System_Report.php:423
 msgid ""
 "Legacy functionality that will be removed in an upcoming release. It's "
 "important to fix each item to keep your PDFs working correctly."
 msgstr "将在即将发布的版本中移除的旧版功能。修复每个项目对于保持您的 PDF 正常工作非常重要。"
 
-#: src/View/View_System_Report.php:428
+#: src/View/View_System_Report.php:443
 msgid "Your PDFs are ready for the next Gravity PDF release"
 msgstr "您的 PDF 已为下一版本的 Gravity PDF 准备就绪"
 
-#: src/View/View_System_Report.php:434
+#: src/View/View_System_Report.php:449
 msgid ""
 "Nothing on this site uses Gravity PDF functionality that is scheduled for "
 "removal."
 msgstr "此站点没有使用任何计划移除的 Gravity PDF 功能。"
 
-#: src/View/View_System_Report.php:444
+#: src/View/View_System_Report.php:459
 msgid "Your site uses Gravity PDF functionality that is scheduled for removal"
 msgstr "您的站点使用了计划移除的 Gravity PDF 功能"
 
-#: src/View/View_System_Report.php:462
+#: src/View/View_System_Report.php:477
 msgid "View the Gravity Forms system report"
 msgstr "查看 Gravity Forms 系统报告"
 
-#: src/View/View_System_Report.php:513
+#: src/View/View_System_Report.php:528
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s functionality"
 msgstr "%s 功能"
 
-#: src/View/View_System_Report.php:514
+#: src/View/View_System_Report.php:529
 msgid "None detected"
 msgstr "未检测到"
 
-#: src/View/View_System_Report.php:522
+#: src/View/View_System_Report.php:537
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s Features"

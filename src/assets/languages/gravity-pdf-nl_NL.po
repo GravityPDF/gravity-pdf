@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-25T22:30:02+00:00\n"
-"PO-Revision-Date: 2026-10-25T22:31:47+00:00\n"
+"POT-Creation-Date: 2026-12-02T23:15:35+00:00\n"
+"PO-Revision-Date: 2026-12-02T23:15:43+00:00\n"
 "X-Generator: Poedit 3.5\n"
 "X-Domain: gravity-pdf\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -25,10 +25,10 @@ msgstr ""
 
 #: pdf.php:3
 #: src/Helper/Helper_Data.php:147
-#: src/Model/Model_PDF.php:1006
+#: src/Model/Model_PDF.php:1047
 #: src/Statics/Notes.php:66
-#: src/View/View_System_Report.php:431
-#: src/View/View_System_Report.php:531
+#: src/View/View_System_Report.php:446
+#: src/View/View_System_Report.php:546
 #. Plugin Name of the plugin
 msgid "Gravity PDF"
 msgstr "Gravity PDF"
@@ -68,21 +68,21 @@ msgstr ""
 #: api.php:511
 #: api.php:786
 msgid "Make sure to pass in a valid Gravity Forms Entry ID"
-msgstr "Zorg ervoor dat je een geldige Gravity Forms Entry ID opgeeft"
+msgstr "Zorg ervoor dat je een geldige Gravity Forms-inzending-ID opgeeft"
 
 #: api.php:380
 #: api.php:518
 #: api.php:791
 msgid "Could not located the PDF Settings. Ensure you pass in a valid PDF ID."
 msgstr ""
-"De PDF-instellingen konden niet worden gevonden. Zorg ervoor dat u een "
+"De PDF-instellingen konden niet worden gevonden. Zorg ervoor dat je een "
 "geldige PDF-ID opgeeft."
 
 #: api.php:447
 #, php-format
 msgid "The option key %s already exists. Use GPDFAPI::update_plugin_option instead"
 msgstr ""
-"De optie sleutel %s bestaat al. Gebruik in plaats daarvan "
+"De optiesleutel %s bestaat al. Gebruik in plaats daarvan "
 "GPDFAPI::update_plugin_option"
 
 #: api.php:671
@@ -133,7 +133,7 @@ msgid ""
 "You are running an %1$soutdated version of PHP%2$s. Contact your web "
 "hosting provider to update. %3$sGet more information%4$s."
 msgstr ""
-"U gebruikt een %1$sverouderde versie van PHP%2$s. Neem contact op met uw "
+"Je gebruikt een %1$sverouderde versie van PHP%2$s. Neem contact op met je "
 "webhostingprovider voor een update. %3$sMeer informatie%4$s."
 
 #: pdf.php:281
@@ -147,7 +147,7 @@ msgid ""
 "The PHP extension %3$s could not be detected. Contact your web hosting "
 "provider to fix. %1$sGet more information%2$s."
 msgstr ""
-"De PHP-extensie %3$s kon niet worden gedetecteerd. Neem contact op met uw "
+"De PHP-extensie %3$s kon niet worden gedetecteerd. Neem contact op met je "
 "webhostingprovider om dit op te lossen. %1$sMeer informatie%2$s."
 
 #: pdf.php:402
@@ -158,14 +158,14 @@ msgid ""
 "these methods to increase your memory limit%3$s, otherwise contact your web "
 "hosting provider to fix."
 msgstr ""
-"U hebt 128 MB WP-geheugen (RAM) nodig, maar we hebben slechts %1$s "
-"beschikbaar gevonden. %2$sProbeer deze methoden om uw geheugenlimiet te "
-"verhogen%3$s, neem anders contact op met uw webhostingprovider om dit op te "
+"Je hebt 128 MB WP-geheugen (RAM) nodig, maar we hebben slechts %1$s "
+"beschikbaar gevonden. %2$sProbeer deze methoden om je geheugenlimiet te "
+"verhogen%3$s, neem anders contact op met je webhostingprovider om dit op te "
 "lossen."
 
 #: pdf.php:487
 msgid "Gravity PDF Installation Problem"
-msgstr "Installatieprobleem met zwaartekracht-PDF"
+msgstr "Installatieprobleem met Gravity PDF"
 
 #: pdf.php:489
 msgid ""
@@ -191,12 +191,12 @@ msgid ""
 "GravityPDF.com %1$syou need to perform a one-time download of the "
 "plugin%2$s."
 msgstr ""
-"De Gravity PDF plugin heeft een nieuw thuis! Om updates direct van "
-"GravityPDF.com te krijgen %1$smoet je de plugin eenmalig downloaden%2$s."
+"De Gravity PDF-plugin heeft een nieuw thuis! Om updates direct van "
+"GravityPDF.com te krijgen, %1$smoet je de plugin eenmalig downloaden%2$s."
 
 #: src/bootstrap.php:311
 msgid "View Gravity PDF Settings"
-msgstr "Zwaartekracht PDF-instellingen weergeven"
+msgstr "Gravity PDF-instellingen bekijken"
 
 #: src/bootstrap.php:311
 #: src/View/View_Settings.php:176
@@ -205,7 +205,7 @@ msgstr "Instellingen"
 
 #: src/bootstrap.php:331
 msgid "View Gravity PDF Documentation"
-msgstr "Bekijk PDF-documentatie over zwaartekracht"
+msgstr "Gravity PDF-documentatie bekijken"
 
 #: src/bootstrap.php:331
 #: src/Helper/Helper_Abstract_Addon.php:1138
@@ -224,7 +224,7 @@ msgstr "Ondersteuning"
 
 #: src/bootstrap.php:333
 msgid "View Gravity PDF Extensions Shop"
-msgstr "Bekijk zwaartekracht PDF-uitbreidingen Shop"
+msgstr "Gravity PDF-extensiewinkel bekijken"
 
 #: src/bootstrap.php:333
 #: src/View/View_Settings.php:210
@@ -233,12 +233,12 @@ msgstr "Extensies"
 
 #: src/bootstrap.php:334
 msgid "View Gravity PDF Template Shop"
-msgstr "Bekijk zwaartekracht PDF sjablonen winkel"
+msgstr "Gravity PDF-sjabloonwinkel bekijken"
 
 #: src/bootstrap.php:334
 #: src/Helper/Helper_Options_Fields.php:72
 msgid "Templates"
-msgstr "Templates"
+msgstr "Sjablonen"
 
 #: src/Controller/Controller_Actions.php:139
 #: src/Helper/Helper_Options_Fields.php:226
@@ -267,14 +267,14 @@ msgstr ""
 #: src/Controller/Controller_Custom_Fonts.php:126
 #: src/Controller/Controller_Custom_Fonts.php:155
 msgid "The font label used for the object"
-msgstr "Het lettertype dat wordt gebruikt voor het object"
+msgstr "Het lettertypelabel dat voor het object wordt gebruikt"
 
 #: src/Controller/Controller_Custom_Fonts.php:161
 msgid ""
 "The path to the `regular` font file. Pass empty value if it should be "
 "deleted"
 msgstr ""
-"Het pad naar het `gewone` lettertypebestand. Geef een lege waarde door als "
+"Het pad naar het `regular`-lettertypebestand. Geef een lege waarde door als "
 "het verwijderd moet worden"
 
 #: src/Controller/Controller_Custom_Fonts.php:167
@@ -301,7 +301,7 @@ msgstr ""
 
 #: src/Controller/Controller_Custom_Fonts.php:232
 msgid "The Regular font is required"
-msgstr "Het lettertype Regular is vereist"
+msgstr "Het lettertype Standaard (Regular) is vereist"
 
 #: src/Controller/Controller_Custom_Fonts.php:357
 msgid "Kashida needs to be a value between 0-100"
@@ -318,7 +318,7 @@ msgid ""
 "The font file could not be saved. Ask your web host to check the PHP upload "
 "settings"
 msgstr ""
-"Het lettertypebestand kon niet worden opgeslagen. Vraag uw "
+"Het lettertypebestand kon niet worden opgeslagen. Vraag je "
 "webhostingprovider om de PHP-uploadinstellingen te controleren"
 
 #: src/Controller/Controller_Custom_Fonts.php:585
@@ -335,16 +335,16 @@ msgstr "Kan %s niet vinden."
 msgid "PDF: %s"
 msgstr "PDF: %s"
 
-#: src/Controller/Controller_PDF.php:467
+#: src/Controller/Controller_PDF.php:491
 #: src/View/View_PDF.php:251
 msgid "There was a problem generating your PDF"
-msgstr "Er is een probleem opgetreden bij het genereren van uw PDF"
+msgstr "Er is een probleem opgetreden bij het genereren van je PDF"
 
 #: src/Controller/Controller_System_Report.php:100
 msgid "Deprecated Gravity PDF functionality"
 msgstr "Verouderde Gravity PDF-functionaliteit"
 
-#: src/Helper/Fields/Field_Consent.php:142
+#: src/Helper/Fields/Field_Consent.php:143
 msgid "Consent not given."
 msgstr "Toestemming niet gegeven."
 
@@ -357,9 +357,9 @@ msgstr "Subtotaal"
 msgid "Shipping (%s)"
 msgstr "Verzending (%s)"
 
-#: src/Helper/Fields/Field_Tos.php:101
+#: src/Helper/Fields/Field_Tos.php:106
 msgid "Not accepted"
-msgstr "Not accepted"
+msgstr "Niet geaccepteerd"
 
 #: src/Helper/Helper_Abstract_Addon.php:1020
 msgid "an unknown date"
@@ -382,11 +382,11 @@ msgstr "Bekijk plugin documentatie"
 #: src/Helper/Helper_Abstract_Options.php:432
 #: src/Helper/Helper_Abstract_Options.php:451
 msgid "You must pass in a valid form ID"
-msgstr "Je moet een geldig formulier-ID invoeren"
+msgstr "Je moet een geldig formulier-ID opgeven"
 
 #: src/Helper/Helper_Abstract_Options.php:493
 msgid "You must pass in a valid PDF ID"
-msgstr "U moet een geldig PDF-ID doorgeven"
+msgstr "Je moet een geldig PDF-ID doorgeven"
 
 #: src/Helper/Helper_Abstract_Options.php:891
 msgid "Common Sizes"
@@ -406,7 +406,7 @@ msgstr "Legal (8,5 x 14in)"
 
 #: src/Helper/Helper_Abstract_Options.php:895
 msgid "Ledger / Tabloid (11 x 17in)"
-msgstr "Grootboek / tabloid (11 x 17in)"
+msgstr "Ledger / Tabloid (11 x 17in)"
 
 #: src/Helper/Helper_Abstract_Options.php:896
 msgid "Executive (7 x 10in)"
@@ -420,7 +420,7 @@ msgstr "Aangepast papierformaat"
 
 #: src/Helper/Helper_Abstract_Options.php:900
 msgid "\"A\" Sizes"
-msgstr "\"A-maten"
+msgstr "\"A\"-maten"
 
 #: src/Helper/Helper_Abstract_Options.php:901
 msgid "A0 (841 x 1189mm)"
@@ -464,7 +464,7 @@ msgstr "A10 (26 x 37 mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:913
 msgid "\"B\" Sizes"
-msgstr "\"B-maten"
+msgstr "\"B\"-maten"
 
 #: src/Helper/Helper_Abstract_Options.php:914
 msgid "B0 (1414 x 1000mm)"
@@ -512,7 +512,7 @@ msgstr "B10 (44 x 31mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:927
 msgid "\"C\" Sizes"
-msgstr "\"C-maten"
+msgstr "\"C\"-maten"
 
 #: src/Helper/Helper_Abstract_Options.php:928
 msgid "C0 (1297 x 917mm)"
@@ -560,7 +560,7 @@ msgstr "C10 (40 x 28 mm)"
 
 #: src/Helper/Helper_Abstract_Options.php:941
 msgid "\"RA\" and \"SRA\" Sizes"
-msgstr "\"Maten \"RA\" en \"SRA"
+msgstr "\"RA\"- en \"SRA\"-maten"
 
 #: src/Helper/Helper_Abstract_Options.php:942
 msgid "RA0 (860 x 1220mm)"
@@ -608,7 +608,7 @@ msgstr "Unicode"
 
 #: src/Helper/Helper_Abstract_Options.php:981
 msgid "Indic"
-msgstr "Indicatie"
+msgstr "Indisch"
 
 #: src/Helper/Helper_Abstract_Options.php:986
 msgid "Arabic"
@@ -624,7 +624,7 @@ msgstr "Andere"
 
 #: src/Helper/Helper_Abstract_Options.php:1108
 msgid "Could not find Gravity PDF Font"
-msgstr "Zwaartekracht PDF-lettertype niet gevonden"
+msgstr "Gravity PDF-lettertype niet gevonden"
 
 #: src/Helper/Helper_Abstract_Options.php:1120
 #: src/Helper/Helper_PDF_List_Table.php:301
@@ -645,27 +645,27 @@ msgstr "Bewerken"
 
 #: src/Helper/Helper_Abstract_Options.php:1124
 msgid "Annotate"
-msgstr "Annoteer"
+msgstr "Annoteren"
 
 #: src/Helper/Helper_Abstract_Options.php:1125
 msgid "Fill Forms"
-msgstr "Formulieren vullen"
+msgstr "Formulieren invullen"
 
 #: src/Helper/Helper_Abstract_Options.php:1126
 msgid "Extract"
-msgstr "Uitpakken"
+msgstr "Extraheren"
 
 #: src/Helper/Helper_Abstract_Options.php:1127
 msgid "Assemble"
-msgstr "Zet  in elkaar"
+msgstr "Samenstellen"
 
-#: src/Helper/Helper_Abstract_Options.php:1243
+#: src/Helper/Helper_Abstract_Options.php:1244
 msgid "Settings updated."
 msgstr "Instellingen bijgewerkt."
 
-#: src/Helper/Helper_Abstract_Options.php:1397
-#: src/Helper/Helper_Abstract_Options.php:1405
-#: src/Helper/Helper_Abstract_Options.php:1413
+#: src/Helper/Helper_Abstract_Options.php:1398
+#: src/Helper/Helper_Abstract_Options.php:1406
+#: src/Helper/Helper_Abstract_Options.php:1414
 msgid ""
 "PDF Settings could not be saved. Please enter all required information "
 "below."
@@ -673,49 +673,49 @@ msgstr ""
 "PDF-instellingen konden niet worden opgeslagen. Voer hieronder alle "
 "vereiste informatie in."
 
-#: src/Helper/Helper_Abstract_Options.php:1780
+#: src/Helper/Helper_Abstract_Options.php:1781
 msgid "License key set by the site administrator."
 msgstr "Licentiesleutel ingesteld door de sitebeheerder."
 
-#: src/Helper/Helper_Abstract_Options.php:1781
+#: src/Helper/Helper_Abstract_Options.php:1782
 msgid "Learn more."
 msgstr "Meer informatie."
 
-#: src/Helper/Helper_Abstract_Options.php:1801
+#: src/Helper/Helper_Abstract_Options.php:1802
 #, php-format
 msgid "%s license key"
 msgstr "%s licentiesleutel"
 
-#: src/Helper/Helper_Abstract_Options.php:1819
+#: src/Helper/Helper_Abstract_Options.php:1820
 msgid "Deactivate License"
 msgstr "Deactiveer licentie"
 
-#: src/Helper/Helper_Abstract_Options.php:2184
 #: src/Helper/Helper_Abstract_Options.php:2185
-msgid "Select Media"
-msgstr "Selecteer afbeeldingen"
-
 #: src/Helper/Helper_Abstract_Options.php:2186
+msgid "Select Media"
+msgstr "Media selecteren"
+
+#: src/Helper/Helper_Abstract_Options.php:2187
 msgid "Upload File"
 msgstr "Bestand uploaden"
 
-#: src/Helper/Helper_Abstract_Options.php:2426
+#: src/Helper/Helper_Abstract_Options.php:2427
 msgid "Width"
 msgstr "Breedte"
 
-#: src/Helper/Helper_Abstract_Options.php:2438
+#: src/Helper/Helper_Abstract_Options.php:2439
 msgid "Height"
 msgstr "Hoogte"
 
-#: src/Helper/Helper_Abstract_Options.php:2455
+#: src/Helper/Helper_Abstract_Options.php:2456
 msgid "mm"
 msgstr "mm"
 
-#: src/Helper/Helper_Abstract_Options.php:2456
+#: src/Helper/Helper_Abstract_Options.php:2457
 msgid "inches"
 msgstr "inches"
 
-#: src/Helper/Helper_Abstract_Options.php:2524
+#: src/Helper/Helper_Abstract_Options.php:2525
 #, php-format
 msgid "The callback used for the %s setting is missing."
 msgstr "De callback gebruikt voor de %s instelling ontbreekt."
@@ -728,7 +728,7 @@ msgstr "%s is een ongeldige bestandsnaam"
 #: src/Helper/Helper_Abstract_View.php:133
 #, php-format
 msgid "Cannot find file %s"
-msgstr "Kan bestand niet vinden %s"
+msgstr "Kan bestand %s niet vinden"
 
 #: src/Helper/Helper_Data.php:146
 #: src/Model/Model_Mergetags.php:132
@@ -738,7 +738,7 @@ msgstr "PDF"
 #: src/Helper/Helper_Data.php:181
 #: src/Helper/Helper_Data.php:182
 msgid "Your support license key has been activated for this domain."
-msgstr "Uw supportlicentiesleutel is geactiveerd voor dit domein."
+msgstr "Je supportlicentiesleutel is geactiveerd voor dit domein."
 
 #: src/Helper/Helper_Data.php:183
 #, php-format
@@ -746,7 +746,7 @@ msgid ""
 "This license key expired on %%s. %1$sPlease renew your license to continue "
 "receiving updates and support%2$s."
 msgstr ""
-"Deze licentiesleutel is verlopen op %%s. %1$sVerleng uw licentie om updates "
+"Deze licentiesleutel is verlopen op %%s. %1$sVerleng je licentie om updates "
 "en ondersteuning te blijven ontvangen%2$s."
 
 #: src/Helper/Helper_Data.php:184
@@ -781,8 +781,8 @@ msgid ""
 "occurs if the site was removed from your account. Please resave the "
 "settings to activate the license for this website."
 msgstr ""
-"Uw licentiesleutel is geldig, maar is op geen enkele website geactiveerd. "
-"Dit gebeurt meestal als de site uit uw account is verwijderd. Sla de "
+"Je licentiesleutel is geldig, maar is op geen enkele website geactiveerd. "
+"Dit gebeurt meestal als de site uit je account is verwijderd. Sla de "
 "instellingen opnieuw op om de licentie voor deze website te activeren."
 
 #: src/Helper/Helper_Data.php:189
@@ -792,7 +792,7 @@ msgid ""
 "activate the license for this website."
 msgstr ""
 "Je licentiesleutel is geldig, maar komt niet overeen met je huidige domein. "
-"Dit gebeurt meestal als je domein URL verandert. Sla de instellingen "
+"Dit gebeurt meestal als de URL van je domein verandert. Sla de instellingen "
 "opnieuw op om de licentie voor deze website te activeren."
 
 #: src/Helper/Helper_Data.php:190
@@ -802,7 +802,7 @@ msgid ""
 "This license key is not valid for %s. Please check your key is for this "
 "product."
 msgstr ""
-"Deze licentiesleutel is niet geldig voor %s. Controleer of uw sleutel voor "
+"Deze licentiesleutel is niet geldig voor %s. Controleer of je sleutel voor "
 "dit product is."
 
 #: src/Helper/Helper_Data.php:192
@@ -834,7 +834,7 @@ msgstr "Doorgaan"
 
 #: src/Helper/Helper_Data.php:237
 msgid "Uninstall"
-msgstr "Deinstallatie"
+msgstr "Deïnstalleren"
 
 #: src/Helper/Helper_Data.php:238
 msgid "Cancel"
@@ -860,7 +860,7 @@ msgstr "Inactief"
 
 #: src/Helper/Helper_Data.php:242
 msgid "this PDF if"
-msgstr "dieses PDF wenn"
+msgstr "deze PDF als"
 
 #: src/Helper/Helper_Data.php:243
 msgid "Enable"
@@ -884,8 +884,8 @@ msgid ""
 "deactivated. Login to your GravityPDF.com account and check if your site "
 "has been unlinked from the key."
 msgstr ""
-"Er is een fout opgetreden en uw licentiesleutel is mogelijk niet correct "
-"gedeactiveerd. Log in op uw GravityPDF.com-account en controleer of uw site "
+"Er is een fout opgetreden en je licentiesleutel is mogelijk niet correct "
+"gedeactiveerd. Log in op je GravityPDF.com-account en controleer of je site "
 "is losgekoppeld van de sleutel."
 
 #: src/Helper/Helper_Data.php:248
@@ -966,12 +966,12 @@ msgstr "Doorzoek de Gravity PDF-kennisbank..."
 
 #: src/Helper/Helper_Data.php:268
 msgid "Gravity PDF Documentation"
-msgstr "PDF-documentatie voor zwaartekracht"
+msgstr "Gravity PDF-documentatie"
 
 #: src/Helper/Helper_Data.php:269
 msgid "It doesn't look like there are any topics related to your issue."
 msgstr ""
-"Het ziet er niet naar uit dat er onderwerpen zijn met betrekking tot jouw "
+"Het lijkt erop dat er geen onderwerpen zijn die verband houden met je "
 "probleem."
 
 #: src/Helper/Helper_Data.php:270
@@ -981,7 +981,7 @@ msgstr "Er is een fout opgetreden. Probeer het opnieuw"
 #: src/Helper/Helper_Data.php:272
 #, php-format
 msgid "Requires Gravity PDF v%s"
-msgstr "Vereist zwaartekracht-PDF v%s"
+msgstr "Vereist Gravity PDF v%s"
 
 #: src/Helper/Helper_Data.php:273
 #, php-format
@@ -989,12 +989,12 @@ msgid ""
 "This PDF template is not compatible with your version of Gravity PDF. This "
 "template required Gravity PDF v%s."
 msgstr ""
-"Deze PDF-sjabloon is niet compatibel met uw versie van Gravity PDF. Deze "
+"Deze PDF-sjabloon is niet compatibel met je versie van Gravity PDF. Deze "
 "sjabloon vereist Gravity PDF v%s."
 
 #: src/Helper/Helper_Data.php:274
 msgid "Template Details"
-msgstr "Template Details"
+msgstr "Sjabloondetails"
 
 #: src/Helper/Helper_Data.php:275
 msgid "Current Template"
@@ -1042,7 +1042,7 @@ msgid ""
 "Do you really want to delete this PDF template?%sClick 'Cancel' to go back, "
 "'OK' to confirm the delete."
 msgstr ""
-"Wilt u deze PDF-sjabloon echt verwijderen?%sKlik op 'Annuleren' om terug te "
+"Wil je deze PDF-sjabloon echt verwijderen?%sKlik op 'Annuleren' om terug te "
 "gaan, op 'OK' om het verwijderen te bevestigen."
 
 #: src/Helper/Helper_Data.php:288
@@ -1057,7 +1057,7 @@ msgstr ""
 
 #: src/Helper/Helper_Data.php:290
 msgid "Learn to create your own template."
-msgstr "Leer hoe u uw eigen sjabloon maakt."
+msgstr "Leer hoe je je eigen sjabloon maakt."
 
 #: src/Helper/Helper_Data.php:292
 msgid "ALL CORE FONTS SUCCESSFULLY INSTALLED"
@@ -1070,12 +1070,14 @@ msgstr "%s KERNLETTERTYPE(S) NIET GOED GEÏNSTALLEERD"
 
 #: src/Helper/Helper_Data.php:294
 msgid "Could not download Core Font list. Try again."
-msgstr "Core Font-lijst kon niet worden gedownload. Probeer het opnieuw."
+msgstr ""
+"De lijst met kernlettertypen kon niet worden gedownload. Probeer het "
+"opnieuw."
 
 #: src/Helper/Helper_Data.php:295
 #, php-format
 msgid "Downloading %s..."
-msgstr "Downloaden %s..."
+msgstr "%s downloaden..."
 
 #: src/Helper/Helper_Data.php:296
 #, php-format
@@ -1085,7 +1087,7 @@ msgstr "Installatie voltooid van %s"
 #: src/Helper/Helper_Data.php:297
 #, php-format
 msgid "Failed installation of %s"
-msgstr "Mislukte installatie van %s"
+msgstr "Installatie van %s mislukt"
 
 #: src/Helper/Helper_Data.php:298
 msgid "Fonts remaining:"
@@ -1097,7 +1099,7 @@ msgstr "Mislukte downloads opnieuw proberen?"
 
 #: src/Helper/Helper_Data.php:300
 msgid "Core font installation"
-msgstr "Installatie kernlettertype"
+msgstr "Installatie kernlettertypen"
 
 #: src/Helper/Helper_Data.php:303
 msgid "Font Manager"
@@ -1118,7 +1120,7 @@ msgstr "Standaard"
 #: src/Helper/Helper_Data.php:308
 #, php-format
 msgid "Regular %1$s(required)%2$s"
-msgstr "Regelmatig %1$s(verplicht)%2$s"
+msgstr "Standaard %1$s(verplicht)%2$s"
 
 #: src/Helper/Helper_Data.php:309
 msgid "Italics"
@@ -1130,7 +1132,7 @@ msgstr "Vet"
 
 #: src/Helper/Helper_Data.php:311
 msgid "Bold Italics"
-msgstr "Vetgedrukt Cursief"
+msgstr "Vet cursief"
 
 #: src/Helper/Helper_Data.php:312
 msgid "Add Font"
@@ -1138,18 +1140,18 @@ msgstr "Lettertype toevoegen"
 
 #: src/Helper/Helper_Data.php:313
 msgid "Update Font"
-msgstr "Update het lettertype"
+msgstr "Lettertype bijwerken"
 
 #: src/Helper/Helper_Data.php:314
 msgid "Install new fonts for use in your PDF documents."
-msgstr "Installeer nieuwe lettertypes voor gebruik in uw PDF-documenten."
+msgstr "Installeer nieuwe lettertypes voor gebruik in je PDF-documenten."
 
 #: src/Helper/Helper_Data.php:315
 msgid ""
 "Once saved, PDFs configured to use this font will have your changes applied "
 "automatically for newly-generated documents."
 msgstr ""
-"Zodra ze zijn opgeslagen, worden uw wijzigingen automatisch toegepast op "
+"Zodra ze zijn opgeslagen, worden je wijzigingen automatisch toegepast op "
 "nieuw gegenereerde documenten in PDF's die zijn geconfigureerd om dit "
 "lettertype te gebruiken."
 
@@ -1166,19 +1168,19 @@ msgstr "De naam van het lettertype kan alleen letters, cijfers en spaties bevatt
 msgid ""
 "Please choose a name contains letters and/or numbers (and a space if you "
 "want it)."
-msgstr "Kies een naam met letters en/of cijfers (en een spatie als je dat wilt)."
+msgstr "Kies een naam met letters en/of cijfers (en eventueel een spatie)."
 
 #: src/Helper/Helper_Data.php:319
 msgid "Font Files"
-msgstr "Lettertype Bestanden"
+msgstr "Lettertypebestanden"
 
 #: src/Helper/Helper_Data.php:320
 msgid ""
 "Select or drag and drop your .ttf font file for the variants below. Only "
 "the Regular type is required."
 msgstr ""
-"Selecteer of sleep je .ttf lettertypebestand voor de onderstaande "
-"varianten. Alleen het type Regular is vereist."
+"Selecteer of sleep je .ttf-lettertypebestand voor de onderstaande "
+"varianten. Alleen het type Standaard (Regular) is vereist."
 
 #: src/Helper/Helper_Data.php:321
 msgid "Add a .ttf font file."
@@ -1203,9 +1205,9 @@ msgid ""
 "on blocks of text. If you want to apply the font to the entire PDF, %2$suse "
 "the Font setting%3$s when configuring the PDF on the form."
 msgstr ""
-"Voeg dit knipsel %1$stoe in een aangepast sjabloon%3$s om het lettertype "
-"selectief in te stellen op tekstblokken. Als je het lettertype wilt "
-"toepassen op de hele PDF, %2$sgebruik dan de Font instelling%3$s bij het "
+"Voeg dit fragment toe %1$sin een aangepast sjabloon%3$s om het lettertype "
+"selectief in te stellen op tekstblokken. Als je het lettertype op de hele "
+"PDF wilt toepassen, %2$sgebruik dan de instelling Lettertype%3$s bij het "
 "configureren van de PDF op het formulier."
 
 #: src/Helper/Helper_Data.php:326
@@ -1214,7 +1216,7 @@ msgstr "Lettertype bijwerken"
 
 #: src/Helper/Helper_Data.php:327
 msgid "Select font"
-msgstr "Slecteer lettertype"
+msgstr "Lettertype selecteren"
 
 #: src/Helper/Helper_Data.php:328
 msgid "Delete font"
@@ -1230,7 +1232,7 @@ msgstr "Geen lettertypen gevonden die aan je zoekopdracht voldoen."
 
 #: src/Helper/Helper_Data.php:333
 msgid "Clear Search."
-msgstr "Duidelijk zoeken."
+msgstr "Zoekopdracht wissen."
 
 #: src/Helper/Helper_Data.php:334
 msgid "Your font has been saved."
@@ -1257,15 +1259,15 @@ msgid ""
 "%1$sFont file(s) missing from the server.%2$s Please upload the font(s) "
 "again and then save."
 msgstr ""
-"%1$sFont bestand(en) ontbreekt (ontbreken) op de server.%2$s Upload de "
-"font(s) opnieuw en sla dan op."
+"%1$sLettertypebestand(en) ontbreken op de server.%2$s Upload de "
+"lettertype(n) opnieuw en sla daarna op."
 
 #: src/Helper/Helper_Data.php:338
 #, php-format
 msgid "%1$sFont file(s) are malformed%2$s and cannot be used with Gravity PDF."
 msgstr ""
-"%1$sFont bestand(en) zijn misvormd%2$s en kunnen niet gebruikt worden met "
-"Gravity PDF."
+"%1$sLettertypebestand(en) zijn beschadigd%2$s en kunnen niet met Gravity "
+"PDF worden gebruikt."
 
 #: src/Helper/Helper_Data.php:340
 msgid ""
@@ -1273,22 +1275,22 @@ msgid ""
 "cannot be undone. 'OK' to delete, 'Cancel' to stop."
 msgstr ""
 "Waarschuwing! ALLE Gravity PDF-gegevens, inclusief sjablonen, worden "
-"verwijderd. Dit kan niet ongedaan worden gemaakt. oK' om te verwijderen, "
+"verwijderd. Dit kan niet ongedaan worden gemaakt. 'OK' om te verwijderen, "
 "'Annuleren' om te stoppen."
 
 #: src/Helper/Helper_Data.php:341
 msgid "WARNING: You are about to delete this PDF. 'Cancel' to stop, 'OK' to delete."
 msgstr ""
-"WAARSCHUWING: U staat op het punt deze PDF te verwijderen. 'Annuleren' om "
+"WAARSCHUWING: Je staat op het punt deze PDF te verwijderen. 'Annuleren' om "
 "te stoppen, 'OK' om te verwijderen."
 
 #: src/Helper/Helper_Data.php:344
 msgid "Search the Gravity PDF Documentation..."
-msgstr "Doorzoek de PDF-documentatie van Gravity..."
+msgstr "Doorzoek de Gravity PDF-documentatie..."
 
 #: src/Helper/Helper_Data.php:345
 msgid "Submit your search query."
-msgstr "Geef uw zoekopdracht op."
+msgstr "Geef je zoekopdracht op."
 
 #: src/Helper/Helper_Data.php:346
 msgid "Clear your search query."
@@ -1300,15 +1302,19 @@ msgstr "Goedgekeurd"
 
 #: src/Helper/Helper_Data.php:505
 msgid "Disapproved"
-msgstr "Niet goedgekeurd"
+msgstr "Afgekeurd"
 
 #: src/Helper/Helper_Data.php:506
 msgid "Unapproved"
-msgstr "Afgekeurd"
+msgstr "Niet goedgekeurd"
+
+#: src/Helper/Helper_Data.php:559
+msgid "Empty"
+msgstr "Leeg"
 
 #: src/Helper/Helper_Options_Fields.php:67
 msgid "Default Template"
-msgstr "Standaard Template"
+msgstr "Standaardsjabloon"
 
 #: src/Helper/Helper_Options_Fields.php:68
 #, php-format
@@ -1332,11 +1338,11 @@ msgstr ""
 "Gravity PDF wordt geleverd met %1$svier volledig gratis en zeer aanpasbare "
 "ontwerpen%2$s. Je kunt ook extra sjablonen kopen in onze sjabloonwinkel, "
 "ons inhuren om bestaande PDF's te integreren of, met een beetje technische "
-"kennis, je eigen PDF's bouwen."
+"kennis, je eigen sjablonen bouwen."
 
 #: src/Helper/Helper_Options_Fields.php:77
 msgid "Default Font"
-msgstr "Standaard Font"
+msgstr "Standaardlettertype"
 
 #: src/Helper/Helper_Options_Fields.php:78
 msgid ""
@@ -1356,9 +1362,9 @@ msgid ""
 "Gravity PDF comes bundled with fonts for most languages world-wide. Want to "
 "use a specific font type? Use the font installer (found in the Tools tab)."
 msgstr ""
-"Gravity PDF wordt geleverd met lettertypes voor de meeste talen wereldwijd. "
-"Wil je een specifiek lettertype gebruiken? Gebruik het "
-"lettertype-installatieprogramma (te vinden in het tabblad Extra)."
+"Gravity PDF wordt geleverd met lettertypen voor de meeste talen wereldwijd. "
+"Wil je een specifiek lettertype gebruiken? Gebruik het installatieprogramma "
+"voor lettertypen (te vinden in het tabblad Tools)."
 
 #: src/Helper/Helper_Options_Fields.php:87
 msgid "Default Paper Size"
@@ -1374,7 +1380,7 @@ msgstr ""
 #: src/Helper/Helper_Options_Fields.php:324
 msgid "Control the exact paper size. Can be set in millimeters or inches."
 msgstr ""
-"Controleer het exacte papierformaat. Kan worden ingesteld in millimeters of "
+"Bepaal het exacte papierformaat. Kan worden ingesteld in millimeters of "
 "inches."
 
 #: src/Helper/Helper_Options_Fields.php:104
@@ -1395,7 +1401,7 @@ msgid ""
 "Tifinar, Urdu or other RTL languages."
 msgstr ""
 "Schakel RTL in als je in het Arabisch, Hebreeuws, Syrisch, N'ko, Thaana, "
-"Tifinar, Urdu of andere RTL-talen schrijft."
+"Tifinagh, Urdu of andere RTL-talen schrijft."
 
 #: src/Helper/Helper_Options_Fields.php:113
 msgid "Default Font Size"
@@ -1415,7 +1421,7 @@ msgstr "De standaard letterkleur instellen die in PDF's wordt gebruikt."
 
 #: src/Helper/Helper_Options_Fields.php:137
 msgid "Entry View"
-msgstr "Toegangszicht"
+msgstr "Inzendingsweergave"
 
 #: src/Helper/Helper_Options_Fields.php:138
 #, php-format
@@ -1424,7 +1430,7 @@ msgid ""
 "Forms entries list%2$s page."
 msgstr ""
 "Selecteer de standaardactie die wordt gebruikt bij het openen van een PDF "
-"vanuit de %1$sGravity Forms invoerlijst%2$s pagina."
+"vanuit de pagina %1$sGravity Forms-inzendingenlijst%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:141
 #: src/Model/Model_System_Report.php:349
@@ -1471,16 +1477,22 @@ msgstr ""
 #: src/Helper/Helper_Options_Fields.php:179
 #: src/Model/Model_System_Report.php:379
 msgid "Logged Out Timeout"
-msgstr "Uitgelogd Time-out"
+msgstr "Time-out voor uitgelogde gebruikers"
 
 #: src/Helper/Helper_Options_Fields.php:172
 #, php-format
 msgid ""
-"Limit how long a %1$slogged out%2$s users has direct access to the PDF "
-"after completing the form."
+"Limit how long %1$slogged out%2$s users have direct access to the PDF after "
+"completing the form."
 msgstr ""
-"Beperk hoe lang een %1$suitgelogde%2$s gebruiker directe toegang heeft tot "
-"de PDF na het invullen van het formulier."
+"Beperk hoe lang %1$suitgelogde%2$s gebruikers directe toegang hebben tot de "
+"PDF na het invullen van het formulier."
+
+#: src/Helper/Helper_Options_Fields.php:172
+msgid "Access is tied to the IP address, so anyone sharing it can open the PDF."
+msgstr ""
+"De toegang is gekoppeld aan het IP-adres, dus iedereen die dit adres deelt "
+"kan de PDF openen."
 
 #: src/Helper/Helper_Options_Fields.php:173
 msgid "minutes"
@@ -1492,9 +1504,9 @@ msgid ""
 "the Gravity Form entry. Because IP addresses can change, a time-based "
 "restriction also applies."
 msgstr ""
-"Uitgelogde gebruikers kunnen PDF's bekijken als hun IP overeenkomt met het "
-"IP dat is toegewezen aan de Gravity Form-invoer. Omdat IP-adressen kunnen "
-"veranderen, geldt er ook een tijdsbeperking."
+"Uitgelogde gebruikers kunnen PDF's bekijken als hun IP-adres overeenkomt "
+"met het adres dat aan de Gravity Forms-inzending is toegewezen. Omdat "
+"IP-adressen kunnen veranderen, geldt er ook een tijdsbeperking."
 
 #: src/Helper/Helper_Options_Fields.php:184
 msgid "Default Owner Restrictions"
@@ -1507,8 +1519,8 @@ msgid ""
 "Restriction capability)."
 msgstr ""
 "De standaardmachtigingen voor PDF-eigenaars instellen. Als deze optie is "
-"ingeschakeld, kan de oorspronkelijke eigenaar van de invoer de PDF's NIET "
-"bekijken (tenzij hij beschikt over een gebruikersbeperking)."
+"ingeschakeld, kan de oorspronkelijke eigenaar van de inzending de PDF's "
+"NIET bekijken (tenzij deze een bevoegdheid uit Gebruikersbeperking heeft)."
 
 #: src/Helper/Helper_Options_Fields.php:188
 #: src/Helper/Helper_Options_Fields.php:482
@@ -1520,7 +1532,7 @@ msgid ""
 "Enable this setting if your PDFs should not be viewable by the end user. "
 "This can be set on a per-PDF basis."
 msgstr ""
-"Schakel deze instelling in als uw PDF's niet door de eindgebruiker mogen "
+"Schakel deze instelling in als je PDF's niet door de eindgebruiker mogen "
 "worden bekeken. Dit kan per PDF worden ingesteld."
 
 #: src/Helper/Helper_Options_Fields.php:193
@@ -1533,8 +1545,8 @@ msgid ""
 "Restrict PDF access to users with any of these capabilities. The "
 "Administrator Role always has full access."
 msgstr ""
-"Beperk de PDF-toegang tot gebruikers met een van deze mogelijkheden. De "
-"beheerdersrol heeft altijd volledige toegang."
+"Beperk de PDF-toegang tot gebruikers met een van deze bevoegdheden. De rol "
+"Beheerder heeft altijd volledige toegang."
 
 #: src/Helper/Helper_Options_Fields.php:199
 msgid ""
@@ -1542,10 +1554,10 @@ msgid ""
 "they don't have ownership of. Ownership refers to an end user who completed "
 "the original Gravity Form entry."
 msgstr ""
-"Alleen ingelogde gebruikers met een geselecteerde mogelijkheid kunnen "
-"gegenereerde PDF's bekijken waarvan ze geen eigenaar zijn. Eigendom "
-"verwijst naar een eindgebruiker die het originele Gravity Formulier heeft "
-"ingevuld."
+"Alleen ingelogde gebruikers met een van de geselecteerde bevoegdheden "
+"kunnen gegenereerde PDF's bekijken waarvan ze geen eigenaar zijn. Eigendom "
+"verwijst naar de eindgebruiker die de oorspronkelijke Gravity "
+"Forms-inzending heeft ingediend."
 
 #: src/Helper/Helper_Options_Fields.php:227
 msgid ""
@@ -1572,7 +1584,7 @@ msgid ""
 "Install custom fonts for use in your PDF documents. Only %1$s.ttf%2$s font "
 "files are supported."
 msgstr ""
-"Installeer aangepaste lettertypes voor gebruik in uw PDF-documenten. Alleen "
+"Installeer aangepaste lettertypes voor gebruik in je PDF-documenten. Alleen "
 "%1$s.ttf%2$s lettertypebestanden worden ondersteund."
 
 #: src/Helper/Helper_Options_Fields.php:251
@@ -1585,7 +1597,7 @@ msgid ""
 "Add a descriptive label to help you  differentiate between multiple PDF "
 "settings."
 msgstr ""
-"Voeg een beschrijvend label toe om u te helpen onderscheid te maken tussen "
+"Voeg een beschrijvend label toe om je te helpen onderscheid te maken tussen "
 "meerdere PDF-instellingen."
 
 #: src/Helper/Helper_Options_Fields.php:260
@@ -1596,9 +1608,9 @@ msgid ""
 "digitize and automate your existing documents, %2$suse our Bespoke PDF "
 "service%4$s. Developers can also %3$sbuild their own templates%4$s."
 msgstr ""
-"Sjablonen bepalen het algemene uiterlijk van de PDF's en u kunt %1$sextra "
-"sjablonen kopen in de online winkel%4$s. Als u uw bestaande documenten wilt "
-"digitaliseren en automatiseren, %2$sgebruikt u onze PDF-service op "
+"Sjablonen bepalen het algemene uiterlijk van de PDF's en je kunt %1$sextra "
+"sjablonen kopen in de online winkel%4$s. Als je je bestaande documenten "
+"wilt digitaliseren en automatiseren, %2$sgebruik je onze PDF-service op "
 "maat%4$s. Ontwikkelaars kunnen ook %3$shun eigen sjablonen maken%4$s."
 
 #: src/Helper/Helper_Options_Fields.php:269
@@ -1616,8 +1628,8 @@ msgid ""
 msgstr ""
 "Verzend de PDF als e-mailbijlage voor de geselecteerde melding(en). "
 "%1$sBescherm de PDF met een wachtwoord%3$s als beveiliging belangrijk is. "
-"Als alternatief, %2$sgebruik de [gravitypdf] shortcode%3$s rechtstreeks in "
-"uw Kennisgeving bericht."
+"Je kunt ook %2$sde shortcode [gravitypdf]%3$s rechtstreeks in je "
+"meldingsbericht gebruiken."
 
 #: src/Helper/Helper_Options_Fields.php:273
 msgid "Choose a Notification"
@@ -1640,7 +1652,7 @@ msgstr ""
 
 #: src/Helper/Helper_Options_Fields.php:287
 msgid "Conditional Logic"
-msgstr "Conditionele logica"
+msgstr "Voorwaardelijke logica"
 
 #: src/Helper/Helper_Options_Fields.php:289
 msgid "Enable conditional logic"
@@ -1758,8 +1770,8 @@ msgid ""
 "intentions to the user (and not as a means of access control or security)."
 msgstr ""
 "Deselecteer privileges om de mogelijkheden van de eindgebruiker in de PDF "
-"te beperken. Privileges zijn triviaal te omzeilen en zijn alleen geschikt "
-"om je intenties aan de gebruiker te specificeren (en niet als "
+"te beperken. Privileges zijn eenvoudig te omzeilen en zijn alleen geschikt "
+"om je intenties aan de gebruiker kenbaar te maken (en niet als "
 "toegangscontrole of beveiliging)."
 
 #: src/Helper/Helper_Options_Fields.php:449
@@ -1775,12 +1787,12 @@ msgid ""
 "Control the image DPI (dots per inch) in PDFs. Set to 300 when "
 "professionally printing document."
 msgstr ""
-"Bepaal de DPI (dots per inch) van de afbeelding in PDF's. Stel in op 300 "
-"wanneer je een document professioneel afdrukt."
+"Bepaal de DPI (dots per inch) van afbeeldingen in PDF's. Stel in op 300 "
+"wanneer je een document professioneel laat afdrukken."
 
 #: src/Helper/Helper_Options_Fields.php:475
 msgid "Enable Public Access"
-msgstr "Publieke toegang mogelijk maken"
+msgstr "Openbare toegang inschakelen"
 
 #: src/Helper/Helper_Options_Fields.php:477
 #, php-format
@@ -1789,10 +1801,10 @@ msgid ""
 "can view the PDF document for ALL your form's entries%4$s. For better "
 "security, %1$suse the signed PDF urls feature instead%2$s."
 msgstr ""
-"Als publieke toegang is ingeschakeld, zijn alle beveiligingsprotocollen "
-"uitgeschakeld en kan %3$siedereen het PDF-document voor AL uw "
-"formulierinvoer bekijken%4$s. Voor een betere beveiliging %1$s gebruikt u "
-"in plaats daarvan de functie ondertekende PDF-urls%2$s."
+"Als openbare toegang is ingeschakeld, zijn alle beveiligingsprotocollen "
+"uitgeschakeld en kan %3$siedereen het PDF-document voor ALLE inzendingen "
+"van je formulier bekijken%4$s. Gebruik voor een betere beveiliging %1$sin "
+"plaats daarvan de functie voor ondertekende PDF-URL's%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:483
 #, php-format
@@ -1801,8 +1813,8 @@ msgid ""
 "This setting is overridden %1$swhen using signed PDF urls%2$s."
 msgstr ""
 "Als deze optie is ingeschakeld, kan de oorspronkelijke eigenaar van de "
-"invoer de PDF's NIET bekijken. Deze instelling wordt overschreven "
-"%1$swanneer u ondertekende PDF-urls%2$s gebruikt."
+"inzending de PDF's NIET bekijken. Deze instelling wordt overschreven "
+"%1$swanneer je ondertekende PDF-URL's gebruikt%2$s."
 
 #: src/Helper/Helper_Options_Fields.php:521
 msgid "Enable Advanced Templating"
@@ -1825,8 +1837,8 @@ msgid ""
 "Set the PDF Owner Password which is used to prevent the PDF privileges "
 "being changed."
 msgstr ""
-"Stel het PDF Owner Password in om te voorkomen dat de PDF-rechten worden "
-"gewijzigd."
+"Stel het PDF-eigenaarswachtwoord in, dat wordt gebruikt om te voorkomen dat "
+"de PDF-rechten worden gewijzigd."
 
 #: src/Helper/Helper_Options_Fields.php:575
 msgid "Show Form Title"
@@ -1859,7 +1871,7 @@ msgstr "HTML-velden in de PDF weergeven."
 
 #: src/Helper/Helper_Options_Fields.php:633
 msgid "Show Section Break Description"
-msgstr "Beschrijving van secties tonen"
+msgstr "Beschrijving van sectie-einde tonen"
 
 #: src/Helper/Helper_Options_Fields.php:634
 msgid "Display the Section Break field description in the PDF."
@@ -1875,7 +1887,7 @@ msgid ""
 "show/hide fields."
 msgstr ""
 "Als deze optie is ingeschakeld, houdt de PDF zich aan de voorwaardelijke "
-"logica van het formulierveld en worden de velden getoond/verbergt."
+"logica van de formuliervelden en worden velden getoond/verborgen."
 
 #: src/Helper/Helper_Options_Fields.php:672
 msgid "Show Empty Fields"
@@ -1887,7 +1899,7 @@ msgstr "Lege velden in de PDF weergeven."
 
 #: src/Helper/Helper_Options_Fields.php:691
 msgid "Header"
-msgstr "Header"
+msgstr "Koptekst"
 
 #: src/Helper/Helper_Options_Fields.php:694
 #, php-format
@@ -1912,7 +1924,7 @@ msgstr "Andere koptekst gebruiken op eerste pagina van PDF?"
 
 #: src/Helper/Helper_Options_Fields.php:734
 msgid "Footer"
-msgstr "Footer"
+msgstr "Voettekst"
 
 #: src/Helper/Helper_Options_Fields.php:737
 #, php-format
@@ -1950,7 +1962,7 @@ msgstr "Stel de achtergrondkleur in voor alle pagina's."
 
 #: src/Helper/Helper_Options_Fields.php:797
 msgid "Background Image"
-msgstr "Achtergrond afbeelding"
+msgstr "Achtergrondafbeelding"
 
 #: src/Helper/Helper_Options_Fields.php:799
 msgid ""
@@ -1958,12 +1970,11 @@ msgid ""
 "image the same dimensions as the paper size and run it through an image "
 "optimization tool before upload."
 msgstr ""
-"De achtergrondafbeelding staat op alle pagina's. Voor een optimaal "
-"resultaat gebruik je een afbeelding met dezelfde afmetingen als het "
-"papierformaat en laat je deze voor het uploaden door een "
-"afbeeldingsoptimalisatieprogramma lopen."
+"De achtergrondafbeelding staat op alle pagina's. Gebruik voor een optimaal "
+"resultaat een afbeelding met dezelfde afmetingen als het papierformaat en "
+"haal deze vóór het uploaden door een programma voor beeldoptimalisatie."
 
-#: src/Helper/Helper_PDF.php:408
+#: src/Helper/Helper_PDF.php:409
 #, php-format
 msgid ""
 "The PDF Template %1$s requires Gravity PDF version %2$s. Upgrade to the "
@@ -1972,7 +1983,7 @@ msgstr ""
 "De PDF-sjabloon %1$s vereist de Gravity PDF-versie %2$s. Upgrade naar de "
 "nieuwste versie."
 
-#: src/Helper/Helper_PDF.php:967
+#: src/Helper/Helper_PDF.php:972
 msgid ""
 "This method has been removed because mPDF no longer supports setting the "
 "image DPI after the class is initialised."
@@ -2028,7 +2039,7 @@ msgstr "Deze PDF dupliceren"
 
 #: src/Helper/Helper_PDF_List_Table.php:366
 msgid "Duplicate"
-msgstr "Kopiëren"
+msgstr "Dupliceren"
 
 #: src/Helper/Helper_PDF_List_Table.php:367
 msgid "Delete this PDF"
@@ -2046,7 +2057,7 @@ msgstr "Dit formulier heeft geen PDF's. Laten we er %1$seen maken%2$s."
 
 #: src/Helper/Helper_Templates.php:240
 msgid "Requires Gravity PDF"
-msgstr "PDF zwaartekracht vereist"
+msgstr "Vereist Gravity PDF"
 
 #: src/Helper/Helper_Templates.php:302
 #: src/Helper/Helper_Templates.php:365
@@ -2068,7 +2079,7 @@ msgstr "Upload is geen geldige sjabloon. Upload een .zip-bestand."
 #. translators: the plugin name.
 #, php-format
 msgid "There is a new version of %1$s available."
-msgstr "De installatie van %1$s is mislukt."
+msgstr "Er is een nieuwe versie van %1$s beschikbaar."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:322
 msgid "Contact your network administrator to install the update."
@@ -2078,13 +2089,13 @@ msgstr "Neem contact op met de netwerkbeheerder om de update te installeren."
 #. translators: 1. opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate.
 #, php-format
 msgid "%1$sView version %2$s details%3$s."
-msgstr "%1$sBekijk de details van %3$sversie%2$s."
+msgstr "%1$sBekijk de details van versie %2$s%3$s."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:346
 #. translators: 1: Opening <a> tag, 2: Version number, 3: Closing </a> tag, 4: Opening <a> tag, 5: Closing </a> tag
 #, php-format
 msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
-msgstr "%1$sBekijk de details van %3$sversie%2$s of %4$supdate nu%5$s."
+msgstr "%1$sBekijk de details van versie %2$s%3$s of %4$supdate nu%5$s."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:366
 msgid "Update now."
@@ -2092,7 +2103,7 @@ msgstr "Nu bijwerken."
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:576
 msgid "You do not have permission to install plugin updates"
-msgstr "U heeft onvoldoende rechten om deze plug-in te installeren"
+msgstr "Je hebt geen rechten om plugin-updates te installeren"
 
 #: src/Helper/Licensing/EDD_SL_Plugin_Updater.php:576
 msgid "Error"
@@ -2112,7 +2123,7 @@ msgstr "PDF toevoegen"
 #: src/Model/Model_Form_Settings.php:514
 msgid "There was a problem saving your PDF settings. Please try again."
 msgstr ""
-"Er is een probleem opgetreden bij het opslaan van uw PDF-instellingen. "
+"Er is een probleem opgetreden bij het opslaan van je PDF-instellingen. "
 "Probeer het opnieuw."
 
 #: src/Model/Model_Form_Settings.php:378
@@ -2146,30 +2157,34 @@ msgstr "Ondertekend (+1 jaar)"
 
 #: src/Model/Model_Mergetags.php:416
 msgid "PDF URLs"
-msgstr "PDF URL's"
+msgstr "PDF-URL's"
 
-#: src/Model/Model_PDF.php:402
+#: src/Model/Model_PDF.php:424
 msgid "The PDF configuration is not currently active."
 msgstr "De PDF-configuratie is momenteel niet actief."
 
-#: src/Model/Model_PDF.php:424
+#: src/Model/Model_PDF.php:444
+msgid "The entry is not currently active."
+msgstr "De inzending is momenteel niet actief."
+
+#: src/Model/Model_PDF.php:465
 msgid "PDF conditional logic requirements have not been met."
 msgstr "Er is niet voldaan aan de vereisten voor voorwaardelijke PDF-logica."
 
-#: src/Model/Model_PDF.php:509
+#: src/Model/Model_PDF.php:550
 msgid "Your PDF is no longer accessible."
-msgstr "Uw PDF is niet langer toegankelijk."
+msgstr "Je PDF is niet langer toegankelijk."
 
-#: src/Model/Model_PDF.php:627
-#: src/Model/Model_PDF.php:653
+#: src/Model/Model_PDF.php:668
+#: src/Model/Model_PDF.php:694
 msgid "You do not have access to view this PDF."
 msgstr "Je hebt geen toegang om deze PDF te bekijken."
 
-#: src/Model/Model_PDF.php:1043
+#: src/Model/Model_PDF.php:1084
 msgid "PDFs"
-msgstr "PDFen"
+msgstr "PDF's"
 
-#: src/Model/Model_PDF.php:1153
+#: src/Model/Model_PDF.php:1194
 #. translators: %s: PDF name linked to its settings
 #, php-format
 msgid "The PDF %s could not be generated and was not attached to this notification."
@@ -2177,21 +2192,21 @@ msgstr ""
 "De PDF %s kon niet worden gegenereerd en is niet aan deze melding "
 "toegevoegd."
 
-#: src/Model/Model_PDF.php:1160
+#: src/Model/Model_PDF.php:1201
 #. translators: 1: Notification name, 2: Notification ID
 #, php-format
 msgid "%1$s (ID: %2$s)"
 msgstr "%1$s (ID: %2$s)"
 
-#: src/Model/Model_PDF.php:1221
+#: src/Model/Model_PDF.php:1262
 msgid "The PDF could not be saved."
 msgstr "De PDF kon niet worden opgeslagen."
 
-#: src/Model/Model_PDF.php:2362
+#: src/Model/Model_PDF.php:2403
 msgid "Could not find PDF configuration requested"
 msgstr "De gevraagde PDF-configuratie kon niet worden gevonden"
 
-#: src/Model/Model_PDF.php:2697
+#: src/Model/Model_PDF.php:2738
 #, php-format
 msgid "Page %d"
 msgstr "Pagina %d"
@@ -2203,9 +2218,9 @@ msgid ""
 "deactivated. %1$sLogin to your GravityPDF.com account%2$s and check if your "
 "site has been unlinked from the key."
 msgstr ""
-"Er is een onbekende fout opgetreden en uw licentiesleutel is misschien niet "
-"correct gedeactiveerd. %1$sLog in op uw GravityPDF.com account%2$s en "
-"controleer of uw site ontkoppeld is van de sleutel."
+"Er is een onbekende fout opgetreden en je licentiesleutel is misschien niet "
+"correct gedeactiveerd. %1$sLog in op je GravityPDF.com account%2$s en "
+"controleer of je site ontkoppeld is van de sleutel."
 
 #: src/Model/Model_Settings.php:412
 #, php-format
@@ -2214,9 +2229,9 @@ msgid ""
 "deactivated. %1$sLogin to your GravityPDF.com account%2$s and check if your "
 "site has been unlinked from the key."
 msgstr ""
-"Er is een API-fout opgetreden en uw licentiesleutel is mogelijk niet "
-"correct gedeactiveerd. %1$sLog in op uw GravityPDF.com-account%2$s en "
-"controleer of uw site is losgekoppeld van de sleutel."
+"Er is een API-fout opgetreden en je licentiesleutel is mogelijk niet "
+"correct gedeactiveerd. %1$sLog in op je GravityPDF.com-account%2$s en "
+"controleer of je site is losgekoppeld van de sleutel."
 
 #: src/Model/Model_Settings.php:437
 msgid "License key deactivated."
@@ -2228,7 +2243,7 @@ msgstr "Access Pass-licentiesleutel gedeactiveerd."
 
 #: src/Model/Model_System_Report.php:156
 msgid "Gravity PDF Environment"
-msgstr "Zwaartekracht PDF Milieu"
+msgstr "Gravity PDF-omgeving"
 
 #: src/Model/Model_System_Report.php:164
 msgid "PHP"
@@ -2244,7 +2259,7 @@ msgstr "Algemene Instellingen"
 
 #: src/Model/Model_System_Report.php:182
 msgid "Security Settings"
-msgstr "Veiligheidsinstellingen"
+msgstr "Beveiligingsinstellingen"
 
 #: src/Model/Model_System_Report.php:242
 msgid "WP Memory"
@@ -2268,7 +2283,7 @@ msgstr "URL werkmap PDF"
 
 #: src/Model/Model_System_Report.php:282
 msgid "Font Folder location"
-msgstr "Locatie lettertype map"
+msgstr "Locatie lettertypemap"
 
 #: src/Model/Model_System_Report.php:288
 msgid "Temporary Folder location"
@@ -2296,7 +2311,7 @@ msgid ""
 "In order to get updates direct from GravityPDF.com %1$syou need to perform "
 "a one-time download of the plugin%2$s."
 msgstr ""
-"Om updates direct van GravityPDF.com te krijgen %1$smoet je de plugin "
+"Om updates direct van GravityPDF.com te krijgen, %1$smoet je de plugin "
 "eenmalig downloaden%2$s."
 
 #: src/Model/Model_System_Report.php:340
@@ -2305,7 +2320,7 @@ msgstr "Canonieke uitgave"
 
 #: src/Model/Model_System_Report.php:347
 msgid "PDF Entry List Action"
-msgstr "PDF invoerlijst actie"
+msgstr "PDF-actie in inzendingenlijst"
 
 #: src/Model/Model_System_Report.php:356
 #: src/Model/Model_System_Report.php:363
@@ -2322,9 +2337,9 @@ msgstr "minuut(en)"
 
 #: src/Model/Model_System_Report.php:416
 msgid "The report sections are keyed by name rather than by position."
-msgstr "De rapportsecties worden gesleuteld op naam in plaats van op positie."
+msgstr "De rapportsecties worden op naam geïndexeerd in plaats van op positie."
 
-#: src/Model/Model_System_Report.php:575
+#: src/Model/Model_System_Report.php:566
 msgid "Folder permissions"
 msgstr "Mapmachtigingen"
 
@@ -2336,11 +2351,11 @@ msgstr "Het uploaden en verwijderen van sjablonen is op deze server uitgeschakel
 msgid "Only a network administrator can upload or delete templates."
 msgstr "Alleen een netwerkbeheerder kan sjablonen uploaden of verwijderen."
 
-#: src/Model/Model_Templates.php:480
+#: src/Model/Model_Templates.php:482
 msgid "No valid PDF template found in Zip archive."
 msgstr "Geen geldige PDF-sjabloon gevonden in Zip-archief."
 
-#: src/Model/Model_Templates.php:506
+#: src/Model/Model_Templates.php:508
 #, php-format
 msgid ""
 "The filename %s contains invalid characters. Only alphanumeric, hyphen, and "
@@ -2349,12 +2364,12 @@ msgstr ""
 "De bestandsnaam %s bevat ongeldige tekens. Alleen alfanumerieke tekens, "
 "koppeltekens en underscore zijn toegestaan."
 
-#: src/Model/Model_Templates.php:520
+#: src/Model/Model_Templates.php:522
 #, php-format
 msgid "The PHP file %s is not a valid PDF Template."
 msgstr "Het PHP-bestand %s is geen geldige PDF-sjabloon."
 
-#: src/Model/Model_Templates.php:527
+#: src/Model/Model_Templates.php:529
 #. translators: %s: filename
 #, php-format
 msgid ""
@@ -2364,16 +2379,16 @@ msgstr ""
 "De PDF-sjabloon %s vereist de plugin Gravity PDF Developer Toolkit. "
 "Installeer en activeer de plugin en probeer het opnieuw."
 
-#: src/Model/Model_Uninstall.php:196
+#: src/Model/Model_Uninstall.php:204
 #, php-format
 msgid ""
 "There was a problem removing the Gravity Form \"%s\" PDF configuration. Try "
 "delete manually."
 msgstr ""
-"Er was een probleem met het verwijderen van de Gravity Form \"%s\" PDF "
-"configuratie. Probeer handmatig verwijderen."
+"Er is een probleem opgetreden bij het verwijderen van de PDF-configuratie "
+"van Gravity Form \"%s\". Probeer handmatig te verwijderen."
 
-#: src/Model/Model_Uninstall.php:231
+#: src/Model/Model_Uninstall.php:239
 #, php-format
 msgid "There was a problem removing the %s directory. Clean up manually via (S)FTP."
 msgstr ""
@@ -2400,15 +2415,15 @@ msgstr "Dit filter is verwijderd in Gravity PDF %s."
 
 #: src/Statics/Deprecation_V3.php:136
 msgid "Legacy Templates"
-msgstr "Legacy Templates"
+msgstr "Legacy-sjablonen"
 
 #: src/Statics/Deprecation_V3.php:144
 msgid "Business Plus / Tier 2 Templates"
-msgstr "Business Plus / Tier 2 Templates"
+msgstr "Business Plus / Tier 2-sjablonen"
 
 #: src/Statics/Deprecation_V3.php:152
 msgid "Legacy Download URLs"
-msgstr "Legacy Download URLs"
+msgstr "Legacy download-URL's"
 
 #: src/Statics/Deprecation_V3.php:158
 #. translators: %s: The Gravity PDF version the feature is removed in
@@ -2447,7 +2462,7 @@ msgstr "Secundaire kleur"
 #: src/templates/config/focus-gravity.php:85
 msgid "The secondary color is used with the field labels and for alternate rows."
 msgstr ""
-"De secundaire kleur wordt gebruikt voor de veldlabels en voor alternatieve "
+"De secundaire kleur wordt gebruikt voor de veldlabels en voor afwisselende "
 "rijen."
 
 #: src/templates/config/focus-gravity.php:93
@@ -2472,7 +2487,7 @@ msgstr "Bepaal de kleur van de achtergrond van het veld."
 
 #: src/templates/config/zadani.php:69
 msgid "Field Border Color"
-msgstr "Veld Randkleur"
+msgstr "Randkleur veld"
 
 #: src/templates/config/zadani.php:71
 msgid "Control the color of the field border."
@@ -2480,26 +2495,27 @@ msgstr "Bepaal de kleur van de veldrand."
 
 #: src/View/html/Actions/action_buttons.php:29
 msgid "Dismiss Notice"
-msgstr "Negeer de melding"
+msgstr "Melding sluiten"
 
 #: src/View/html/Actions/core_font.php:21
 msgid "Gravity PDF needs to download the Core PDF fonts."
-msgstr "Gravity PDF moet de Core PDF-lettertypes downloaden."
+msgstr "Gravity PDF moet de PDF-kernlettertypen downloaden."
 
 #: src/View/html/Actions/core_font.php:25
 msgid ""
 "Before you can generate a PDF using Gravity Forms, the core fonts need to "
 "be saved to your server. This only needs to be done once."
 msgstr ""
-"Voordat je een PDF kunt genereren met Gravity Forms, moeten de core fonts "
-"opgeslagen worden op je server. Dit hoeft maar één keer gedaan te worden."
+"Voordat je een PDF kunt genereren met Gravity Forms, moeten de "
+"kernlettertypen op je server worden opgeslagen. Dit hoeft maar één keer te "
+"gebeuren."
 
 #: src/View/html/Actions/deprecated_features.php:24
 msgid "This site uses deprecated Gravity PDF functionality:"
 msgstr "Deze site gebruikt verouderde Gravity PDF functionaliteit:"
 
 #: src/View/html/Actions/deprecated_features.php:32
-#: src/View/View_System_Report.php:476
+#: src/View/View_System_Report.php:491
 msgid "Learn how to upgrade"
 msgstr "Leer hoe te upgraden"
 
@@ -2517,20 +2533,20 @@ msgid ""
 "hosting provider to fix the issue."
 msgstr ""
 "Gravity PDF kan deze mappen niet aanmaken of er niet naar schrijven. Neem "
-"contact op met uw webhostingprovider om het probleem op te lossen."
+"contact op met je webhostingprovider om het probleem op te lossen."
 
 #: src/View/html/Actions/unwritable_folders.php:34
 msgid ""
 "Dismissing this notice hides the directories above. Any found later are "
 "reported again."
 msgstr ""
-"Als u deze melding sluit, worden de bovenstaande mappen verborgen. Mappen "
+"Als je deze melding sluit, worden de bovenstaande mappen verborgen. Mappen "
 "die later worden gevonden, worden opnieuw gemeld."
 
 #: src/View/html/FormSettings/add_edit.php:62
 #: src/View/html/Settings/general.php:50
 msgid "Want more features? Take a look at our addons."
-msgstr "Wil je meer functies? Bekijk onze addons."
+msgstr "Wil je meer functies? Bekijk onze add-ons."
 
 #: src/View/html/FormSettings/list.php:37
 msgid "Add new PDF"
@@ -2539,7 +2555,7 @@ msgstr "Nieuwe PDF toevoegen"
 #: src/View/html/GravityForms/fieldset.php:67
 #, php-format
 msgid "Toggle %s Section"
-msgstr "Toggle %s Sectie"
+msgstr "Sectie %s in-/uitklappen"
 
 #: src/View/html/PDF/entry_detailed_pdf.php:32
 #, php-format
@@ -2560,11 +2576,11 @@ msgstr "Bekijk PDF"
 
 #: src/View/html/PDF/entry_no_valid_pdf.php:20
 msgid "No PDFs available for this entry."
-msgstr "Geen PDF's beschikbaar voor dit item."
+msgstr "Geen PDF's beschikbaar voor deze inzending."
 
 #: src/View/html/Settings/help.php:27
 msgid "Get help with Gravity PDF"
-msgstr "Krijg hulp met zwaartekracht-PDF"
+msgstr "Hulp krijgen bij Gravity PDF"
 
 #: src/View/html/Settings/help.php:29
 msgid ""
@@ -2590,7 +2606,7 @@ msgid ""
 "time%2$s (public holidays excluded)."
 msgstr ""
 "De ondersteuningstijden zijn van maandag tot vrijdag van 9:00 tot 17:00 "
-"uur, %1$sSydney Australische tijd%2$s (feestdagen niet meegerekend)."
+"uur, %1$sAustralische tijd (Sydney)%2$s (feestdagen niet meegerekend)."
 
 #: src/View/html/Settings/licence-info.php:22
 #, php-format
@@ -2599,9 +2615,9 @@ msgid ""
 "below. %1$sYou can find your purchased licenses in your GravityPDF.com "
 "account%2$s."
 msgstr ""
-"Om gebruik te maken van automatische updates voert u uw licentie(s) "
-"hieronder in en slaat u deze op. %1$sU kunt uw aangeschafte licenties "
-"vinden in uw GravityPDF.com account%2$s."
+"Om gebruik te maken van automatische updates voer je hieronder je "
+"licentiesleutel(s) in en sla je deze op. %1$sJe kunt je aangeschafte "
+"licenties vinden in je GravityPDF.com-account%2$s."
 
 #: src/View/html/Shortcodes/conditional_logic_not_met.php:20
 msgid ""
@@ -2616,13 +2632,13 @@ msgstr ""
 #: src/View/html/Shortcodes/no_entry_id.php:21
 #: src/View/html/Shortcodes/pdf_not_active.php:21
 msgid "(Admin Only Message)"
-msgstr "(Alleen voor beheerder)"
+msgstr "(Bericht alleen voor beheerder)"
 
 #: src/View/html/Shortcodes/invalid_pdf_config.php:20
 msgid "Could not get Gravity PDF configuration using the PDF and Entry IDs passed."
 msgstr ""
-"Kan geen zwaartekracht-PDF-configuratie krijgen met de opgegeven PDF- en "
-"Entry-ID's."
+"Kan de Gravity PDF-configuratie niet ophalen met de opgegeven PDF- en "
+"inzending-ID's."
 
 #: src/View/html/Shortcodes/no_entry_id.php:20
 msgid ""
@@ -2631,10 +2647,10 @@ msgid ""
 "\"lid\" as the query string name – or by passing an ID directly to the "
 "shortcode."
 msgstr ""
-"Geen Gravity Form invoer ID doorgegeven aan Gravity PDF. Zorg ervoor dat je "
-"de invoer ID doorgeeft via de bevestiging url query string - met behulp van "
-"\"entry\" of \"lid\" als de query string naam - of door een ID direct door "
-"te geven aan de shortcode."
+"Geen Gravity Forms-inzending-ID doorgegeven aan Gravity PDF. Zorg ervoor "
+"dat je de inzending-ID doorgeeft via de querystring van de bevestigings-URL "
+"– met \"entry\" of \"lid\" als naam van de querystring – of door een ID "
+"direct aan de shortcode door te geven."
 
 #: src/View/html/Shortcodes/pdf_not_active.php:20
 msgid "PDF link not displayed because PDF is inactive."
@@ -2647,7 +2663,7 @@ msgid ""
 "If you continue, all settings, configuration, custom templates and fonts "
 "will be removed."
 msgstr ""
-"Deze operatie verwijdert ALLE Gravity PDF instellingen en deactiveert de "
+"Deze bewerking verwijdert ALLE Gravity PDF-instellingen en deactiveert de "
 "plugin. Als je doorgaat, worden alle instellingen, configuratie, aangepaste "
 "sjablonen en lettertypen verwijderd."
 
@@ -2679,7 +2695,7 @@ msgstr "Standaard PDF-opties"
 msgid "Control the default settings to use when you create new PDFs on your forms."
 msgstr ""
 "Bepaal de standaardinstellingen die worden gebruikt bij het maken van "
-"nieuwe PDF's op uw formulieren."
+"nieuwe PDF's op je formulieren."
 
 #: src/View/View_Settings.php:268
 msgid "Security"
@@ -2687,11 +2703,11 @@ msgstr "Beveiliging"
 
 #: src/View/View_Settings.php:301
 msgid "Licensing"
-msgstr "Licentieverlening"
+msgstr "Licenties"
 
 #: src/View/View_Settings.php:460
 msgid "PDF Download Link"
-msgstr "PDF downloaden"
+msgstr "PDF-downloadlink"
 
 #: src/View/View_Settings.php:460
 #, php-format
@@ -2703,21 +2719,21 @@ msgstr ""
 "melding van het formulier om een downloadlink voor PDF-bestanden weer te "
 "geven. %1$sMeer informatie%2$s."
 
-#: src/View/View_System_Report.php:78
+#: src/View/View_System_Report.php:85
 msgid "Unlimited"
 msgstr "Onbeperkt"
 
-#: src/View/View_System_Report.php:85
+#: src/View/View_System_Report.php:92
 #, php-format
 msgid ""
 "We strongly recommend you have at least 128MB of available WP Memory (RAM) "
 "assigned to your website. %1$sFind out how to increase this limit%2$s."
 msgstr ""
-"We raden u ten zeerste aan om ten minste 128 MB beschikbaar WP-geheugen "
-"(RAM) toe te wijzen aan uw website. %1$sOntdek hoe u deze limiet kunt "
+"We raden je ten zeerste aan om ten minste 128 MB beschikbaar WP-geheugen "
+"(RAM) toe te wijzen aan je website. %1$sOntdek hoe je deze limiet kunt "
 "verhogen%2$s."
 
-#: src/View/View_System_Report.php:98
+#: src/View/View_System_Report.php:105
 #, php-format
 msgid ""
 "We detected the PHP runtime configuration setting %1$sallow_url_fopen%2$s "
@@ -2726,16 +2742,25 @@ msgstr ""
 "We hebben gedetecteerd dat de PHP runtime configuratie-instelling "
 "%1$sallow_url_fopen%2$s is uitgeschakeld."
 
-#: src/View/View_System_Report.php:99
+#: src/View/View_System_Report.php:106
 msgid ""
 "You may notice image display issues in your PDFs. Contact your web hosting "
 "provider for assistance enabling this feature."
 msgstr ""
-"Mogelijk ziet u problemen met de weergave van afbeeldingen in uw PDF's. "
-"Neem contact op met uw webhostingprovider voor hulp bij het inschakelen van "
+"Mogelijk zie je problemen met de weergave van afbeeldingen in je PDF's. "
+"Neem contact op met je webhostingprovider voor hulp bij het inschakelen van "
 "deze functie."
 
-#: src/View/View_System_Report.php:112
+#: src/View/View_System_Report.php:124
+#, php-format
+msgid ""
+"We couldn't check whether the PDFs saved in Gravity PDF's %1$stmp%2$s "
+"directory can be publicly accessed."
+msgstr ""
+"We konden niet controleren of de PDF's die zijn opgeslagen in de map "
+"%1$stmp%2$s van Gravity PDF openbaar toegankelijk zijn."
+
+#: src/View/View_System_Report.php:126
 #, php-format
 msgid ""
 "We've detected the PDFs saved in Gravity PDF's %1$stmp%2$s directory can be "
@@ -2744,39 +2769,39 @@ msgstr ""
 "We hebben ontdekt dat de PDF's die zijn opgeslagen in de map %1$stmp%2$s "
 "van Gravity PDF openbaar toegankelijk zijn."
 
-#: src/View/View_System_Report.php:113
+#: src/View/View_System_Report.php:129
 #, php-format
 msgid ""
 "We recommend you use our %1$sgfpdf_tmp_location%2$s filter to %3$smove the "
 "folder outside your public website directory%4$s."
 msgstr ""
-"We raden u aan ons %1$sgfpdf_tmp_location%2$s filter te gebruiken om %3$sde "
-"map buiten uw openbare websitemap te plaatsen%4$s."
+"We raden je aan ons %1$sgfpdf_tmp_location%2$s filter te gebruiken om "
+"%3$sde map buiten je openbare websitemap te plaatsen%4$s."
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Writable"
 msgstr "Schrijfbaar"
 
-#: src/View/View_System_Report.php:126
+#: src/View/View_System_Report.php:141
 msgid "Not writable"
 msgstr "Niet schrijfbaar"
 
-#: src/View/View_System_Report.php:145
+#: src/View/View_System_Report.php:160
 #, php-format
 msgid "%1$s version %2$s is out of date. The core version is %3$s"
-msgstr "%1$s versie %2$s is verouderd. De hoofdversie is %3$s"
+msgstr "%1$s versie %2$s is verouderd. De kernversie is %3$s"
 
-#: src/View/View_System_Report.php:163
+#: src/View/View_System_Report.php:178
 msgid "Learn how to update"
 msgstr "Leer hoe te updaten"
 
-#: src/View/View_System_Report.php:254
+#: src/View/View_System_Report.php:269
 #. translators: %1$s: The template file name
 #, php-format
 msgid "%1$s (not configured on a form)"
 msgstr "%1$s (niet geconfigureerd op een formulier)"
 
-#: src/View/View_System_Report.php:257
+#: src/View/View_System_Report.php:272
 #. translators: 1: The template file name, 2: Comma separated list of form IDs
 #, php-format
 msgid "%1$s (form ID %2$s)"
@@ -2784,13 +2809,13 @@ msgid_plural "%1$s (form IDs %2$s)"
 msgstr[0] "%1$s (formulier ID %2$s)"
 msgstr[1] "%1$s (formulier IDs %2$s)"
 
-#: src/View/View_System_Report.php:283
+#: src/View/View_System_Report.php:298
 #. translators: %s: Comma separated list of form IDs
 #, php-format
 msgid "In use on form ID %s"
 msgstr "In gebruik op formulier ID %s"
 
-#: src/View/View_System_Report.php:325
+#: src/View/View_System_Report.php:340
 #. translators: 1: Filter name, 2: Number of callbacks attached to it
 #, php-format
 msgid "%1$s has %2$d listener"
@@ -2798,11 +2823,11 @@ msgid_plural "%1$s has %2$d listeners"
 msgstr[0] "%1$s heeft %2$d luisteraar"
 msgstr[1] "%1$s heeft %2$d luisteraars"
 
-#: src/View/View_System_Report.php:402
+#: src/View/View_System_Report.php:417
 msgid "Unsupported"
 msgstr "Niet ondersteund"
 
-#: src/View/View_System_Report.php:403
+#: src/View/View_System_Report.php:418
 msgid ""
 "These features have been removed and any Gravity PDF document that relied "
 "on them will stop working."
@@ -2810,23 +2835,23 @@ msgstr ""
 "Deze functies zijn verwijderd en elk Gravity PDF-document dat hierop "
 "vertrouwde, zal niet meer werken."
 
-#: src/View/View_System_Report.php:407
+#: src/View/View_System_Report.php:422
 msgid "Deprecated"
 msgstr "Verouderd"
 
-#: src/View/View_System_Report.php:408
+#: src/View/View_System_Report.php:423
 msgid ""
 "Legacy functionality that will be removed in an upcoming release. It's "
 "important to fix each item to keep your PDFs working correctly."
 msgstr ""
 "Legacy functionaliteit die in een toekomstige release wordt verwijderd. Het "
-"is belangrijk om elk item te repareren om uw PDF's correct te laten werken."
+"is belangrijk om elk item te repareren om je PDF's correct te laten werken."
 
-#: src/View/View_System_Report.php:428
+#: src/View/View_System_Report.php:443
 msgid "Your PDFs are ready for the next Gravity PDF release"
-msgstr "Uw PDF's zijn klaar voor de volgende Gravity PDF release"
+msgstr "Je PDF's zijn klaar voor de volgende Gravity PDF release"
 
-#: src/View/View_System_Report.php:434
+#: src/View/View_System_Report.php:449
 msgid ""
 "Nothing on this site uses Gravity PDF functionality that is scheduled for "
 "removal."
@@ -2834,27 +2859,27 @@ msgstr ""
 "Niets op deze site gebruikt Gravity PDF-functionaliteit die gepland staat "
 "voor verwijdering."
 
-#: src/View/View_System_Report.php:444
+#: src/View/View_System_Report.php:459
 msgid "Your site uses Gravity PDF functionality that is scheduled for removal"
 msgstr ""
-"Uw site gebruikt Gravity PDF-functionaliteit die gepland staat voor "
+"Je site gebruikt Gravity PDF-functionaliteit die gepland staat voor "
 "verwijdering"
 
-#: src/View/View_System_Report.php:462
+#: src/View/View_System_Report.php:477
 msgid "View the Gravity Forms system report"
 msgstr "Bekijk het Gravity Forms-systeemrapport"
 
-#: src/View/View_System_Report.php:513
+#: src/View/View_System_Report.php:528
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s functionality"
 msgstr "%s-functionaliteit"
 
-#: src/View/View_System_Report.php:514
+#: src/View/View_System_Report.php:529
 msgid "None detected"
 msgstr "Geen gedetecteerd"
 
-#: src/View/View_System_Report.php:522
+#: src/View/View_System_Report.php:537
 #. translators: %s: The group name, as get_deprecated_groups() gives it
 #, php-format
 msgid "%s Features"
