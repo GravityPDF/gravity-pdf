@@ -23,10 +23,10 @@ global $wp_settings_fields;
 <script type="text/javascript">
 	<?php GFCommon::gf_global(); ?>
 	<?php GFCommon::gf_vars(); ?>
-	var form = <?php echo wp_json_encode( $args['form'] ); ?>;
-	var gfpdf_current_pdf = <?php echo wp_json_encode( $args['pdf'] ); ?>;
-	var entry_meta = <?php echo wp_json_encode( $args['entry_meta'] ); ?>;
-	var gfpdf_extra_conditional_logic_options = <?php echo wp_json_encode( $args['extra_conditional_logic_options'] ); ?>;
+	var form = <?php echo wp_json_encode( $args['form'], JSON_HEX_TAG | JSON_HEX_AMP ); ?>;
+	var gfpdf_current_pdf = <?php echo wp_json_encode( $args['pdf'], JSON_HEX_TAG | JSON_HEX_AMP ); ?>;
+	var entry_meta = <?php echo wp_json_encode( $args['entry_meta'], JSON_HEX_TAG | JSON_HEX_AMP ); ?>;
+	var gfpdf_extra_conditional_logic_options = <?php echo wp_json_encode( $args['extra_conditional_logic_options'], JSON_HEX_TAG | JSON_HEX_AMP ); ?>;
 
 	<?php GFFormSettings::output_field_scripts(); ?>
 </script>
