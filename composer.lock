@@ -568,12 +568,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/GravityPDF/mpdf.git",
-                "reference": "6e7fffaea8de4ce0c5e672927f2f6ca1ed11d0c3"
+                "reference": "fc08c28e4dea1639734683688155b77bd50c62d8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/GravityPDF/mpdf/zipball/6e7fffaea8de4ce0c5e672927f2f6ca1ed11d0c3",
-                "reference": "6e7fffaea8de4ce0c5e672927f2f6ca1ed11d0c3",
+                "url": "https://api.github.com/repos/GravityPDF/mpdf/zipball/fc08c28e4dea1639734683688155b77bd50c62d8",
+                "reference": "fc08c28e4dea1639734683688155b77bd50c62d8",
                 "shasum": ""
             },
             "require": {
@@ -674,7 +674,7 @@
                     "url": "https://www.paypal.me/mpdf"
                 }
             ],
-            "time": "2026-11-26T03:17:02+00:00"
+            "time": "2026-12-02T22:12:33+00:00"
         },
         {
             "name": "mpdf/psr-http-message-shim",
