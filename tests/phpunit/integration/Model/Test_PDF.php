@@ -2014,6 +2014,23 @@ class Test_PDF extends TestCase {
 		$this->assertArrayHasKey( 'settings', $class->get_pdf_config() );
 	}
 
+	public function test_core_template_styles_ignore_invalid_values() {
+		$html = $this->view->load_core_template_styles(
+			[
+				'font'             => 'dejavusans;} body{background:url(x)',
+				'font_colour'      => 'red;background:url(x)',
+				'font_size'        => '10;background:url(x)',
+				'background_color' => '#000;background:url(x)',
+			],
+			[ 'id' => 0 ]
+		);
+
+		$this->assertStringNotContainsString( 'url(x)', $html );
+		$this->assertStringContainsString( 'color: #333;', $html );
+		$this->assertStringContainsString( 'font-size: 10pt;', $html );
+		$this->assertStringContainsString( 'background-color: #FFF;', $html );
+	}
+
 	/**
 	 * Check that we're correctly process a valid HTML structure
 	 *

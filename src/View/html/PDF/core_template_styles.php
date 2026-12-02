@@ -36,15 +36,16 @@ if ( is_string( $pdf_font ) && strtolower( $pdf_font ) === $font ) {
 	$font = $pdf_font;
 }
 
-$font_colour = $settings['font_colour'] ?? '#333';
-$font_size   = $settings['font_size'] ?? '9';
+$font_colour = sanitize_hex_color( $settings['font_colour'] ?? '' ) ?: '#333';
+$font_size   = (float) ( $settings['font_size'] ?? 0 ) ?: 9;
 
 $header       = $settings['header'] ?? '';
 $footer       = $settings['footer'] ?? '';
 $first_header = $settings['first_header'] ?? '';
 $first_footer = $settings['first_footer'] ?? '';
 
-$background_color      = $settings['background_color'] ?? '#FFF';
+/* A blank colour means no background */
+$background_color      = sanitize_hex_color( $settings['background_color'] ?? '#FFF' ) ?? '#FFF';
 $background_image      = $gfpdf->gform->process_tags( $settings['background_image'] ?? '', $form, $entry );
 $background_image_path = ! empty( $background_image ) ? $gfpdf->misc->convert_url_to_path( $background_image ) : false;
 
