@@ -85,7 +85,16 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 		unset( $_GET['page'] );
 
 		$_GET['subview'] = 'PDF';
+		$this->assertFalse( $this->misc->is_gfpdf_page() );
+
+		$_GET['page'] = 'gf_settings';
 		$this->assertTrue( $this->misc->is_gfpdf_page() );
+
+		$_GET['page'] = 'gf_edit_forms';
+		$this->assertTrue( $this->misc->is_gfpdf_page() );
+
+		$_GET['page'] = 'profile';
+		$this->assertFalse( $this->misc->is_gfpdf_page() );
 	}
 
 	/**
@@ -98,6 +107,7 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 
 		/* Set admin page */
 		set_current_screen( 'dashboard-user' );
+		$_GET['page']    = 'gf_settings';
 		$_GET['subview'] = 'PDF';
 
 		$this->assertTrue( $this->misc->is_gfpdf_settings_tab( 'general' ) );
