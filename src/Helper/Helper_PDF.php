@@ -659,6 +659,7 @@ class Helper_PDF {
 					'fontDir'                => [ $this->data->template_font_location ],
 					'fontdata'               => apply_filters( 'mpdf_font_data', $default_font_config['fontdata'] ),
 					'tempDir'                => $this->data->mpdf_tmp_location,
+					'allowedLocalPaths'      => $this->misc->get_allowed_local_folders(),
 
 					'allow_output_buffering' => true,
 					'autoLangToFont'         => true,

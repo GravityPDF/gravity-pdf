@@ -391,7 +391,7 @@ class Helper_Misc {
 		foreach ( $folders as $folder ) {
 			$folder_path = realpath( $folder );
 
-			if ( $folder_path !== false && strpos( $path_to_test, $folder_path ) === 0 ) {
+			if ( $folder_path !== false && ( $path_to_test === $folder_path || strpos( $path_to_test, rtrim( $folder_path, '/\\' ) . DIRECTORY_SEPARATOR ) === 0 ) ) {
 				$allowed_to_delete = true;
 				break;
 			}
@@ -755,44 +755,134 @@ class Helper_Misc {
 
 		/* Mostly we'll be accessing files in the upload directory, so attempt that first */
 		$upload = wp_upload_dir();
+		$bases  = [
+			[ $upload['baseurl'], $upload['basedir'] ],
+			[ WP_CONTENT_URL, WP_CONTENT_DIR ],
+			[ home_url(), $this->get_home_folder() ],
+			[ site_url(), ABSPATH ],
+		];
 
-		$try_path = str_replace( $upload['baseurl'], $upload['basedir'], $url );
+		foreach ( $bases as [ $base_url, $base_path ] ) {
+			$try_path = str_replace( $base_url, $base_path, $url );
 
-		if ( is_file( $try_path ) ) {
-			return $try_path;
-		}
-
-		/* If WP_CONTENT_DIR and WP_CONTENT_URL are set we'll try them */
-		if ( defined( 'WP_CONTENT_DIR' ) && defined( 'WP_CONTENT_URL' ) ) {
-			$try_path = str_replace( WP_CONTENT_URL, WP_CONTENT_DIR, $url );
-
-			if ( is_file( $try_path ) ) {
+			/* Local paths only */
+			if ( strpos( $try_path, '://' ) === false && is_file( $try_path ) && $this->is_allowed_local_file( $try_path ) ) {
 				return $try_path;
 			}
 		}
 
-		/* Include our get_home_path functionality */
-		if ( ! function_exists( 'get_home_path' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-
-		/* If that didn't work let's try the home url instead */
-		$try_path = str_replace( home_url(), get_home_path(), $url );
-
-		if ( is_file( $try_path ) ) {
-			return $try_path;
-		}
-
-		/* If that didn't work let's try the site url instead */
-		$try_path = str_replace( site_url(), ABSPATH, $url );
-
-		if ( is_file( $try_path ) ) {
-			return $try_path;
-		}
-
 		/* If we are here we couldn't locate the file */
+		return false;
+	}
+
+	/**
+	 * Check a local file sits inside a folder PDFs may load files from
+	 *
+	 * @param string $path
+	 *
+	 * @return bool
+	 *
+	 * @since 6.18.2
+	 */
+	protected function is_allowed_local_file( $path ): bool {
+		/* Compare both as given and resolved, so symlinked plugins, themes and uploads keep working */
+		$files = array_filter(
+			[ wp_normalize_path( $path ), $this->resolve_local_path( $path ) ],
+			function ( $file ) {
+				return ! preg_match( '#(^|/)\.\.(/|$)#', $file );
+			}
+		);
+
+		$folders = [];
+		foreach ( $this->get_allowed_local_folders() as $folder ) {
+			$folders[] = trailingslashit( wp_normalize_path( $folder ) );
+			$folders[] = trailingslashit( $this->resolve_local_path( $folder ) );
+		}
+
+		foreach ( $files as $file ) {
+			foreach ( array_unique( $folders ) as $folder ) {
+				if ( strpos( $file, $folder ) === 0 ) {
+					return true;
+				}
+			}
+		}
 
 		return false;
+	}
+
+	/**
+	 * The folders PDFs may load local files from
+	 *
+	 * @return string[]
+	 *
+	 * @internal Use the gfpdf_allowed_local_folders filter instead
+	 *
+	 * @since 6.18.2
+	 */
+	public function get_allowed_local_folders(): array {
+		$folders = array_merge(
+			[
+				ABSPATH,
+				$this->get_home_folder(),
+				WP_CONTENT_DIR,
+				wp_upload_dir()['basedir'],
+			],
+			$this->get_managed_folders()
+		);
+
+		/**
+		 * Add or remove the folders PDFs may load local files from. A file reached through a symlink must have the
+		 * symlink's target folder listed too
+		 *
+		 * @param string[] $folders Absolute folder paths
+		 *
+		 * @since 6.18.2
+		 */
+		$folders = (array) apply_filters( 'gfpdf_allowed_local_folders', $folders );
+
+		return array_values(
+			array_filter(
+				$folders,
+				function ( $folder ) {
+					return is_string( $folder ) && $folder !== '';
+				}
+			)
+		);
+	}
+
+	/**
+	 * The site root, above ABSPATH for a WordPress subdirectory install. Not get_home_path(), which can be / in cron or CLI
+	 *
+	 * @return string
+	 *
+	 * @since 6.18.2
+	 */
+	protected function get_home_folder(): string {
+		$home     = untrailingslashit( set_url_scheme( get_option( 'home' ), 'http' ) );
+		$site     = set_url_scheme( get_option( 'siteurl' ), 'http' );
+		$relative = '/' . trim( str_ireplace( $home, '', $site ), '/' ) . '/';
+		$abspath  = wp_normalize_path( ABSPATH );
+
+		if ( $relative !== '//' && strcasecmp( substr( $abspath, -strlen( $relative ) ), $relative ) === 0 ) {
+			return substr( $abspath, 0, 1 - strlen( $relative ) );
+		}
+
+		return $abspath;
+	}
+
+	/**
+	 * Resolve symlinks and relative segments, falling back to the path as given
+	 *
+	 * @param string $path
+	 *
+	 * @return string
+	 *
+	 * @since 6.18.2
+	 */
+	protected function resolve_local_path( $path ): string {
+		$real = realpath( $path );
+
+		return wp_normalize_path( $real !== false ? $real : $path );
 	}
 
 	/**

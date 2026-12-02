@@ -597,6 +597,27 @@ class Test_Slow_PDF_Processes extends WP_UnitTestCase {
 		$this->assertFalse( $trust->is_rendering_pdf() );
 	}
 
+	public function test_init_limits_mpdf_to_the_allowed_local_folders() {
+		global $gfpdf;
+
+		$results = $this->create_form_and_entries();
+		$pdf     = $this->get_pdf_helper( $results['entry'], $results['form']['gfpdf_form_settings']['555ad84787d7e'] );
+		$config  = [];
+
+		add_filter(
+			'gfpdf_mpdf_class_config',
+			function ( $settings ) use ( &$config ) {
+				$config = $settings;
+
+				return $settings;
+			}
+		);
+
+		$pdf->init();
+
+		$this->assertSame( $gfpdf->misc->get_allowed_local_folders(), $config['allowedLocalPaths'] );
+	}
+
 	public function test_init_recreates_a_deleted_tmp_folder_with_its_protection() {
 		global $gfpdf;
 

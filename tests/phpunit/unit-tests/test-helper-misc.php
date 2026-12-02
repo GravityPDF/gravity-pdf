@@ -211,6 +211,136 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 		$this->assertEqualHTML( '<p><img src="http://test.com/image.png" alt="My Image" class="header-footer-img"/></p>', $minified_html );
 	}
 
+	public function test_convert_url_to_path_finds_files_in_allowed_folders() {
+		$this->assertSame( PDF_PLUGIN_DIR . 'src/assets/images/cap-paws-sitting.png', $this->misc->convert_url_to_path( PDF_PLUGIN_URL . 'src/assets/images/cap-paws-sitting.png' ) );
+
+		$upload = wp_upload_dir();
+		$file   = $upload['path'] . '/gfpdf-' . uniqid() . '.png';
+		touch( $file );
+
+		try {
+			$this->assertSame( $file, $this->misc->convert_url_to_path( $upload['url'] . '/' . wp_basename( $file ) ) );
+		} finally {
+			unlink( $file );
+		}
+	}
+
+	public function test_convert_url_to_path_refuses_files_outside_allowed_folders() {
+		$upload = wp_upload_dir();
+		$dir    = get_temp_dir() . 'gfpdf-outside-' . uniqid();
+		$file   = $dir . '/image.png';
+		wp_mkdir_p( $dir );
+		touch( $file );
+		$link = $upload['basedir'] . '/gfpdf-link-' . uniqid() . '.png';
+		symlink( $file, $link );
+
+		try {
+			if ( $this->is_allowed_local_file( $dir ) ) {
+				$this->markTestSkipped( 'The temp folder is inside an allowed folder' );
+			}
+
+			$this->assertFalse( $this->misc->convert_url_to_path( $file ) );
+
+			$this->assertFalse( $this->misc->convert_url_to_path( $upload['baseurl'] . '/' . str_repeat( '../', 20 ) . ltrim( $file, '/' ) ) );
+
+			/* A symlink inside an allowed folder may point anywhere, e.g. a Composer-installed plugin */
+			$this->assertSame( $link, $this->misc->convert_url_to_path( $upload['baseurl'] . '/' . wp_basename( $link ) ) );
+
+			add_filter(
+				'gfpdf_allowed_local_folders',
+				function ( $folders ) use ( $dir ) {
+					return array_merge( $folders, [ $dir, [ 'nested' ], null, '' ] );
+				}
+			);
+
+			$this->assertSame( $file, $this->misc->convert_url_to_path( $file ) );
+		} finally {
+			unlink( $link );
+			unlink( $file );
+			rmdir( $dir );
+		}
+	}
+
+	public function test_convert_url_to_path_never_stats_a_stream_wrapper() {
+		stream_wrapper_register( 'gfpdftest', Recording_Stream_Wrapper::class );
+		Recording_Stream_Wrapper::$stats = [];
+
+		try {
+			$this->assertFalse( $this->misc->convert_url_to_path( 'gfpdftest://host/image.png' ) );
+			$this->assertSame( [], Recording_Stream_Wrapper::$stats );
+		} finally {
+			stream_wrapper_unregister( 'gfpdftest' );
+		}
+	}
+
+	public function test_convert_url_to_path_follows_a_symlinked_uploads_folder() {
+		$dir  = get_temp_dir() . 'gfpdf-uploads-' . uniqid();
+		$link = get_temp_dir() . 'gfpdf-uploads-link-' . uniqid();
+		wp_mkdir_p( $dir );
+		touch( $dir . '/image.png' );
+		symlink( $dir, $link );
+
+		$filter = function ( $upload ) use ( $link ) {
+			$upload['basedir'] = $link;
+			$upload['baseurl'] = 'http://example.org/uploads';
+
+			return $upload;
+		};
+		add_filter( 'upload_dir', $filter );
+
+		try {
+			$this->assertSame( $link . '/image.png', $this->misc->convert_url_to_path( 'http://example.org/uploads/image.png' ) );
+		} finally {
+			remove_filter( 'upload_dir', $filter );
+			unlink( $link );
+			unlink( $dir . '/image.png' );
+			rmdir( $dir );
+		}
+	}
+
+	/**
+	 * @testWith [""]
+	 *           ["/"]
+	 */
+	public function test_allowed_local_folders_include_the_site_root_above_a_wordpress_subdirectory( $home_suffix ) {
+		$folders = $this->misc->get_allowed_local_folders();
+		$root    = trailingslashit( dirname( wp_normalize_path( ABSPATH ) ) );
+		$this->assertNotContains( $root, $folders );
+
+		$home = get_option( 'home' );
+		add_filter(
+			'pre_option_home',
+			function () use ( $home, $home_suffix ) {
+				return $home . $home_suffix;
+			}
+		);
+		add_filter(
+			'pre_option_siteurl',
+			function () use ( $home ) {
+				return $home . '/' . wp_basename( ABSPATH );
+			}
+		);
+
+		$this->assertContains( $root, $this->misc->get_allowed_local_folders() );
+	}
+
+	public function test_is_allowed_local_file_only_accepts_parent_segments_it_can_resolve() {
+		$uploads = wp_upload_dir()['basedir'];
+
+		$this->assertFalse( $this->is_allowed_local_file( $uploads . '/../../../missing/../image.png' ) );
+		$this->assertTrue( $this->is_allowed_local_file( PDF_PLUGIN_DIR . 'src/../src/assets/images/cap-paws-sitting.png' ) );
+		$this->assertTrue( $this->is_allowed_local_file( $uploads . '/missing/image.png' ) );
+	}
+
+	private function is_allowed_local_file( $path ) {
+		$method = new \ReflectionMethod( $this->misc, 'is_allowed_local_file' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true );
+		}
+
+		return $method->invoke( $this->misc, $path );
+	}
+
 	public function test_convert_path_to_url_keeps_slash_after_home_url() {
 		$this->assertSame( home_url( '/wp-includes/file.js' ), $this->misc->convert_path_to_url( ABSPATH . 'wp-includes/file.js' ) );
 		$this->assertSame( home_url( '/' ), $this->misc->convert_path_to_url( ABSPATH ) );
@@ -833,6 +963,19 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 	/**
 	 * @since 6.18.0
 	 */
+	public function test_rmdir_refuses_a_folder_sharing_the_name_prefix() {
+		global $gfpdf;
+
+		$sibling = untrailingslashit( $gfpdf->data->template_location ) . '-sibling';
+		wp_mkdir_p( $sibling );
+
+		try {
+			$this->assertInstanceOf( \WP_Error::class, $this->misc->rmdir( $sibling ) );
+		} finally {
+			rmdir( $sibling );
+		}
+	}
+
 	public function test_rmdir_only_deletes_the_mpdf_cache_of_a_folder_outside_tmp() {
 		$data   = \GPDFAPI::get_data_class();
 		$saved  = $data->mpdf_tmp_location;
@@ -977,5 +1120,20 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 
 		restore_current_blog();
 		remove_filter( 'pre_site_option_active_sitewide_plugins', $filter );
+	}
+}
+
+/* Records each path PHP stats through it */
+class Recording_Stream_Wrapper {
+	/** @var resource|null */
+	public $context;
+
+	/** @var string[] */
+	public static $stats = [];
+
+	public function url_stat( $path, $flags ) {
+		self::$stats[] = $path;
+
+		return false;
 	}
 }
