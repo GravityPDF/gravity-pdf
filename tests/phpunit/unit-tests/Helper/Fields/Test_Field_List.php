@@ -26,15 +26,13 @@ class Test_Field_List extends WP_UnitTestCase {
 
 		$entry = [
 			'form_id' => 0,
-			'1'       => serialize( [ '', 'Row 2', '', 'Row 3' ] ),
+			'1'       => serialize( [ '', 'Row 2', ' ', '0', 'Row 3' ] ),
 		];
 
 		$pdf_field = new Field_List( $field, $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() );
 
 		$value = $pdf_field->value();
-		$this->assertCount( 2, $value );
-		$this->assertEquals( 'Row 2', $value[0] );
-		$this->assertEquals( 'Row 3', $value[1] );
+		$this->assertSame( [ 'Row 2', '0', 'Row 3' ], $value );
 	}
 
 	public function test_value_multi_column() {
@@ -94,6 +92,44 @@ class Test_Field_List extends WP_UnitTestCase {
 			'plain text'        => [ 'Row 1' ],
 			'serialized string' => [ serialize( 'Row 1' ) ],
 			'object'            => [ serialize( new Field_List_Stub_Object() ) ],
+		];
+	}
+
+	/**
+	 * @dataProvider provider_value_drops_nested_objects
+	 */
+	public function test_value_drops_nested_objects( $stored, $expected ) {
+		$entry = [
+			'form_id' => 0,
+			'1'       => serialize( $stored ),
+		];
+
+		Field_List_Stub_Object::$woken = false;
+
+		$pdf_field = new Field_List( new GF_Field_List( [ 'id' => 1 ] ), $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() );
+
+		$this->assertSame( $expected, $pdf_field->value() );
+		$this->assertFalse( Field_List_Stub_Object::$woken );
+	}
+
+	public function provider_value_drops_nested_objects() {
+		return [
+			'single column' => [
+				[ new Field_List_Stub_Object(), 'Row 2' ],
+				[ 'Row 2' ],
+			],
+			'multi column'  => [
+				[
+					[ 'Column 1' => 'Row 1 a', 'Column 2' => new Field_List_Stub_Object() ],
+					new Field_List_Stub_Object(),
+					[ 'Column 1' => new Field_List_Stub_Object(), 'Column 2' => [ 'nested' ] ],
+				],
+				[ [ 'Column 1' => 'Row 1 a', 'Column 2' => '' ] ],
+			],
+			'object first'  => [
+				[ new Field_List_Stub_Object(), [ 'Column 1' => 'Row 2 a' ] ],
+				[ [ 'Column 1' => 'Row 2 a' ] ],
+			],
 		];
 	}
 }

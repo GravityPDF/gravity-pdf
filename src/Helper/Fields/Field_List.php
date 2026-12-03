@@ -202,17 +202,28 @@ class Field_List extends Helper_Abstract_Fields {
 		}
 
 		/* If single list field */
-		if ( ! is_array( $list_array[0] ) ) {
-			$list_array = array_filter( $list_array );
+		if ( ! in_array( true, array_map( 'is_array', $list_array ), true ) ) {
+			$list_array = array_filter(
+				$list_array,
+				function ( $item ) {
+					return is_scalar( $item ) && strlen( trim( (string) $item ) ) > 0;
+				}
+			);
 			$list_array = array_map( 'esc_html', $list_array );
 		} else {
 
 			/* Loop through the multi-column list */
 			foreach ( $list_array as $id => &$row ) {
 
+				if ( ! is_array( $row ) ) {
+					unset( $list_array[ $id ] );
+					continue;
+				}
+
 				$empty = true;
 
 				foreach ( $row as &$col ) {
+					$col = is_scalar( $col ) ? $col : '';
 
 					/* Check if there is data and if so break the loop */
 					if ( strlen( trim( $col ) ) > 0 ) {
