@@ -23,6 +23,7 @@
 * 🐞 Bug: Fix a PHP error when the uninstaller can't remove a folder
 * 🐞 Bug: Fix a PHP error when a List field holds an unexpected value
 * 🐞 Bug: Fix a PHP error in the Products table when an option has no price
+* 🐞 Bug: Fix a PHP notice in the Consent field when a form revision has no description
 
 Special thanks goes to Christopher Miller.
 
