@@ -763,11 +763,9 @@ class Helper_Misc {
 		];
 
 		foreach ( $bases as [ $base_url, $base_path ] ) {
-			$try_path = str_replace( $base_url, $base_path, $url );
-
-			/* Local paths only */
-			if ( strpos( $try_path, '://' ) === false && is_file( $try_path ) && $this->is_allowed_local_file( $try_path ) ) {
-				return $try_path;
+			$path = $this->map_url_to_local_file( $url, $base_url, $base_path );
+			if ( $path !== null ) {
+				return $path;
 			}
 		}
 
@@ -776,15 +774,56 @@ class Helper_Misc {
 	}
 
 	/**
+	 * Convert an entry's uploaded file URL to a path, including Gravity Forms upload folders outside the web root
+	 *
+	 * @param string $url
+	 * @param int    $entry_id
+	 *
+	 * @return string|boolean Path on success or false on failure
+	 *
+	 * @since 6.18.2
+	 */
+	public function convert_entry_upload_url_to_path( $url, $entry_id ) {
+		$root = $this->gform->get_file_upload_root( $url, (int) $entry_id );
+		$path = $root !== null ? $this->map_url_to_local_file( $url, $root['url'], $root['path'], [ $root['path'] ] ) : null;
+
+		return $path ?? $this->convert_url_to_path( $url );
+	}
+
+	/**
+	 * Swap a URL base for its folder and return the path if it is an allowed local file
+	 *
+	 * @param string   $url
+	 * @param string   $base_url
+	 * @param string   $base_path
+	 * @param string[] $extra_folders Allowed for this check only
+	 *
+	 * @return string|null
+	 *
+	 * @since 6.18.2
+	 */
+	protected function map_url_to_local_file( $url, $base_url, $base_path, array $extra_folders = [] ): ?string {
+		$path = str_replace( $base_url, $base_path, $url );
+
+		/* Local paths only */
+		if ( strpos( $path, '://' ) === false && is_file( $path ) && $this->is_allowed_local_file( $path, $extra_folders ) ) {
+			return $path;
+		}
+
+		return null;
+	}
+
+	/**
 	 * Check a local file sits inside a folder PDFs may load files from
 	 *
-	 * @param string $path
+	 * @param string   $path
+	 * @param string[] $extra_folders Allowed for this check only
 	 *
 	 * @return bool
 	 *
 	 * @since 6.18.2
 	 */
-	protected function is_allowed_local_file( $path ): bool {
+	protected function is_allowed_local_file( $path, array $extra_folders = [] ): bool {
 		/* Compare both as given and resolved, so symlinked plugins, themes and uploads keep working */
 		$files = array_filter(
 			[ wp_normalize_path( $path ), $this->resolve_local_path( $path ) ],
@@ -794,7 +833,7 @@ class Helper_Misc {
 		);
 
 		$folders = [];
-		foreach ( $this->get_allowed_local_folders() as $folder ) {
+		foreach ( array_merge( $this->get_allowed_local_folders(), $extra_folders ) as $folder ) {
 			$folders[] = trailingslashit( wp_normalize_path( $folder ) );
 			$folders[] = trailingslashit( $this->resolve_local_path( $folder ) );
 		}

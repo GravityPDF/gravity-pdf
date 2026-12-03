@@ -17,6 +17,27 @@ use WP_UnitTestCase;
  */
 class Test_Helper_Form extends WP_UnitTestCase {
 
+	public function test_get_file_upload_root_reads_the_entry_meta() {
+		$gform    = \GPDFAPI::get_form_class();
+		$url      = 'http://example.org/qa-gf-out/image.png';
+		$entry_id = random_int( 100000, 999999 );
+		$meta_key = \GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $url );
+
+		$this->assertNull( $gform->get_file_upload_root( $url, 0 ) );
+
+		gform_update_meta( $entry_id, $meta_key, [ 'path' => '/srv/gf', 'url' => 'http://example.org/qa-gf-out' ], 1 );
+		$this->assertSame(
+			[
+				'url'  => 'http://example.org/qa-gf-out/',
+				'path' => '/srv/gf/',
+			],
+			$gform->get_file_upload_root( $url, $entry_id )
+		);
+
+		gform_update_meta( $entry_id, $meta_key, [ 'path' => '', 'url' => 'http://example.org/qa-gf-out' ], 1 );
+		$this->assertNull( $gform->get_file_upload_root( $url, $entry_id ) );
+	}
+
 	public function test_process_tags_keeps_a_tag_a_merged_value_adds_as_text() {
 		$form       = $GLOBALS['GFPDF_Test']->form['all-form-fields'];
 		$entry      = $GLOBALS['GFPDF_Test']->entries['all-form-fields'][0];

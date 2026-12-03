@@ -261,6 +261,45 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_convert_entry_upload_url_to_path_maps_the_gravity_forms_upload_folder() {
+		$dir      = get_temp_dir() . 'gfpdf-gf-out-' . uniqid();
+		$file     = $dir . '/image.png';
+		$outside  = get_temp_dir() . 'gfpdf-gf-outside-' . uniqid() . '.png';
+		$url      = 'http://example.org/qa-gf-out/image.png';
+		$entry_id = random_int( 100000, 999999 );
+		wp_mkdir_p( $dir );
+		touch( $file );
+		touch( $outside );
+
+		gform_update_meta(
+			$entry_id,
+			\GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $url ),
+			[
+				'path' => $dir,
+				'url'  => 'http://example.org/qa-gf-out',
+			],
+			1
+		);
+
+		try {
+			if ( $this->is_allowed_local_file( $dir ) ) {
+				$this->markTestSkipped( 'The temp folder is inside an allowed folder' );
+			}
+
+			$this->assertFalse( $this->misc->convert_url_to_path( $url ) );
+			$this->assertSame( $file, $this->misc->convert_entry_upload_url_to_path( $url, $entry_id ) );
+			$this->assertFalse( $this->misc->convert_entry_upload_url_to_path( 'http://example.org/qa-gf-out/../' . wp_basename( $outside ), $entry_id ) );
+
+			/* Other files still map through the usual folders */
+			$plugin_file = PDF_PLUGIN_DIR . 'src/assets/images/cap-paws-sitting.png';
+			$this->assertSame( $plugin_file, $this->misc->convert_entry_upload_url_to_path( PDF_PLUGIN_URL . 'src/assets/images/cap-paws-sitting.png', $entry_id ) );
+		} finally {
+			unlink( $outside );
+			unlink( $file );
+			rmdir( $dir );
+		}
+	}
+
 	public function test_convert_url_to_path_never_stats_a_stream_wrapper() {
 		stream_wrapper_register( 'gfpdftest', Recording_Stream_Wrapper::class );
 		Recording_Stream_Wrapper::$stats = [];

@@ -37,6 +37,24 @@ class Test_Field_Fileupload extends WP_UnitTestCase {
 		return new Field_Fileupload( $field, $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() );
 	}
 
+	public function test_form_data_maps_paths_with_the_entry_id() {
+		$url  = 'http://example.org/qa-gf-out/test.pdf';
+		$misc = $this->getMockBuilder( \GFPDF\Helper\Helper_Misc::class )
+			->disableOriginalConstructor()
+			->onlyMethods( [ 'convert_entry_upload_url_to_path' ] )
+			->getMock();
+
+		$misc->expects( $this->once() )
+			->method( 'convert_entry_upload_url_to_path' )
+			->with( $url, 7 )
+			->willReturn( '/outside/test.pdf' );
+
+		$field     = new GF_Field_FileUpload( [ 'id' => 1, 'label' => 'File' ] );
+		$pdf_field = new Field_Fileupload( $field, [ 'id' => 7, 'form_id' => 5, '1' => $url ], \GPDFAPI::get_form_class(), $misc );
+
+		$this->assertSame( [ '/outside/test.pdf' ], $pdf_field->form_data()['field']['1_path'] );
+	}
+
 	public function test_html_contains_anchor_for_single_file() {
 		$html = $this->pdf_field( false, 'http://example.org/wp-content/uploads/gravity_forms/test.pdf' )->html();
 

@@ -147,4 +147,30 @@ abstract class Helper_Abstract_Form {
 	 * @since 4.0
 	 */
 	abstract public function process_tags( $text, $form, $entry );
+
+	/**
+	 * The upload folder Gravity Forms recorded for an entry's file, which gform_upload_path can move outside the web root
+	 *
+	 * @param string $url
+	 * @param int    $entry_id
+	 *
+	 * @return array{url: string, path: string}|null Both with a trailing slash
+	 *
+	 * @since 6.18.2
+	 */
+	public function get_file_upload_root( $url, $entry_id ): ?array {
+		if ( $entry_id < 1 || ! is_callable( [ '\GF_Field_FileUpload', 'get_file_upload_path_info' ] ) ) {
+			return null;
+		}
+
+		$root = \GF_Field_FileUpload::get_file_upload_path_info( $url, $entry_id );
+		if ( ! is_string( $root['url'] ?? null ) || ! is_string( $root['path'] ?? null ) || $root['url'] === '' || $root['path'] === '' ) {
+			return null;
+		}
+
+		return [
+			'url'  => trailingslashit( $root['url'] ),
+			'path' => trailingslashit( $root['path'] ),
+		];
+	}
 }
