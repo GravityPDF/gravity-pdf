@@ -3,7 +3,7 @@
 ## Gravity PDF
 
 ### 6.18.2
-* 🔒 Security: Harden signed PDF URLs
+* 🔒 Security: Fix access control vulnerability in signed PDF URLs
 * 🔒 Security: Harden file loading in PDFs
 * 🔒 Security: Harden PDF appearance settings
 * 🔒 Security: Randomize PDF temporary folder names
@@ -13,6 +13,7 @@
 * 🧹 Housekeeping: Give the deprecated mPDF class the same PDF settings as Gravity PDF
 * 🧹 Housekeeping: Standardize how the Signature field image is output in PDFs
 * 🧹 Housekeeping: Standardize how the List field is output in PDFs
+* 🧹 Housekeeping: Update the PDF library
 * 🐞 Bug: Only serve PDFs of trashed or spam entries to admins
 * 🐞 Bug: Ignore multiple entry IDs in legacy PDF links
 * 🐞 Bug: Normalize HTML attribute quotes in PDFs
