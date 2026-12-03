@@ -158,23 +158,16 @@ class Field_Products extends Helper_Abstract_Fields {
 										<?php Kses::output( wp_specialchars_decode( $product['name'], ENT_QUOTES ) ); ?>
 									</div>
 
-									<?php
-									$price = $product['price_unformatted'];
-
-									if ( count( $product['options'] ) > 0 ) :
-										?>
+									<?php if ( count( $product['options'] ) > 0 ) : ?>
 										<ul class="product_options">
-											<?php
-											foreach ( $product['options'] as $option ) :
-												$price += $option['price'];
-												?>
+											<?php foreach ( $product['options'] as $option ) : ?>
 												<li><?php Kses::output( wp_specialchars_decode( $option['option_label'], ENT_QUOTES ) ); ?></li>
 											<?php endforeach; ?>
 										</ul>
 									<?php endif; ?>
 								</td>
 								<td class="textcenter"><?php echo esc_html( $product['quantity'] ); ?></td>
-								<td class="textright"><?php echo esc_html( GFCommon::format_number( $price, 'currency', rgar( $this->entry, 'currency' ) ) ); ?></td>
+								<td class="textright"><?php echo esc_html( $product['unit_price_formatted'] ); ?></td>
 								<td class="textright"><?php echo esc_html( $product['subtotal_formatted'] ); ?></td>
 							</tr>
 						<?php endforeach; ?>
