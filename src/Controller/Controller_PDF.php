@@ -475,6 +475,7 @@ class Controller_PDF extends Helper_Abstract_Controller implements Helper_Interf
 
 			case 'not_found':
 			case 'inactive':
+			case 'inactive_entry':
 			case 'conditional_logic':
 				$status_code = 404;
 				break;

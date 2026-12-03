@@ -2,7 +2,7 @@
 
 /*
  * Template Name: Focus Gravity
- * Version: 2.0.4
+ * Version: 2.0.5
  * Description: Focus Gravity providing a classic layout which epitomises Gravity Forms Print Preview. It's the familiar layout you've come to love. Through the Template tab you can control the PDF header and footer, change the background color or image, and show or hide the form title, page names, HTML fields and the Section Break descriptions.
  * Author: Gravity PDF
  * Author URI: https://gravitypdf.com
@@ -35,9 +35,9 @@ if ( ! class_exists( 'GFForms' ) ) {
  */
 $misc = GPDFAPI::get_misc_class();
 
-$accent_colour             = $settings['focusgravity_accent_colour'] ?? '#e3e3e3';
+$accent_colour             = sanitize_hex_color( $settings['focusgravity_accent_colour'] ?? '' ) ?: '#e3e3e3';
 $accent_contrast_colour    = $misc->get_contrast( $accent_colour );
-$secondary_colour          = $settings['focusgravity_secondary_colour'] ?? '#eaf2fa';
+$secondary_colour          = sanitize_hex_color( $settings['focusgravity_secondary_colour'] ?? '' ) ?: '#eaf2fa';
 $secondary_contrast_colour = $misc->get_contrast( $secondary_colour );
 
 $label_format = $settings['focusgravity_label_format'] ?? 'combined_label';
