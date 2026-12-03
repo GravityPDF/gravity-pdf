@@ -286,6 +286,27 @@ class Test_PDF extends TestCase {
 	}
 
 	/**
+	 * @dataProvider provider_process_pdf_endpoint_ignores_array_ids
+	 */
+	public function test_process_pdf_endpoint_ignores_array_ids( $pid, $lid ) {
+		$GLOBALS['wp']->query_vars['gpdf'] = 1;
+		$GLOBALS['wp']->query_vars['pid']  = $pid;
+		$GLOBALS['wp']->query_vars['lid']  = $lid;
+
+		$result = $this->controller->process_pdf_endpoint();
+		unset( $GLOBALS['wp']->query_vars['gpdf'], $GLOBALS['wp']->query_vars['pid'], $GLOBALS['wp']->query_vars['lid'] );
+
+		$this->assertNull( $result );
+	}
+
+	public function provider_process_pdf_endpoint_ignores_array_ids(): array {
+		return [
+			'pid' => [ [ 'x' ], 1 ],
+			'lid' => [ '556690c67856b', [ 999 ] ],
+		];
+	}
+
+	/**
 	 * Ensure the correct error message is shown to the user
 	 *
 	 * @since 4.0
