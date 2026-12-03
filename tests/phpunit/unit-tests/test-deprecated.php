@@ -161,6 +161,23 @@ class Test_Deprecated extends WP_UnitTestCase {
 		$this->assertFalse( $pdf->exposeVersion );
 	}
 
+	public function test_deprecated_mpdf_gives_the_http_client_a_logger() {
+		$this->setExpectedDeprecated( 'mPDF::__construct' );
+
+		$pdf = new \mPDF( 'c' );
+
+		$wrapped = new \ReflectionProperty( \mPDF::class, 'mpdf' );
+		$http    = new \ReflectionProperty( \GFPDF_Vendor\Mpdf\Mpdf::class, 'httpClient' );
+		$logger  = new \ReflectionProperty( \GFPDF\Helper\Mpdf\Request::class, 'logger' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$wrapped->setAccessible( true );
+			$http->setAccessible( true );
+			$logger->setAccessible( true );
+		}
+
+		$this->assertInstanceOf( \GFPDF_Vendor\Psr\Log\LoggerInterface::class, $logger->getValue( $http->getValue( $wrapped->getValue( $pdf ) ) ) );
+	}
+
 	public function test_get_ids_ignores_an_array_parameter() {
 		$this->setExpectedDeprecated( 'PDF_Common::get_ids' );
 

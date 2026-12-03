@@ -820,6 +820,8 @@ if ( ! class_exists( 'mPDF' ) ) {
 					]
 				)
 			);
+
+			$this->mpdf->setLogger( GPDFAPI::get_log_class() );
 		}
 
 		/**
