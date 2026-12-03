@@ -278,6 +278,10 @@ class Controller_PDF extends Helper_Abstract_Controller implements Helper_Interf
 			return null;
 		}
 
+		if ( is_array( $GLOBALS['wp']->query_vars['pid'] ) || is_array( $GLOBALS['wp']->query_vars['lid'] ) ) {
+			return null;
+		}
+
 		if ( ! $this->is_read_request() ) {
 			return null;
 		}
