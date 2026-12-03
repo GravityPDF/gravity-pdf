@@ -24,6 +24,8 @@
 * 🐞 Bug: Fix a PHP error when a List field holds an unexpected value
 * 🐞 Bug: Fix a PHP error in the Products table when an option has no price
 
+Special thanks goes to Christopher Miller.
+
 ### 6.18.1
 * 🧹 Housekeeping: Update the PDF library
 * 🧹 Housekeeping: Reduce core font size by 10% on new installations
