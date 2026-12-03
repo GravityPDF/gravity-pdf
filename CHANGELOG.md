@@ -55,6 +55,10 @@
 * 🐞 Bug: Fix a Populate Anything caching issue when generating multiple PDFs
 * 🐞 Bug: Fix PHP errors from malformed PDF link parameters
 * 🐞 Bug: Fix a PHP error when the uninstaller can't remove a folder
+* 🐞 Bug: Fix a PHP error when a List field holds an unexpected value
+* 🐞 Bug: Fix a PHP error in the Products table when an option has no price
+
+Special thanks goes to Christopher Miller.
 
 ### 6.18.1
 * 🧹 Housekeeping: Update the PDF library
