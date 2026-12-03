@@ -94,6 +94,38 @@ class Test_Field_Consent extends TestCase {
 		$this->assertStringContainsString( 'consent-accepted-label', $this->pdf_field->html() );
 	}
 
+	public function test_missing_revision_description_is_empty() {
+		$gf_field = new class( $this->gf_field ) extends \GF_Field_Consent {
+			public function get_field_description_from_revision( $revision_id ) {
+				return null;
+			}
+		};
+
+		$entry = [
+			'form_id'            => $this->form['id'],
+			'id'                 => '0',
+			$gf_field->id . '.1' => '1',
+			$gf_field->id . '.2' => '',
+			$gf_field->id . '.3' => '1',
+		];
+
+		$deprecations = [];
+		set_error_handler( function ( $errno, $errstr ) use ( &$deprecations ) {
+			$deprecations[] = $errstr;
+
+			return true;
+		}, E_DEPRECATED );
+
+		try {
+			$value = ( new Field_Consent( $gf_field, $entry, \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() ) )->value();
+		} finally {
+			restore_error_handler();
+		}
+
+		$this->assertSame( [], $deprecations );
+		$this->assertSame( '', $value['description'] );
+	}
+
 	/**
 	 * @dataProvider provider_description_placement
 	 */
