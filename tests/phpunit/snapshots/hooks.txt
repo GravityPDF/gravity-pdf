@@ -53,6 +53,7 @@ action gfpdf_settings_sub_menu 0
 action gfpdf_skipped_html_render 2
 action gfpdf_version_changed 2
 action gfpdf_view_or_download_pdf 3
+action gpdf_sl_package_unverified 2
 filter $hook_name ?
 filter 'gform_form_pre_results_'.$form_id 1
 filter 'gform_order_label_'.$form_id 2
@@ -252,7 +253,6 @@ filter gfpdf_wp_kses_allowed_html 1
 filter gfpdf_wp_kses_allowed_pdf_protocols 1
 filter gfpdf_wp_kses_allowed_pdf_styles 1
 filter gpdf_mpdf_font_descriptor 1
-filter gpdf_sl_api_request_verify_ssl 2
 filter gpdf_sl_plugin_updater_api_params 3
 filter gpdf_sl_plugin_updater_api_response 3
 filter gravitypdf_registered_tooltips 1
