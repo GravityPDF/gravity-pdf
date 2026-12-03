@@ -783,6 +783,30 @@ class Helper_Misc {
 	}
 
 	/**
+	 * Convert an entry's uploaded file URL to a path, including Gravity Forms upload folders outside the web root
+	 *
+	 * @param string $url
+	 * @param int    $entry_id
+	 *
+	 * @return string|boolean Path on success or false on failure
+	 *
+	 * @since 6.18.2
+	 */
+	public function convert_entry_upload_url_to_path( $url, $entry_id ) {
+		$root = Local_Files::get_file_upload_root( $url, (int) $entry_id );
+		if ( $root !== null ) {
+			$path = str_replace( $root['url'], $root['path'], $url );
+
+			/* Local paths only */
+			if ( strpos( $path, '://' ) === false && is_file( $path ) && Local_Files::is_allowed( $path, [ $root['path'] ] ) ) {
+				return $path;
+			}
+		}
+
+		return $this->convert_url_to_path( $url );
+	}
+
+	/**
 	 * Attempt to convert the current path to a URL
 	 *
 	 * @param string $path The path to convert

@@ -76,6 +76,112 @@ class Test_Local_Files extends TestCase {
 		}
 	}
 
+	public function test_convert_entry_upload_url_to_path_maps_the_gravity_forms_upload_folder() {
+		$dir      = get_temp_dir() . 'gfpdf-gf-out-' . uniqid();
+		$file     = $dir . '/image.png';
+		$outside  = get_temp_dir() . 'gfpdf-gf-outside-' . uniqid() . '.png';
+		$url      = 'http://example.org/qa-gf-out/image.png';
+		$entry_id = random_int( 100000, 999999 );
+		wp_mkdir_p( $dir );
+		touch( $file );
+		touch( $outside );
+
+		gform_update_meta(
+			$entry_id,
+			\GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $url ),
+			[
+				'path' => $dir,
+				'url'  => 'http://example.org/qa-gf-out',
+			],
+			1
+		);
+
+		try {
+			if ( Local_Files::is_allowed( $dir ) ) {
+				$this->markTestSkipped( 'The temp folder is inside an allowed folder' );
+			}
+
+			$this->assertFalse( $this->misc->convert_url_to_path( $url ) );
+			$this->assertSame( $file, $this->misc->convert_entry_upload_url_to_path( $url, $entry_id ) );
+			$this->assertFalse( $this->misc->convert_entry_upload_url_to_path( 'http://example.org/qa-gf-out/../' . wp_basename( $outside ), $entry_id ) );
+
+			/* Other files still map through the usual folders */
+			$plugin_file = PDF_PLUGIN_DIR . 'src/assets/images/cap-paws-sitting.png';
+			$this->assertSame( $plugin_file, $this->misc->convert_entry_upload_url_to_path( PDF_PLUGIN_URL . 'src/assets/images/cap-paws-sitting.png', $entry_id ) );
+		} finally {
+			unlink( $outside );
+			unlink( $file );
+			rmdir( $dir );
+		}
+	}
+
+	public function test_get_file_upload_root_reads_the_entry_meta() {
+		$url      = 'http://example.org/qa-gf-out/image.png';
+		$entry_id = random_int( 100000, 999999 );
+		$meta_key = \GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $url );
+
+		$this->assertNull( Local_Files::get_file_upload_root( $url, 0 ) );
+
+		gform_update_meta( $entry_id, $meta_key, [ 'path' => '/srv/gf', 'url' => 'http://example.org/qa-gf-out' ], 1 );
+		$this->assertSame(
+			[
+				'url'  => 'http://example.org/qa-gf-out/',
+				'path' => '/srv/gf/',
+			],
+			Local_Files::get_file_upload_root( $url, $entry_id )
+		);
+
+		gform_update_meta( $entry_id, $meta_key, [ 'path' => '', 'url' => 'http://example.org/qa-gf-out' ], 1 );
+		$this->assertNull( Local_Files::get_file_upload_root( $url, $entry_id ) );
+	}
+
+	public function test_get_entry_upload_folders_returns_the_recorded_folders_not_already_allowed() {
+		$entry_id = random_int( 100000, 999999 );
+		$base     = 'http://example.org/qa-gf-out/';
+		$uploads  = wp_upload_dir()['basedir'] . '/gravity_forms/qa';
+		$recorded = [
+			'one.png'    => '/srv/gf-out',
+			'two.png'    => '/srv/gf-out',
+			'three.png'  => '/srv/gf-other',
+			'inside.png' => $uploads,
+		];
+
+		/* unrecorded.png has no upload record, so Gravity Forms falls back to its own folder inside uploads */
+		foreach ( $recorded as $file => $path ) {
+			gform_update_meta( $entry_id, \GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $base . $file ), [ 'path' => $path, 'url' => $base ], 1 );
+		}
+
+		$form  = [
+			'id'     => 1,
+			'fields' => [
+				new \GF_Field_FileUpload( [ 'id' => 1 ] ),
+				new \GF_Field_FileUpload( [ 'id' => 2, 'multipleFiles' => true ] ),
+				new \GF_Field_Text( [ 'id' => 3 ] ),
+			],
+		];
+		$entry = [
+			'id' => $entry_id,
+			'1'  => $base . 'one.png',
+			'2'  => wp_json_encode( [ $base . 'two.png', $base . 'three.png', $base . 'inside.png', $base . 'unrecorded.png', 'not a url' ] ),
+			'3'  => 'http://example.org/qa-gf-text/four.png',
+		];
+
+		$this->assertSame( [ '/srv/gf-out/', '/srv/gf-other/' ], Local_Files::get_entry_upload_folders( $form, $entry ) );
+		$this->assertSame( [], Local_Files::get_entry_upload_folders( $form, [ 'id' => 0 ] + $entry ) );
+		$this->assertSame( [], Local_Files::get_entry_upload_folders( [], $entry ) );
+	}
+
+	public function test_get_entry_upload_folders_includes_image_hopper_fields() {
+		$entry_id = random_int( 100000, 999999 );
+		$url      = 'http://example.org/qa-gf-out/hopper.png';
+		$hopper   = new class( [ 'id' => 1 ] ) extends \GF_Field_FileUpload {
+			public $type = 'image_hopper';
+		};
+		gform_update_meta( $entry_id, \GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $url ), [ 'path' => '/srv/gf-hopper', 'url' => 'http://example.org/qa-gf-out' ], 1 );
+
+		$this->assertSame( [ '/srv/gf-hopper/' ], Local_Files::get_entry_upload_folders( [ 'fields' => [ $hopper ] ], [ 'id' => $entry_id, '1' => wp_json_encode( [ $url ] ) ] ) );
+	}
+
 	public function test_convert_url_to_path_never_stats_a_stream_wrapper() {
 		stream_wrapper_register( 'gfpdftest', Recording_Stream_Wrapper::class );
 		Recording_Stream_Wrapper::$stats = [];
