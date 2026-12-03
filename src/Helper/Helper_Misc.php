@@ -791,6 +791,47 @@ class Helper_Misc {
 	}
 
 	/**
+	 * The upload folders Gravity Forms recorded for an entry's File Upload-based fields, when not already allowed
+	 *
+	 * @param array|mixed $form
+	 * @param array|mixed $entry
+	 *
+	 * @return string[]
+	 *
+	 * @since 6.18.2
+	 */
+	public function get_entry_upload_folders( $form, $entry ): array {
+		$entry_id = (int) ( $entry['id'] ?? 0 );
+		if ( $entry_id < 1 ) {
+			return [];
+		}
+
+		$folders = [];
+		foreach ( \GFAPI::get_fields_by_type( $form, [ 'fileupload', 'image_hopper', 'image_hopper_post' ] ) as $field ) {
+			/* An inactive add-on's field has no to_array() */
+			if ( ! $field instanceof \GF_Field_FileUpload ) {
+				continue;
+			}
+
+			foreach ( $field->to_array( \GFFormsModel::get_lead_field_value( $entry, $field ) ) as $url ) {
+				$root = is_string( $url ) ? $this->gform->get_file_upload_root( $url, $entry_id ) : null;
+				if ( $root !== null ) {
+					$folders[ $root['path'] ] = $root['path'];
+				}
+			}
+		}
+
+		return array_values(
+			array_filter(
+				$folders,
+				function ( $folder ) {
+					return ! $this->is_allowed_local_file( $folder );
+				}
+			)
+		);
+	}
+
+	/**
 	 * Swap a URL base for its folder and return the path if it is an allowed local file
 	 *
 	 * @param string   $url

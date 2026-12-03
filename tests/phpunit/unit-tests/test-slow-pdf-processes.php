@@ -618,6 +618,40 @@ class Test_Slow_PDF_Processes extends WP_UnitTestCase {
 		$this->assertSame( $gfpdf->misc->get_allowed_local_folders(), $config['allowedLocalPaths'] );
 	}
 
+	public function test_init_allows_the_entry_upload_folders_outside_the_web_root() {
+		$entry = [
+			'id'      => random_int( 100000, 999999 ),
+			'form_id' => 1,
+			'1'       => 'http://example.org/qa-gf-out/one.png',
+		];
+		$form  = [
+			'id'     => 1,
+			'fields' => [ new \GF_Field_FileUpload( [ 'id' => 1 ] ) ],
+		];
+		gform_update_meta( $entry['id'], \GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $entry['1'] ), [ 'path' => '/srv/gf-out', 'url' => 'http://example.org/qa-gf-out' ], 1 );
+
+		$config = [];
+		add_filter(
+			'gfpdf_current_form_object',
+			function () use ( $form ) {
+				return $form;
+			}
+		);
+		add_filter(
+			'gfpdf_mpdf_class_config',
+			function ( $settings ) use ( &$config ) {
+				$config = $settings;
+
+				return $settings;
+			}
+		);
+
+		$results = $this->create_form_and_entries();
+		$this->get_pdf_helper( $entry, $results['form']['gfpdf_form_settings']['555ad84787d7e'] )->init();
+
+		$this->assertSame( '/srv/gf-out/', end( $config['allowedLocalPaths'] ) );
+	}
+
 	public function test_init_recreates_a_deleted_tmp_folder_with_its_protection() {
 		global $gfpdf;
 
