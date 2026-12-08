@@ -207,9 +207,10 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 
 		$marker = '%' . $wpdb->esc_like( static::LEGACY_URL_MARKER ) . '%';
 
+		/* A binary pattern skips the slow collation. The endpoint only ever read a lowercase `gf_pdf` */
 		$forms = static::scan_forms(
 			'meta.form_id',
-			'meta.display_meta LIKE %s OR meta.confirmations LIKE %s OR meta.notifications LIKE %s',
+			'meta.display_meta LIKE CAST(%s AS BINARY) OR meta.confirmations LIKE CAST(%s AS BINARY) OR meta.notifications LIKE CAST(%s AS BINARY)',
 			[ $marker, $marker, $marker ]
 		);
 
@@ -352,8 +353,9 @@ class Deprecation_V3 implements Helper_Interface_Deprecated_Features {
 		/* A form configured with a template carries its ID somewhere in the stored form, so a LIKE per template
 		   narrows the scan to the rows worth reading — the whole form travels back, and on a site of any size
 		   that is most of what the query costs. Which template each PDF actually selects is a JSON value, so the
-		   decode below is what settles it */
-		$criteria = implode( ' OR ', array_fill( 0, count( $usage ), 'meta.display_meta LIKE %s' ) );
+		   decode below is what settles it. A binary pattern skips the collation, which made each LIKE a slow pass
+		   over every form, and the decode is case-sensitive anyway */
+		$criteria = implode( ' OR ', array_fill( 0, count( $usage ), 'meta.display_meta LIKE CAST(%s AS BINARY)' ) );
 		$values   = array_map(
 			static function ( $id ) use ( $wpdb ) {
 				return '%' . $wpdb->esc_like( $id ) . '%';
