@@ -546,7 +546,7 @@ jobs:
     env:
       # Over all of `needs`: visual-regression skips off lock and gf-freshness off next, so a skip is not a failure.
       # The target is in the headline so a red `next` (an upcoming GF release) reads differently from a red lock.
-      HEADLINE: ${{ format('Gravity PDF Tests {0} (GF {1})', (!contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) && 'Completed' || 'Failed', needs.check_for_run_tests_label_in_pr.outputs.gf_target || '?') }}
+      HEADLINE: ${{ format('{0} (GF {1})', (!contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) && '✅ Gravity PDF Tests Completed' || '❌ Gravity PDF Tests Failed', needs.check_for_run_tests_label_in_pr.outputs.gf_target || '?') }}
       GF_LINE: ${{ needs.prebuild.outputs.gf_line || 'Gravity Forms `?` (prebuild failed)' }}
     steps:
       - name: Post Slack notification for scheduled run
