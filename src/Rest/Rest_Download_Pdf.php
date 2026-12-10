@@ -349,7 +349,7 @@ class Rest_Download_Pdf {
 		}
 
 		$entry = $this->gform->get_entry( $request->get_param( 'entry' ) );
-		if ( is_wp_error( $entry ) ) {
+		if ( is_wp_error( $entry ) || $this->is_entry_inactive( $entry ) ) {
 			return false;
 		}
 
@@ -361,19 +361,47 @@ class Rest_Download_Pdf {
 	/**
 	 * Authorise the GET route using the signed URL, which acts as a bearer token in place of a login
 	 *
+	 * @param WP_REST_Request $request
+	 *
 	 * @return bool|WP_Error
 	 *
 	 * @since 7.0
 	 */
-	public function download_item_permissions_check() {
-		if ( $this->url_signer->verify_current_request() ) {
-			return true;
+	public function download_item_permissions_check( $request ) {
+		if ( ! $this->url_signer->verify_current_request() ) {
+			return new WP_Error(
+				'rest_forbidden',
+				__( 'The PDF link is invalid or has expired.', 'gravity-pdf' ),
+				[ 'status' => 401 ]
+			);
 		}
 
-		return new WP_Error(
-			'rest_forbidden',
-			__( 'The PDF link is invalid or has expired.', 'gravity-pdf' ),
-			[ 'status' => 401 ]
-		);
+		$entry = $this->gform->get_entry( $request->get_param( 'entry' ) );
+		if ( ! is_wp_error( $entry ) && $this->is_entry_inactive( $entry ) ) {
+			return new WP_Error(
+				'inactive_entry',
+				__( 'The entry is not currently active.', 'gravity-pdf' ),
+				[ 'status' => 404 ]
+			);
+		}
+
+		return true;
+	}
+
+	/**
+	 * Whether the entry is trashed or spam and the current user can't view PDFs of inactive entries, matching the
+	 * PDF endpoint's middleware
+	 *
+	 * @param array $entry
+	 *
+	 * @return bool
+	 *
+	 * @since 7.0
+	 */
+	protected function is_entry_inactive( $entry ) {
+		/** @var Model_PDF $model_pdf */
+		$model_pdf = \GPDFAPI::get_pdf_class( 'model' );
+
+		return is_wp_error( $model_pdf->middle_entry_active( false, $entry, [] ) );
 	}
 }

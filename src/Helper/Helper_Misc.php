@@ -768,8 +768,12 @@ class Helper_Misc {
 			[ site_url(), ABSPATH ],
 		];
 
+		/* Compare without the scheme: these bases follow the current request's, which a stored URL may not */
+		$url_without_scheme = (string) preg_replace( '#^https?:#i', '', $url );
+
 		foreach ( $bases as [ $base_url, $base_path ] ) {
-			$try_path = str_replace( $base_url, $base_path, $url );
+			$try_path = str_replace( (string) preg_replace( '#^https?:#i', '', $base_url ), $base_path, $url_without_scheme );
+			$try_path = $try_path === $url_without_scheme ? $url : $try_path;
 
 			/* Local paths only */
 			if ( strpos( $try_path, '://' ) === false && is_file( $try_path ) && Local_Files::is_allowed( $try_path ) ) {
