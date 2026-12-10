@@ -174,9 +174,7 @@ class Model_Mergetags extends Helper_Abstract_Model {
 				[
 					'form_id'  => $form['id'] ?? 0,
 					'entry_id' => $entry['id'] ?? 0,
-
-					'tags'     => $matches,
-					'text'     => $text,
+					'tags'     => array_column( $matches, 0 ),
 				]
 			);
 
@@ -211,10 +209,10 @@ class Model_Mergetags extends Helper_Abstract_Model {
 						'PDF Mergetag is not valid',
 						[
 							'error'    => $error,
-							'tag'      => $tag,
+							'tag'      => $tag[0],
 							'form_id'  => $form['id'],
 							'entry_id' => $entry['id'],
-							'config'   => $config,
+							'pdf_id'   => $tag[1],
 						]
 					);
 

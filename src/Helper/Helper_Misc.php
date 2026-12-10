@@ -1330,8 +1330,6 @@ class Helper_Misc {
 			'Running AJAX Endpoint',
 			[
 				'type' => $endpoint_desc,
-				/* phpcs:ignore WordPress.Security.NonceVerification.Missing */
-				'post' => $_POST,
 			]
 		);
 

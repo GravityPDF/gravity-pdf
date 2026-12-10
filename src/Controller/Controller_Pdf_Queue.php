@@ -206,8 +206,10 @@ class Controller_Pdf_Queue extends Helper_Abstract_Controller {
 				$this->log->notice(
 					'Gravity Forms Notification Delayed for Async Processing',
 					[
-						'notification' => $notification,
-						'pdf'          => $pdf,
+						'form_id'         => $form['id'],
+						'entry_id'        => $entry['id'],
+						'notification_id' => $notification['id'] ?? '',
+						'pdf_id'          => $pdf['id'],
 					]
 				);
 
@@ -365,7 +367,9 @@ class Controller_Pdf_Queue extends Helper_Abstract_Controller {
 		$this->log->notice(
 			'PDF Background Processing Queue',
 			[
-				'queue' => $queue_data,
+				'form_id'  => $form['id'],
+				'entry_id' => $entry['id'],
+				'tasks'    => array_column( $queue_data, 'id' ),
 			]
 		);
 

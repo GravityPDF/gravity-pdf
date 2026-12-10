@@ -349,8 +349,8 @@ class Model_Form_Settings extends Helper_Abstract_Model {
 			$this->log->error(
 				'Invalid Data.',
 				[
-					'post' => $input,
-					'pid'  => $pdf_id,
+					'form_id' => $form_id,
+					'pdf_id'  => $pdf_id,
 				]
 			);
 
@@ -391,9 +391,8 @@ class Model_Form_Settings extends Helper_Abstract_Model {
 			$this->log->notice(
 				'Successfully Saved Form PDF Settings.',
 				[
-					'form_id'  => $form_id,
-					'pdf_id'   => $pdf_id,
-					'settings' => $sanitized,
+					'form_id' => $form_id,
+					'pdf_id'  => $pdf_id,
 				]
 			);
 
