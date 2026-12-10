@@ -772,6 +772,7 @@ class GFPDF\Helper\Licensing\EDD_SL_Plugin_Updater
     public function show_changelog()
     public function show_update_notification($file, $plugin)
     public function standardize_api_response($response)
+    public function verify_package_download($reply, $package, $upgrader, $hook_extra)
     public function verify_ssl()
 
 class GFPDF\Model\Model_Form_Settings extends GFPDF\Helper\Helper_Abstract_Model
