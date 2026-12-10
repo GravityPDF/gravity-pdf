@@ -960,7 +960,7 @@ class Test_Addon extends WP_UnitTestCase {
 		do_action( 'init' );
 
 		$updater = $this->addon->get_plugin_updater();
-		$package = (object) [ 'new_version' => '2.0', 'package' => 'https://store.com/download/123' ];
+		$package = (object) [ 'new_version' => '2.0', 'package' => 'https://composer.gravitypdf.com/download/123' ];
 
 		update_site_option(
 			$updater->get_network_cache_key(),
