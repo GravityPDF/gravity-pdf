@@ -117,8 +117,8 @@ add_action(
 		\GPDFAPI::get_log_class()->error(
 			"Update refused: the package couldn't be verified",
 			[
-				'package' => $package,
-				'reason'  => $reason,
+				'url'    => $package,
+				'reason' => $reason,
 			]
 		);
 	},
