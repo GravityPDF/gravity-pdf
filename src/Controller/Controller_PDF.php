@@ -422,7 +422,7 @@ class Controller_PDF extends Helper_Abstract_Controller implements Helper_Interf
 	 *
 	 * @return bool
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	protected function is_read_request() {
 		return in_array( $_SERVER['REQUEST_METHOD'] ?? 'GET', [ 'GET', 'HEAD' ], true );

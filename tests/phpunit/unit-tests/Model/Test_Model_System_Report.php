@@ -94,7 +94,7 @@ class Test_Model_System_Report extends WP_UnitTestCase {
 	/**
 	 * @dataProvider provider_public_tmp_directory_access_responses
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	public function test_public_tmp_directory_access_responses( $response, $expected ) {
 		add_filter( 'pre_http_request', fn() => $response );

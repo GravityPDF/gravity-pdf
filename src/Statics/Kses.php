@@ -101,7 +101,7 @@ class Kses {
 	 *
 	 * @return string
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	private static function normalise_attributes( $html, $protocols ) {
 		return preg_replace_callback(

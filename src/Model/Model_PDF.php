@@ -392,7 +392,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 *
 	 * @return string[] [ PDF ID, entry ID ]; empty string if absent
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	protected function get_pdf_ids_from_url( $url ) {
 		$parts = wp_parse_url( $url );
@@ -437,7 +437,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 *
 	 * @return boolean|object
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	public function middle_entry_active( $action, $entry, $settings ) {
 		if ( ! is_wp_error( $action ) && ( $entry['status'] ?? 'active' ) !== 'active' && ! $this->can_user_view_pdf_with_capabilities() ) {

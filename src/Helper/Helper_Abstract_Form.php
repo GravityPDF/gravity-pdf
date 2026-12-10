@@ -156,7 +156,7 @@ abstract class Helper_Abstract_Form {
 	 *
 	 * @return array{url: string, path: string}|null Both with a trailing slash
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	public function get_file_upload_root( $url, $entry_id ): ?array {
 		if ( $entry_id < 1 || ! is_callable( [ '\GF_Field_FileUpload', 'get_file_upload_path_info' ] ) ) {

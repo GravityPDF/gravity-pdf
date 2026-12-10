@@ -925,7 +925,7 @@ class Helper_Templates {
 	 *
 	 * @return bool
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	protected function is_file_in_folder( $file, $folder ): bool {
 		if ( $file === false ) {

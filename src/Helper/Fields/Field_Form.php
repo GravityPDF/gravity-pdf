@@ -107,7 +107,7 @@ class Field_Form extends Helper_Abstract_Fields {
 	 *
 	 * @return bool
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	protected function is_child_entry( $entry ) {
 		/* Same status rule GP Nested Forms uses to list a parent's children */
@@ -141,7 +141,7 @@ class Field_Form extends Helper_Abstract_Fields {
 	 *
 	 * @return mixed
 	 *
-	 * @since 6.19.0
+	 * @since 6.18.2
 	 */
 	protected function get_entry_meta( $entry, $key ) {
 		return $entry[ $key ] ?? gform_get_meta( $entry['id'], $key );
