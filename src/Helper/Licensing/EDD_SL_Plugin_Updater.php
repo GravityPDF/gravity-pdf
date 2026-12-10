@@ -56,6 +56,9 @@ class EDD_SL_Plugin_Updater {
 		'no_activations_left',
 	];
 
+	/* The only host update packages may come from; serves `{zip}.sha256` beside each one */
+	protected const PACKAGE_HOST = 'composer.gravitypdf.com';
+
 	/**
 	 * Class constructor.
 	 *
@@ -83,6 +86,7 @@ class EDD_SL_Plugin_Updater {
 		add_filter( 'plugins_api', [ $this, 'plugins_api_filter' ], 10, 3 );
 		add_action( 'after_plugin_row', [ $this, 'show_update_notification' ], 10, 2 );
 		add_action( 'admin_init', [ $this, 'show_changelog' ] );
+		add_filter( 'upgrader_pre_download', [ $this, 'verify_package_download' ], 10, 4 );
 	}
 
 	/**
@@ -839,14 +843,154 @@ class EDD_SL_Plugin_Updater {
 	}
 
 	/**
-	 * Returns if the SSL of the store should be verified.
+	 * Always true: licensing API requests always verify TLS
 	 *
 	 * @return bool
 	 *
 	 * @since  1.6.13
+	 * @since  6.18.2 The `gpdf_sl_api_request_verify_ssl` filter is removed
 	 */
 	public function verify_ssl() {
-		return (bool) apply_filters( 'gpdf_sl_api_request_verify_ssl', true, $this );
+		return true;
+	}
+
+	/**
+	 * Whether a package URL is HTTPS on PACKAGE_HOST's default port
+	 *
+	 * @param mixed $url
+	 *
+	 * @return bool
+	 *
+	 * @since 6.18.2
+	 */
+	protected function is_trusted_package_url( $url ) {
+		if ( ! is_string( $url ) ) {
+			return false;
+		}
+
+		$parts = wp_parse_url( $url );
+
+		return 'https' === strtolower( $parts['scheme'] ?? '' )
+			&& self::PACKAGE_HOST === strtolower( $parts['host'] ?? '' )
+			&& 443 === ( $parts['port'] ?? 443 );
+	}
+
+	/**
+	 * Blank untrusted package URLs
+	 *
+	 * @param \stdClass $response
+	 *
+	 * @return void
+	 *
+	 * @since 6.18.2
+	 */
+	protected function remove_untrusted_package( $response ) {
+		foreach ( [ 'package', 'download_link' ] as $field ) {
+			if ( ! empty( $response->$field ) && ! $this->is_trusted_package_url( $response->$field ) ) {
+				$response->$field = '';
+			}
+		}
+	}
+
+	/**
+	 * Refuse this plugin's off-host packages, and any PACKAGE_HOST package that fails its SHA-256 check
+	 *
+	 * Updates install from the update_plugins transient, which skips standardize_api_response(). Only the package URL
+	 * is pinned, not redirects core's download follows.
+	 *
+	 * @param mixed $reply False unless an earlier filter handled the download
+	 * @param mixed $package
+	 * @param mixed $upgrader
+	 * @param mixed $hook_extra
+	 *
+	 * @return mixed
+	 *
+	 * @since 6.18.2
+	 */
+	public function verify_package_download( $reply, $package, $upgrader, $hook_extra ) {
+		/* An empty package (e.g. a lapsed licence) falls through to core's "package not available" error */
+		if ( false !== $reply || empty( $package ) ) {
+			return $reply;
+		}
+
+		if ( ! $this->is_trusted_package_url( $package ) ) {
+			if ( ( $hook_extra['plugin'] ?? '' ) !== $this->name ) {
+				return $reply;
+			}
+
+			$message = esc_html__( "This update didn't come from Gravity PDF, so it wasn't installed. Check for updates and try again.", 'gravity-pdf' );
+
+			return new \WP_Error( 'gpdf_untrusted_package', $message );
+		}
+
+		/* Any plugin's package: a loaded Gravity PDF plugin covers add-ons not loaded for their update (e.g. Multisite) */
+		$checksum = $upgrader instanceof \WP_Upgrader ? $this->get_package_checksum( $package ) : '';
+		if ( '' === $checksum ) {
+			$message = esc_html__( "Gravity PDF couldn't confirm this update is genuine, so it wasn't installed. Try again later.", 'gravity-pdf' );
+
+			return new \WP_Error( 'gpdf_package_unverified', $message );
+		}
+
+		/* Same download, feedback and error as core's own package download */
+		$upgrader->skin->feedback( 'downloading_package', $package );
+		$file = download_url( $package, 300 );
+		if ( is_wp_error( $file ) ) {
+			return new \WP_Error( 'download_failed', $upgrader->strings['download_failed'], $file->get_error_message() );
+		}
+
+		if ( ! hash_equals( $checksum, (string) hash_file( 'sha256', $file ) ) ) {
+			wp_delete_file( $file );
+			$this->log_unverified_package( $package, "the package doesn't match its SHA-256" );
+			$message = esc_html__( "This update doesn't match the official Gravity PDF release, so it wasn't installed. Try again.", 'gravity-pdf' );
+
+			return new \WP_Error( 'gpdf_package_checksum_mismatch', $message );
+		}
+
+		return $file;
+	}
+
+	/**
+	 * SHA-256 from `{package}.sha256` (query string kept), or ''
+	 *
+	 * @param string $package
+	 *
+	 * @return string
+	 *
+	 * @since 6.18.2
+	 */
+	protected function get_package_checksum( $package ) {
+		/* `.sha256` goes before any query string or fragment */
+		$response = wp_safe_remote_get( preg_replace( '/(?=[?#]|$)/', '.sha256', $package, 1 ), [ 'timeout' => 10 ] );
+
+		$status = wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $status ) {
+			$this->log_unverified_package( $package, is_wp_error( $response ) ? $response->get_error_message() : "HTTP $status" );
+
+			return '';
+		}
+
+		if ( ! preg_match( '/^\s*([a-f0-9]{64})\b/i', wp_remote_retrieve_body( $response ), $match ) ) {
+			$this->log_unverified_package( $package, 'the checksum file holds no SHA-256' );
+
+			return '';
+		}
+
+		return strtolower( $match[1] );
+	}
+
+	/**
+	 * Announce that a package couldn't be verified, so its update is refused; gravity-pdf-updater.php logs it
+	 *
+	 * @param string $package
+	 * @param string $reason
+	 *
+	 * @return void
+	 *
+	 * @since 6.18.2
+	 */
+	protected function log_unverified_package( $package, $reason ) {
+		/* The query string can hold a licence key */
+		do_action( 'gpdf_sl_package_unverified', strtok( $package, '?#' ), $reason );
 	}
 
 	/**
@@ -938,6 +1082,9 @@ class EDD_SL_Plugin_Updater {
 				$response->$key = (array) $section;
 			}
 		}
+
+		/* After the sections loop, which can overwrite any property; installs re-check in verify_package_download() */
+		$this->remove_untrusted_package( $response );
 
 		/* This is required for your plugin to support auto-updates in WordPress 5.5. */
 		$response->plugin = $this->name;

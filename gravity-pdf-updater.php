@@ -103,6 +103,30 @@ add_action(
 
 
 /**
+ * Log an update refused because its package couldn't be verified
+ *
+ * @since 6.18.2
+ */
+add_action(
+	'gpdf_sl_package_unverified',
+	function ( $package, $reason ) {
+		if ( ! class_exists( 'GPDFAPI' ) ) {
+			return;
+		}
+
+		\GPDFAPI::get_log_class()->error(
+			"Update refused: the package couldn't be verified",
+			[
+				'url'    => $package,
+				'reason' => $reason,
+			]
+		);
+	},
+	10,
+	2
+);
+
+/**
  * Remove dismissible message about upgrading
  *
  * @since 6.12.0
