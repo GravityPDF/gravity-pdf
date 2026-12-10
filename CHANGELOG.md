@@ -8,6 +8,7 @@
 * 🔒 Security: Harden PDF appearance settings
 * 🔒 Security: Randomize PDF temporary folder names
 * 🔒 Security: Harden the PDF settings pages
+* 🔒 Security: Only install updates from the Gravity PDF package server and verify their checksums
 * 🧹 Housekeeping: Add inline description clarifying how Logged Out Timeout works
 * 🧹 Housekeeping: Skip loading Algolia analytics on the Help tab
 * 🧹 Housekeeping: Give the deprecated mPDF class the same PDF settings as Gravity PDF
@@ -25,6 +26,7 @@
 * 🐞 Bug: Fix a PHP error when a List field holds an unexpected value
 * 🐞 Bug: Fix a PHP error in the Products table when an option has no price
 * 🐞 Bug: Fix a PHP notice in the Consent field when a form revision has no description
+* 💻 Developer: Remove the `gpdf_sl_api_request_verify_ssl` filter. Requests to the Gravity PDF licensing API now always verify SSL certificates
 
 Special thanks goes to Christopher Miller.
 
