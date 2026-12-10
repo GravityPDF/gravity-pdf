@@ -78,7 +78,7 @@ filter 'gfpdf_settings_'.$tab.'_sanitize' 1
 filter 'gfpdf_settings_sanitize_'.$type 4
 filter 'gfpdf_update_option_'.$key 2
 filter ['gform_is_asynchronous_notifications_enabled',$form['id']] 6
-filter ['gpnf_should_use_static_value',$this->field->formId,$this->field->id] 3
+filter ['gpnf_should_use_static_value',$field->formId,$field->id] 3
 filter gform_address_display_format 2
 filter gform_admin_pre_render 1
 filter gform_entry_field_value 4
