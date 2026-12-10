@@ -1314,7 +1314,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$records = $log->getRecords();
 		$this->assertCount( 1, $records );
-		$this->assertSame( self::PACKAGE, $records[0]['context']['package'] );
+		$this->assertSame( self::PACKAGE, $records[0]['context']['url'] );
 		$this->assertSame( "the package doesn't match its SHA-256", $records[0]['context']['reason'] );
 	}
 
@@ -1438,7 +1438,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$records = $log->getRecords();
 		$this->assertCount( 1, $records );
-		$this->assertSame( self::PACKAGE, $records[0]['context']['package'] );
+		$this->assertSame( self::PACKAGE, $records[0]['context']['url'] );
 		$this->assertSame( $reason, $records[0]['context']['reason'] );
 	}
 
