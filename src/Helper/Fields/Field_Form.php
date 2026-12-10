@@ -10,7 +10,6 @@ use GFPDF\Helper\Helper_Field_Container;
 use GFPDF\Helper\Helper_Field_Container_Gf25;
 use GFPDF\Helper\Helper_Misc;
 use GP_Field_Nested_Form;
-use GPNF_Entry;
 use GPDFAPI;
 
 /**
@@ -110,19 +109,24 @@ class Field_Form extends Helper_Abstract_Fields {
 	 * @since 6.18.2
 	 */
 	protected function is_child_entry( $entry ) {
-		/* Same status rule GP Nested Forms uses to list a parent's children */
-		$status = ( $this->entry['status'] ?? '' ) === 'trash' ? 'trash' : 'active';
-		if ( (int) $entry['form_id'] !== (int) $this->field->gpnfForm || $entry['status'] !== $status ) {
+		$field = $this->field;
+		if ( ! $field instanceof GF_Field ) {
 			return false;
 		}
 
-		if ( (string) $this->get_entry_meta( $entry, 'gpnf_entry_nested_form_field' ) !== (string) $this->field->id ) {
+		/* Same status rule GP Nested Forms uses to list a parent's children */
+		$status = ( $this->entry['status'] ?? '' ) === 'trash' ? 'trash' : 'active';
+		if ( (int) $entry['form_id'] !== (int) $field->gpnfForm || $entry['status'] !== $status ) {
+			return false;
+		}
+
+		if ( (string) $this->get_entry_meta( $entry, 'gpnf_entry_nested_form_field' ) !== (string) $field->id ) {
 			return false;
 		}
 
 		if ( ! empty( $this->entry['id'] ) ) {
 			/* GP Nested Forms' own opt-in to trust the field's stored child IDs */
-			if ( gf_apply_filters( [ 'gpnf_should_use_static_value', $this->field->formId, $this->field->id ], false, $this->field, $this->entry ) ) {
+			if ( gf_apply_filters( [ 'gpnf_should_use_static_value', $field->formId, $field->id ], false, $field, $this->entry ) ) {
 				return true;
 			}
 
@@ -130,7 +134,9 @@ class Field_Form extends Helper_Abstract_Fields {
 		}
 
 		/* A parent not saved yet, e.g. in a preview, can only show the visitor's own children */
-		return is_callable( [ GPNF_Entry::class, 'can_current_user_edit_entry' ] ) && GPNF_Entry::can_current_user_edit_entry( $entry );
+		$can_edit = [ 'GPNF_Entry', 'can_current_user_edit_entry' ];
+
+		return is_callable( $can_edit ) && call_user_func( $can_edit, $entry );
 	}
 
 	/**

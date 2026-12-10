@@ -151,7 +151,7 @@ class Test_Field_Form extends TestCase {
 	}
 
 	protected function add_child( $status = 'active', $parent_id = '900', $field_id = '1' ) {
-		$id = \GFAPI::add_entry( [ 'form_id' => $this->form['id'], 'status' => $status, '1' => 'Child' ] );
+		$id = $this->gf_factory()->entry->create( [ 'form_id' => $this->form['id'], 'status' => $status, '1' => 'Child' ] );
 		$this->link( $id, $parent_id, $field_id );
 
 		return (int) $id;

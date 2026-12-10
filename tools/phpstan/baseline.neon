@@ -169,12 +169,6 @@ parameters:
 			path: ../../src/Controller/Controller_PDF.php
 
 		-
-			message: '#^Method GFPDF\\Controller\\Controller_PDF\:\:process_pdf_endpoint\(\) with return type void returns null but should not return anything\.$#'
-			identifier: return.void
-			count: 1
-			path: ../../src/Controller/Controller_PDF.php
-
-		-
 			message: '#^Property GFPDF\\Controller\\Controller_PDF\:\:\$gform \(GFPDF\\Helper\\Helper_Form\) does not accept GFPDF\\Helper\\Helper_Abstract_Form\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -1228,7 +1222,7 @@ parameters:
 		-
 			message: '#^Found usage of constant WP_CONTENT_URL\. Use content_url\(\) instead\.$#'
 			identifier: phpstanWP.wpConstant.fetch
-			count: 3
+			count: 2
 			path: ../../src/Helper/Helper_Misc.php
 
 		-

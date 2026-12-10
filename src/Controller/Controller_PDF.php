@@ -258,15 +258,15 @@ class Controller_PDF extends Helper_Abstract_Controller {
 
 		/* exit early if all the required URL parameters aren't met */
 		if ( empty( $GLOBALS['wp']->query_vars['gpdf'] ) || empty( $GLOBALS['wp']->query_vars['pid'] ) || empty( $GLOBALS['wp']->query_vars['lid'] ) ) {
-			return null;
+			return;
 		}
 
 		if ( is_array( $GLOBALS['wp']->query_vars['pid'] ) || is_array( $GLOBALS['wp']->query_vars['lid'] ) ) {
-			return null;
+			return;
 		}
 
 		if ( ! $this->is_read_request() ) {
-			return null;
+			return;
 		}
 
 		$pid    = $GLOBALS['wp']->query_vars['pid'];

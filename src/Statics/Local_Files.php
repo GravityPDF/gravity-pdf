@@ -48,14 +48,8 @@ class Local_Files {
 		 */
 		$folders = (array) apply_filters( 'gfpdf_allowed_local_folders', $folders );
 
-		return array_values(
-			array_filter(
-				$folders,
-				function ( $folder ) {
-					return is_string( $folder ) && $folder !== '';
-				}
-			)
-		);
+		/* A callback may return anything, so keep only non-empty strings */
+		return array_values( array_diff( array_filter( $folders, 'is_string' ), [ '' ] ) );
 	}
 
 	/**

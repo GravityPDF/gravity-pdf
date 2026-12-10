@@ -99,7 +99,7 @@ $include_product_styles = apply_filters( 'gfpdf_include_product_styles', true, $
 
 	body, th, td, li, a {
 		color: <?php echo esc_html( $font_colour ); ?>;
-		font-size: <?php echo esc_html( $font_size ); ?>pt;
+		font-size: <?php echo (float) $font_size; ?>pt;
 		font-family: <?php echo esc_html( $font ); ?>, sans-serif;
 	}
 

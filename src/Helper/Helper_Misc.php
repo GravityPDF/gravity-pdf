@@ -763,7 +763,7 @@ class Helper_Misc {
 		$upload = wp_upload_dir();
 		$bases  = [
 			[ $upload['baseurl'], $upload['basedir'] ],
-			[ WP_CONTENT_URL, WP_CONTENT_DIR ],
+			[ content_url(), WP_CONTENT_DIR ],
 			[ home_url(), Local_Files::get_home_folder() ],
 			[ site_url(), ABSPATH ],
 		];
