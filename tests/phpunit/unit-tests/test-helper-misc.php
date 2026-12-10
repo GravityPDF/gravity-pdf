@@ -225,6 +225,25 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_convert_url_to_path_ignores_a_scheme_differing_from_the_request() {
+		$path = PDF_PLUGIN_DIR . 'src/assets/images/cap-paws-sitting.png';
+		$url  = PDF_PLUGIN_URL . 'src/assets/images/cap-paws-sitting.png';
+
+		foreach ( [ 'http', 'https' ] as $scheme ) {
+			$this->assertSame( $path, $this->misc->convert_url_to_path( set_url_scheme( $url, $scheme ) ), $scheme );
+		}
+
+		$upload = wp_upload_dir();
+		$file   = $upload['path'] . '/gfpdf-' . uniqid() . '.png';
+		touch( $file );
+
+		try {
+			$this->assertSame( $file, $this->misc->convert_url_to_path( set_url_scheme( $upload['url'], 'https' ) . '/' . wp_basename( $file ) ) );
+		} finally {
+			unlink( $file );
+		}
+	}
+
 	public function test_convert_url_to_path_refuses_files_outside_allowed_folders() {
 		$upload = wp_upload_dir();
 		$dir    = get_temp_dir() . 'gfpdf-outside-' . uniqid();
