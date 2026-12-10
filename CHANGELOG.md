@@ -2,7 +2,7 @@
 
 ## Gravity PDF
 
-### 6.18.2
+### 6.19.0
 * 🔒 Security: Fix access control vulnerability in signed PDF URLs
 * 🔒 Security: Harden file loading in PDFs
 * 🔒 Security: Harden PDF appearance settings

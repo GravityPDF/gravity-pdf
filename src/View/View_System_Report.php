@@ -63,7 +63,7 @@ class View_System_Report extends Helper_Abstract_View {
 	 * @param bool|null $results Null shows a warning
 	 *
 	 * @since 6.0
-	 * @since 6.18.2 Accepts null
+	 * @since 6.19.0 Accepts null
 	 */
 	public function get_icon( ?bool $results ): string {
 		if ( $results === null ) {

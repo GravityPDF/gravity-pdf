@@ -781,7 +781,7 @@ class Helper_Misc {
 	 *
 	 * @return string|boolean Path on success or false on failure
 	 *
-	 * @since 6.18.2
+	 * @since 6.19.0
 	 */
 	public function convert_entry_upload_url_to_path( $url, $entry_id ) {
 		$root = $this->gform->get_file_upload_root( $url, (int) $entry_id );
@@ -798,7 +798,7 @@ class Helper_Misc {
 	 *
 	 * @return string[]
 	 *
-	 * @since 6.18.2
+	 * @since 6.19.0
 	 */
 	public function get_entry_upload_folders( $form, $entry ): array {
 		$entry_id = (int) ( $entry['id'] ?? 0 );
@@ -841,7 +841,7 @@ class Helper_Misc {
 	 *
 	 * @return string|null
 	 *
-	 * @since 6.18.2
+	 * @since 6.19.0
 	 */
 	protected function map_url_to_local_file( $url, $base_url, $base_path, array $extra_folders = [] ): ?string {
 		$path = str_replace( $base_url, $base_path, $url );
@@ -862,7 +862,7 @@ class Helper_Misc {
 	 *
 	 * @return bool
 	 *
-	 * @since 6.18.2
+	 * @since 6.19.0
 	 */
 	protected function is_allowed_local_file( $path, array $extra_folders = [] ): bool {
 		/* Compare both as given and resolved, so symlinked plugins, themes and uploads keep working */
@@ -897,7 +897,7 @@ class Helper_Misc {
 	 *
 	 * @internal Use the gfpdf_allowed_local_folders filter instead
 	 *
-	 * @since 6.18.2
+	 * @since 6.19.0
 	 */
 	public function get_allowed_local_folders(): array {
 		$folders = array_merge(
@@ -916,7 +916,7 @@ class Helper_Misc {
 		 *
 		 * @param string[] $folders Absolute folder paths
 		 *
-		 * @since 6.18.2
+		 * @since 6.19.0
 		 */
 		$folders = (array) apply_filters( 'gfpdf_allowed_local_folders', $folders );
 
@@ -935,7 +935,7 @@ class Helper_Misc {
 	 *
 	 * @return string
 	 *
-	 * @since 6.18.2
+	 * @since 6.19.0
 	 */
 	protected function get_home_folder(): string {
 		$home     = untrailingslashit( set_url_scheme( get_option( 'home' ), 'http' ) );
@@ -957,7 +957,7 @@ class Helper_Misc {
 	 *
 	 * @return string
 	 *
-	 * @since 6.18.2
+	 * @since 6.19.0
 	 */
 	protected function resolve_local_path( $path ): string {
 		$real = realpath( $path );
