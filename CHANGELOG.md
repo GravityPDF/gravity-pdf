@@ -4,6 +4,7 @@
 
 ### 6.19.0
 * 🔒 Security: Only install updates from the Gravity PDF package server and verify their checksums
+* 🐞 Bug: Load local images in PDFs when their link uses http and the site is viewed over https, or the reverse
 * 💻 Developer: Remove the `gpdf_sl_api_request_verify_ssl` filter. Requests to the Gravity PDF licensing API now always verify SSL certificates
 
 ### 6.18.2

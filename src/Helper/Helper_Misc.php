@@ -842,9 +842,14 @@ class Helper_Misc {
 	 * @return string|null
 	 *
 	 * @since 6.18.2
+	 * @since 6.19.0 Matches the base whatever the URL's http or https scheme
 	 */
 	protected function map_url_to_local_file( $url, $base_url, $base_path, array $extra_folders = [] ): ?string {
-		$path = str_replace( $base_url, $base_path, $url );
+		/* Compare on one scheme: most bases follow the current request's, which a stored URL may not */
+		$http_url = set_url_scheme( $url, 'http' );
+
+		$path = str_replace( set_url_scheme( $base_url, 'http' ), $base_path, $http_url );
+		$path = $path === $http_url ? $url : $path;
 
 		/* Local paths only */
 		if ( strpos( $path, '://' ) === false && is_file( $path ) && $this->is_allowed_local_file( $path, $extra_folders ) ) {
