@@ -1294,6 +1294,39 @@ class Test_PDF extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A refused PDF request is logged by ID, never with the entry or PDF settings
+	 *
+	 * @since 6.19.0
+	 */
+	public function test_process_pdf_logs_ids_on_failure() {
+		global $gfpdf;
+
+		$results = $this->create_form_and_entries();
+		$entry   = $results['entry'];
+		$refuse  = function () {
+			return new WP_Error( 'refused', 'Refused' );
+		};
+
+		$handler = new TestHandler();
+		$gfpdf->log->pushHandler( $handler );
+		add_filter( 'gfpdf_pdf_middleware', $refuse );
+
+		$this->model->process_pdf( 'missing', $entry['id'] );
+		$this->model->process_pdf( '556690c67856b', $entry['id'] );
+
+		remove_filter( 'gfpdf_pdf_middleware', $refuse );
+		$gfpdf->log->popHandler();
+
+		$contexts = array_column( $handler->getRecords(), 'context', 'message' );
+		$keys     = [ 'form_id', 'entry_id', 'pdf_id', 'WP_Error_Message', 'WP_Error_Code' ];
+
+		$this->assertSame( $keys, array_keys( $contexts['Invalid PDF Settings.'] ) );
+		$this->assertSame( 'missing', $contexts['Invalid PDF Settings.']['pdf_id'] );
+		$this->assertSame( $keys, array_keys( $contexts['PDF Authentication Failure.'] ) );
+		$this->assertSame( 'refused', $contexts['PDF Authentication Failure.']['WP_Error_Code'] );
+	}
+
+	/**
 	 * A PDF that fails to generate is noted on the entry, and logged without dumping the generator
 	 *
 	 * @since 6.17.1

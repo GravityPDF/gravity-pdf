@@ -8,6 +8,8 @@ use GFPDF\Helper\Helper_Abstract_Options;
 use GFPDF\Helper\Helper_Pdf_Queue;
 use GFPDF\Statics\Queue_Callbacks;
 use GFPDF\Tests\Concerns\CreatesPdfHelper;
+use GFPDF_Vendor\Monolog\Handler\TestHandler;
+use GFPDF_Vendor\Monolog\Logger;
 use WP_UnitTestCase;
 
 /**
@@ -156,6 +158,28 @@ class Test_Controller_Pdf_Queue extends WP_UnitTestCase {
 		while ( $callback !== false ) {
 			$callback = $this->queue->task( $callback );
 		}
+	}
+
+	/**
+	 * A broken queue item is logged by task ID, never with its callbacks or their arguments
+	 *
+	 * @since 6.19.0
+	 */
+	public function test_broken_queue_items_log_task_ids() {
+		$handler = new TestHandler();
+		$queue   = new Helper_Pdf_Queue( new Logger( 'test', [ $handler ] ) );
+		$next    = [
+			'id'   => 'next',
+			'func' => '__return_true',
+			'args' => [ [ 'entry' => [ 'id' => 1 ] ] ],
+		];
+
+		$this->assertFalse( $queue->task( [ [ 'func' => '__return_true' ], $next ] ) );
+		$this->assertFalse( $queue->task( [ [ 'id' => 'broken', 'func' => 'gfpdf_missing_function' ], $next ] ) );
+
+		$contexts = array_column( $handler->getRecords(), 'context', 'message' );
+		$this->assertSame( [ 'tasks' => [ 'next' ] ], $contexts['PDF queue ran with invalid queue item'] );
+		$this->assertSame( [ 'task' => 'broken', 'tasks' => [ 'next' ] ], $contexts['PDF queue ran with invalid callback'] );
 	}
 
 	/**

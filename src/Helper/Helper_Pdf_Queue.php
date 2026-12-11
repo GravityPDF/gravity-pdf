@@ -88,7 +88,7 @@ class Helper_Pdf_Queue extends GF_Background_Process {
 
 		/* Something went wrong so cancel queue */
 		if ( ! isset( $callback['id'], $callback['func'] ) ) {
-			$this->log->critical( 'PDF queue ran with invalid queue item', [ 'callbacks' => $callbacks ] );
+			$this->log->critical( 'PDF queue ran with invalid queue item', [ 'tasks' => array_column( $callbacks, 'id' ) ] );
 
 			return false;
 		}
@@ -105,8 +105,8 @@ class Helper_Pdf_Queue extends GF_Background_Process {
 			$this->log->critical(
 				'PDF queue ran with invalid callback',
 				[
-					'callback'  => $callback,
-					'callbacks' => $callbacks,
+					'task'  => $callback['id'],
+					'tasks' => array_column( $callbacks, 'id' ),
 				]
 			);
 
@@ -126,7 +126,6 @@ class Helper_Pdf_Queue extends GF_Background_Process {
 					$callback['id']
 				),
 				[
-					'args'      => ( isset( $callback['args'] ) ) ? $callback['args'] : [],
 					'exception' => $e->getMessage(),
 				]
 			);

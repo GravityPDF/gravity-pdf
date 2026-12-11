@@ -174,6 +174,98 @@ class Test_Redact_Processor extends WP_UnitTestCase {
 	}
 
 	/**
+	 * @dataProvider provider_secret_key_shapes
+	 */
+	public function test_redacts_secret_key_shapes( $key, $redacted ) {
+		$context = $this->processor()->context( [ $key => 'value' ] );
+
+		$this->assertSame( $redacted ? '[redacted]' : 'value', $context[ $key ] );
+	}
+
+	public function provider_secret_key_shapes() {
+		return [
+			'license_key'     => [ 'license_key', true ],
+			'licenseKey'      => [ 'licenseKey', true ],
+			'api-key'         => [ 'api-key', true ],
+			'key'             => [ 'key', true ],
+			'master_password' => [ 'master_password', true ],
+			'passwd'          => [ 'passwd', true ],
+			'client_secret'   => [ 'client_secret', true ],
+			'csrf_token'      => [ 'csrf_token', true ],
+			'signature'       => [ 'signature', true ],
+			'credentials'     => [ 'credentials', true ],
+			'form_id'         => [ 'form_id', false ],
+			'license_status'  => [ 'license_status', false ],
+			'monkey'          => [ 'monkey', false ],
+			'bypass_cache'    => [ 'bypass_cache', false ],
+		];
+	}
+
+	/**
+	 * Private and protected properties are matched by their plain names, and JsonSerializable objects by their data.
+	 */
+	public function test_redacts_object_properties() {
+		$object = new class() {
+			public $name             = 'kept';
+			protected $password      = 'hunter2';
+			private $edd_license_key = 'abc';
+		};
+
+		$serializable = new class() implements \JsonSerializable {
+			public function jsonSerialize(): array {
+				return [ 'access_token' => 'abc', 'status' => 'ok' ];
+			}
+		};
+
+		$context = $this->processor()->context( [ 'object' => $object, 'serializable' => $serializable ] );
+
+		$this->assertSame( [ 'name' => 'kept', 'password' => '[redacted]', 'edd_license_key' => '[redacted]' ], $context['object'] );
+		$this->assertSame( [ 'access_token' => '[redacted]', 'status' => 'ok' ], $context['serializable'] );
+	}
+
+	/**
+	 * @dataProvider provider_secret_pairs
+	 */
+	public function test_redacts_secret_pairs_outside_urls( $value, $expected ) {
+		$this->assertSame( $expected, $this->processor()->message( $value ) );
+	}
+
+	public function provider_secret_pairs() {
+		return [
+			'bare host'  => [ 'Requested example.com?signature=abc&pid=1', 'Requested example.com?signature=[redacted]&pid=1' ],
+			'key value'  => [ 'license_key=abc rejected', 'license_key=[redacted] rejected' ],
+			'json pair'  => [ 'Body {"license_key":"ab\\"c","status":"ok"}', 'Body {"license_key":"[redacted]","status":"ok"}' ],
+			'nonce pair' => [ 'nonce=abc pass=def', 'nonce=[redacted] pass=[redacted]' ],
+			'safe pairs' => [ 'pid=1 lid=2 monkey=3', 'pid=1 lid=2 monkey=3' ],
+		];
+	}
+
+	/**
+	 * The secret-key cache empties when full, and answers stay right on both sides of the reset.
+	 */
+	public function test_secret_key_cache_survives_overflow() {
+		$processor = $this->processor();
+		$probe     = [ 'password' => 'x', 'field_1' => 'kept' ];
+		$probed    = [ 'password' => '[redacted]', 'field_1' => 'kept' ];
+		$limit     = ( new \ReflectionClassConstant( Redact_Processor::class, 'SECRET_KEY_CACHE_LIMIT' ) )->getValue();
+
+		$this->assertSame( $probed, $processor->context( $probe ) );
+
+		/* Two resets, each triggered on an even index, so even indexes are secrets */
+		$input    = [];
+		$expected = [];
+		for ( $i = 0; $i <= 2 * $limit; $i++ ) {
+			$secret           = 0 === $i % 2;
+			$key              = ( $secret ? 'token_' : 'field_' ) . $i;
+			$input[ $key ]    = 'value';
+			$expected[ $key ] = $secret ? '[redacted]' : 'value';
+		}
+		$this->assertSame( $expected, $processor->context( $input ) );
+
+		$this->assertSame( $probed, $processor->context( $probe ) );
+	}
+
+	/**
 	 * set-cookie is a deny-key: a Set-Cookie header can carry a session secret.
 	 */
 	public function test_redacts_set_cookie_key() {
@@ -227,7 +319,10 @@ class Test_Redact_Processor extends WP_UnitTestCase {
 			'plain permalinks'    => [ "https://example.com/?gpdf=1&pid=632a486a7e7a8&lid=2160&action=download&print=1&signature=$signature", 'https://example.com/?gpdf=1&pid=632a486a7e7a8&lid=2160&action=download&print=1&signature=[redacted]' ],
 			'protocol-relative'   => [ "//example.com/pdf/1/2/?signature=$signature", '//example.com/pdf/1/2/?signature=[redacted]' ],
 			'mid-sentence'        => [ "Requested /pdf/1/2/?signature=$signature", 'Requested /pdf/1/2/?signature=[redacted]' ],
-			'quoted'              => [ "url=\"/pdf/1/2/?signature=$signature\"", 'url="/pdf/1/2/?signature=[redacted]' ],
+			'quoted'              => [ "url=\"/pdf/1/2/?signature=$signature\"", 'url="/pdf/1/2/?signature=[redacted]"' ],
+			'json-encoded'        => [ "{\"url\":\"https:\\/\\/example.com\\/pdf\\/1\\/2\\/?signature=$signature\",\"pid\":1}", '{"url":"https:\\/\\/example.com\\/pdf\\/1\\/2\\/?signature=[redacted]","pid":1}' ],
+			'html attribute'      => [ "<a href='/pdf/1/2/?expires=1&sig=abc'>PDF</a>", "<a href='/pdf/1/2/?expires=1&sig=[redacted]'>PDF</a>" ],
+			'after a question'    => [ 'Valid?https://example.com/file.zip?token=abc', 'Valid?https://example.com/file.zip?token=[redacted]' ],
 			'unknown secret name' => [ '/file.zip?X-Amz-Signature=abc&X-Amz-Credential=def', '/file.zip?X-Amz-Signature=[redacted]&X-Amz-Credential=[redacted]' ],
 			'safe name any case'  => [ '/?PID=632a486a7e7a8&Lid=2160', '/?PID=632a486a7e7a8&Lid=2160' ],
 			'value with no name'  => [ '/file.zip?abc123secret', '/file.zip?[redacted]' ],

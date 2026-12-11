@@ -5,6 +5,8 @@ declare( strict_types=1 );
 namespace GFPDF\Helper\Log;
 
 use GFPDF_Vendor\Monolog\Processor\ProcessorInterface;
+use JsonSerializable;
+use Throwable;
 
 /**
  * @package     Gravity PDF
@@ -27,8 +29,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *    secret interpolated into it ("License $key rejected", a signed URL in an error, a Bearer token echoed from an
  *    HTTP failure) is invisible to key redaction. So the message body is regex-scrubbed: license/hex shapes,
  *    bearer/OAuth/secret-key tokens, and URL query-string values (which carry signed-link secrets) are masked.
- *  - Keyed, recursive context redaction. A default deny-key set covers what the plugin actually emits, recursing into
- *    nested arrays and objects so ['response']['headers']['authorization'] is caught. String leaves under non-deny
+ *  - Keyed, recursive context redaction. A default deny-key set covers what the plugin actually emits, plus
+ *    secret-looking key shapes (*_key, *password*, *token*), recursing into nested arrays and objects so ['response']['headers']['authorization'] is caught. String leaves under non-deny
  *    keys are additionally scrub()'d (URL-query masking + secret patterns), so a raw non-JSON API body or
  *    string-encoded request body stored under a benign key ('response'/'body') can't leak a signed URL or echoed key.
  *    The gfpdf_logging_redact_keys filter (passed the logger slug) may only add keys (merged over the defaults so a
@@ -50,6 +52,9 @@ class Redact_Processor implements ProcessorInterface {
 
 	/* Bound recursion so a circular or pathologically-deep context graph can't exhaust the stack (DoS). */
 	private const MAX_DEPTH = 10;
+
+	/* The same keys recur on every record and pair, so is_secret_key() answers are cached up to this many keys */
+	private const SECRET_KEY_CACHE_LIMIT = 512;
 
 	/**
 	 * Default deny-keys (lower-case) for keyed context redaction: what the plugin actually emits, not just licensing.
@@ -73,6 +78,11 @@ class Redact_Processor implements ProcessorInterface {
 	];
 
 	/**
+	 * Key shapes redacted on top of the exact deny-keys (matched lower-case): *_key, *password*, *secret*, *token*, …
+	 */
+	private const KEY_PATTERN = '/(?:^|[_\-.]|api|license|private|access)key$|(?:^|_)pass$|passw(?:or)?d|passphrase|secret|token|signature|nonce|cookie|credential|authorization/';
+
+	/**
 	 * Message-body patterns masked wherever they appear.
 	 *
 	 * @var list<string>
@@ -90,6 +100,13 @@ class Redact_Processor implements ProcessorInterface {
 	 * @var array<string, true>
 	 */
 	private $keys;
+
+	/**
+	 * Memoised is_secret_key() results, emptied at SECRET_KEY_CACHE_LIMIT entries.
+	 *
+	 * @var array<string, bool>
+	 */
+	private $secret_keys = [];
 
 	/**
 	 * @param string $slug The logger slug, used to scope the redact-keys filter.
@@ -146,16 +163,37 @@ class Redact_Processor implements ProcessorInterface {
 	 *
 	 * @since 6.16.0
 	 * @since 6.17.1 Covers root/protocol-relative paths, and keeps argument names and SAFE_QUERY_ARGS values
+	 * @since 6.19.0 Finds URLs inside quotes, markup and after a ?, and masks secret-named pairs without a URL
 	 */
 	private function scrub( string $value ): string {
-		/* A token holding a / before its first ? is a URL or path; match only from a token's start so a long run stays linear */
-		$value = (string) preg_replace_callback(
-			'#(?<!\S)(?=[^\s?]*/)([^\s?]*+)\?(\S*)#',
-			function ( array $url ): string {
-				return $url[1] . '?' . $this->mask_query_values( $url[2] );
-			},
-			$value
-		);
+		/* A run holding a / before its ? is a URL or path. Runs end at whitespace, quotes, <, > and ?, and a match only
+		   starts at a run's start so a long run stays linear */
+		if ( strpos( $value, '?' ) !== false ) {
+			$value = (string) preg_replace_callback(
+				'#(?<![^\s"\'<>?])(?=[^\s?"\'<>]*/)([^\s?"\'<>]*+)\?([^\s"\'<>]*)#',
+				function ( array $url ): string {
+					return $url[1] . '?' . $this->mask_query_values( $url[2] );
+				},
+				$value
+			);
+		}
+
+		/* A pair outside a URL, name=value or JSON-encoded "name": "value", whose name is_secret_key() */
+		if ( strpbrk( $value, '=:' ) !== false ) {
+			$value = (string) preg_replace_callback(
+				[ '/(?<![\w-])([\w-]++)=[^\s&"\'<>]+/', '/"([\w-]++)"(\s*:\s*)"(?:[^"\\\\]|\\\\.)*"/' ],
+				function ( array $pair ): string {
+					if ( ! $this->is_secret_key( $pair[1] ) ) {
+						return $pair[0];
+					}
+
+					return isset( $pair[2] )
+						? '"' . $pair[1] . '"' . $pair[2] . '"' . self::REPLACEMENT . '"'
+						: $pair[1] . '=' . self::REPLACEMENT;
+				},
+				$value
+			);
+		}
 
 		return (string) preg_replace( self::PATTERNS, self::REPLACEMENT, $value );
 	}
@@ -200,29 +238,96 @@ class Redact_Processor implements ProcessorInterface {
 	 * @return array<array-key, mixed>
 	 *
 	 * @since 6.16.0
+	 * @since 6.19.0 Matches key shapes as well as exact keys, and walks private, protected and JsonSerializable data
 	 */
 	public function context( array $context, int $depth = 0 ): array {
 		$out = [];
 
 		foreach ( $context as $key => $value ) {
-			if ( is_string( $key ) && isset( $this->keys[ strtolower( $key ) ] ) ) {
-				$out[ $key ] = self::REPLACEMENT;
-				continue;
-			}
-
-			if ( is_array( $value ) || is_object( $value ) ) {
-				$out[ $key ] = $depth < self::MAX_DEPTH
-					? $this->context( (array) $value, $depth + 1 )
-					: self::REPLACEMENT;
-			} elseif ( is_string( $value ) ) {
-				/* Scrub string leaves too (a raw API body under a benign key like 'response' can carry a signed URL/key
-				   keyed redaction misses); scrub() not message() — the formatter one-lines context, so normalization is moot */
-				$out[ $key ] = $this->scrub( $value );
-			} else {
-				$out[ $key ] = $value;
-			}
+			$out[ $key ] = is_string( $key ) && $this->is_secret_key( $key )
+				? self::REPLACEMENT
+				: $this->value( $value, $depth );
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Whether a context key names a secret: an exact deny-key, or a secret-looking key shape.
+	 *
+	 * @param string $key
+	 *
+	 * @return bool
+	 *
+	 * @since 6.19.0
+	 */
+	private function is_secret_key( string $key ): bool {
+		if ( ! isset( $this->secret_keys[ $key ] ) ) {
+			if ( count( $this->secret_keys ) >= self::SECRET_KEY_CACHE_LIMIT ) {
+				$this->secret_keys = [];
+			}
+
+			$lower = strtolower( $key );
+
+			$this->secret_keys[ $key ] = isset( $this->keys[ $lower ] ) || preg_match( self::KEY_PATTERN, $lower ) === 1;
+		}
+
+		return $this->secret_keys[ $key ];
+	}
+
+	/**
+	 * Redact one context value: walk arrays and objects, scrub strings, and pass other scalars through.
+	 *
+	 * @param mixed $value
+	 * @param int   $depth The depth of the array holding the value.
+	 *
+	 * @return mixed
+	 *
+	 * @since 6.19.0
+	 */
+	private function value( $value, int $depth ) {
+		if ( $value instanceof JsonSerializable ) {
+			try {
+				$value = $value->jsonSerialize();
+			} catch ( Throwable $e ) {
+				return self::REPLACEMENT;
+			}
+		}
+
+		if ( is_object( $value ) ) {
+			$value = $this->properties( $value );
+		}
+
+		if ( is_array( $value ) ) {
+			return $depth < self::MAX_DEPTH ? $this->context( $value, $depth + 1 ) : self::REPLACEMENT;
+		}
+
+		/* Scrub string leaves too (a raw API body under a benign key like 'response' can carry a signed URL/key
+		   keyed redaction misses); scrub() not message() — the formatter one-lines context, so normalization is moot */
+		return is_string( $value ) ? $this->scrub( $value ) : $value;
+	}
+
+	/**
+	 * An object's properties, private and protected included, keyed by their plain names so key redaction matches them.
+	 *
+	 * @param object $instance
+	 *
+	 * @return array<array-key, mixed>
+	 *
+	 * @since 6.19.0
+	 */
+	private function properties( $instance ): array {
+		$properties = [];
+
+		/* An array cast keys a private property "\0Class\0name" and a protected one "\0*\0name" */
+		foreach ( (array) $instance as $name => $property ) {
+			if ( is_string( $name ) && strpos( $name, "\0" ) === 0 ) {
+				$name = substr( $name, strrpos( $name, "\0" ) + 1 );
+			}
+
+			$properties[ $name ] = $property;
+		}
+
+		return $properties;
 	}
 }

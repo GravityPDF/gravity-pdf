@@ -542,7 +542,8 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 				$this->log->notice(
 					'Successfully Added New PDF',
 					[
-						'pdf' => $pdf,
+						'form_id' => $form_id,
+						'pdf_id'  => $pdf['id'],
 					]
 				);
 
@@ -552,8 +553,8 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 			$this->log->error(
 				'Error Saving New PDF',
 				[
-					'error' => $results,
-					'pdf'   => $pdf,
+					'form_id' => $form_id,
+					'pdf_id'  => $pdf['id'],
 				]
 			);
 		}
@@ -583,9 +584,8 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 		$this->log->notice(
 			'Begin Updating PDF Settings',
 			[
-				'form_id'      => $form_id,
-				'pdf_id'       => $pdf_id,
-				'new_settings' => $pdf,
+				'form_id' => $form_id,
+				'pdf_id'  => $pdf_id,
 			]
 		);
 

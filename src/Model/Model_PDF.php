@@ -180,7 +180,10 @@ class Model_PDF extends Helper_Abstract_Model {
 			$this->log->error(
 				'Invalid Entry.',
 				[
-					'entry' => $entry,
+					'entry_id'         => $lid,
+					'pdf_id'           => $pid,
+					'WP_Error_Message' => $entry->get_error_message(),
+					'WP_Error_Code'    => $entry->get_error_code(),
 				]
 			);
 
@@ -195,7 +198,9 @@ class Model_PDF extends Helper_Abstract_Model {
 			$this->log->error(
 				'Invalid PDF Settings.',
 				[
-					'entry'            => $entry,
+					'form_id'          => $entry['form_id'],
+					'entry_id'         => $entry['id'],
+					'pdf_id'           => $pid,
 					'WP_Error_Message' => $settings->get_error_message(),
 					'WP_Error_Code'    => $settings->get_error_code(),
 				]
@@ -224,8 +229,9 @@ class Model_PDF extends Helper_Abstract_Model {
 			$this->log->error(
 				'PDF Authentication Failure.',
 				[
-					'entry'            => $entry,
-					'settings'         => $settings,
+					'form_id'          => $entry['form_id'],
+					'entry_id'         => $entry['id'],
+					'pdf_id'           => $pid,
 					'WP_Error_Message' => $middleware->get_error_message(),
 					'WP_Error_Code'    => $middleware->get_error_code(),
 				]
@@ -1164,8 +1170,10 @@ class Model_PDF extends Helper_Abstract_Model {
 			$this->log->notice(
 				'Gravity Forms Attachments',
 				[
-					'attachments'  => $notifications['attachments'],
-					'notification' => $notifications,
+					'form_id'         => $form['id'],
+					'entry_id'        => $entry['id'],
+					'notification_id' => $notifications['id'] ?? '',
+					'attachments'     => $notifications['attachments'],
 				]
 			);
 		}
@@ -1853,7 +1861,8 @@ class Model_PDF extends Helper_Abstract_Model {
 					$field->type
 				),
 				[
-					'field' => $field,
+					'form_id'  => $form['id'] ?? 0,
+					'field_id' => $field->id,
 				]
 			);
 

@@ -615,9 +615,9 @@ abstract class Helper_Abstract_Pdf_Shortcode extends Helper_Abstract_Model {
 			$this->log->notice(
 				'Begin Converting Shortcode to URL for Redirect Confirmation',
 				[
-					'form_id' => $form['id'],
+					'form_id'         => $form['id'],
 					/* phpcs:ignore WordPress.Security.NonceVerification.Missing */
-					'post'    => $_POST,
+					'confirmation_id' => sanitize_key( wp_unslash( $_POST['confirmation_id'] ) ),
 				]
 			);
 
