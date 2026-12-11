@@ -241,6 +241,31 @@ class Test_Redact_Processor extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The secret-key cache empties when full, and answers stay right on both sides of the reset.
+	 */
+	public function test_secret_key_cache_survives_overflow() {
+		$processor = $this->processor();
+		$probe     = [ 'password' => 'x', 'field_1' => 'kept' ];
+		$probed    = [ 'password' => '[redacted]', 'field_1' => 'kept' ];
+		$limit     = ( new \ReflectionClassConstant( Redact_Processor::class, 'SECRET_KEY_CACHE_LIMIT' ) )->getValue();
+
+		$this->assertSame( $probed, $processor->context( $probe ) );
+
+		/* Two resets, each triggered on an even index, so even indexes are secrets */
+		$input    = [];
+		$expected = [];
+		for ( $i = 0; $i <= 2 * $limit; $i++ ) {
+			$secret           = 0 === $i % 2;
+			$key              = ( $secret ? 'token_' : 'field_' ) . $i;
+			$input[ $key ]    = 'value';
+			$expected[ $key ] = $secret ? '[redacted]' : 'value';
+		}
+		$this->assertSame( $expected, $processor->context( $input ) );
+
+		$this->assertSame( $probed, $processor->context( $probe ) );
+	}
+
+	/**
 	 * set-cookie is a deny-key: a Set-Cookie header can carry a session secret.
 	 */
 	public function test_redacts_set_cookie_key() {
