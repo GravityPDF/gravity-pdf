@@ -221,6 +221,60 @@ class Test_Helper_PDF extends TestCase {
 		$this->assertInstanceOf( \GFPDF\Helper\Mpdf\Mpdf::class, $this->pdf->get_pdf_class() );
 	}
 
+	public function test_init_limits_mpdf_to_the_allowed_local_folders() {
+		$config = [];
+		add_filter(
+			'gfpdf_mpdf_class_config',
+			function ( $settings ) use ( &$config ) {
+				$config = $settings;
+
+				return $settings;
+			}
+		);
+
+		$this->pdf->set_output_type( 'SAVE' );
+		$this->pdf->init();
+
+		$this->assertSame( \GFPDF\Statics\Local_Files::get_allowed_folders(), $config['allowedLocalPaths'] );
+	}
+
+	public function test_init_allows_the_entry_upload_folders_outside_the_web_root() {
+		global $gfpdf;
+
+		$entry = [
+			'id'      => random_int( 100000, 999999 ),
+			'form_id' => $this->entry( 'gravityform-1' )['form_id'],
+			'1'       => 'http://example.org/qa-gf-out/one.png',
+		];
+		$form  = [
+			'id'     => $entry['form_id'],
+			'fields' => [ new \GF_Field_FileUpload( [ 'id' => 1 ] ) ],
+		];
+		gform_update_meta( $entry['id'], \GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $entry['1'] ), [ 'path' => '/srv/gf-out', 'url' => 'http://example.org/qa-gf-out' ], 1 );
+
+		$config = [];
+		add_filter(
+			'gfpdf_current_form_object',
+			function () use ( $form ) {
+				return $form;
+			}
+		);
+		add_filter(
+			'gfpdf_mpdf_class_config',
+			function ( $settings ) use ( &$config ) {
+				$config = $settings;
+
+				return $settings;
+			}
+		);
+
+		$pdf = new Helper_PDF( $entry, $this->get_private( $this->pdf, 'settings' ), $gfpdf->gform, $gfpdf->data, $gfpdf->misc, $gfpdf->templates, $gfpdf->log );
+		$pdf->set_output_type( 'SAVE' );
+		$pdf->init();
+
+		$this->assertSame( '/srv/gf-out/', end( $config['allowedLocalPaths'] ) );
+	}
+
 	public function test_mpdf_finds_fonts_with_the_on_demand_finder() {
 		$this->pdf->set_output_type( 'SAVE' );
 		$this->pdf->init();

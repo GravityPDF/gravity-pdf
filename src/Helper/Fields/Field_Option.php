@@ -5,6 +5,7 @@ namespace GFPDF\Helper\Fields;
 use GFCommon;
 use GFFormsModel;
 use GFPDF\Helper\Helper_Abstract_Field_Products;
+use GFPDF\Statics\Kses;
 
 /**
  * @package     Gravity PDF
@@ -119,7 +120,7 @@ class Field_Option extends Helper_Abstract_Field_Products {
 			$html .= '<ul class="product_options">';
 
 			foreach ( $options as $option ) {
-				$html .= '<li>' . wp_kses_post( $option['option_name'] ) . '</li>';
+				$html .= '<li>' . Kses::parse( $option['option_name'] ) . '</li>';
 			}
 
 			$html .= '</ul>';

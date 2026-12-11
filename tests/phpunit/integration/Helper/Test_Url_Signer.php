@@ -230,4 +230,8 @@ class Test_Url_Signer extends TestCase {
 
 		$this->assertFalse( $signer->verify( $expired_url ) );
 	}
+
+	public function test_verify_rejects_an_array_signature() {
+		$this->assertFalse( ( new Helper_Url_Signer() )->verify( home_url( '/?expires=' . ( time() + 60 ) . '&signature[]=a' ) ) );
+	}
 }

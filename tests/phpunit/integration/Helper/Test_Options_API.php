@@ -1020,6 +1020,28 @@ class Test_Options_API extends TestCase {
 	}
 
 	/**
+	 * @testWith [ null ]
+	 *           [ "&tab=" ]
+	 *           [ [ "?tab=general" ] ]
+	 */
+	public function test_settings_sanitize_falls_back_to_the_general_tab( $referer ) {
+		$_POST['_wp_http_referer'] = $referer;
+		$_POST['option_page']      = 'gfpdf_settings';
+
+		$updated_settings = $this->options->settings_sanitize(
+			[
+				'default_font_colour' => '<b>#333333</b>',
+				'other_type'          => 'wont validate',
+				'template'            => 'zadani',
+			]
+		);
+
+		$this->assertSame( '#333333', $updated_settings['default_font_colour'] );
+		$this->assertArrayNotHasKey( 'other_type', $updated_settings );
+		$this->assertArrayNotHasKey( 'template', $updated_settings );
+	}
+
+	/**
 	 * Test the trim sanitization function
 	 *
 	 * @param string $expected

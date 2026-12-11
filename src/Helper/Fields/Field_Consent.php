@@ -103,7 +103,7 @@ class Field_Consent extends Helper_Abstract_Fields {
 			'label'       => Kses::parse( $this->gform->process_tags( $value[1], $this->form, $this->entry ) ),
 			'description' => Kses::parse(
 				wpautop(
-					$this->gform->process_tags( $this->field->get_field_description_from_revision( $value[2] ), $this->form, $this->entry )
+					$this->gform->process_tags( (string) $this->field->get_field_description_from_revision( $value[2] ), $this->form, $this->entry )
 				)
 			),
 			/* An empty field setting means "Use Form Setting" */

@@ -6,6 +6,7 @@ use DOMElement;
 use Exception;
 use GFCommon;
 use GFPDF\Model\Model_Install;
+use GFPDF\Statics\Local_Files;
 use GFPDF_Vendor\Psr\Log\LoggerInterface;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -94,11 +95,10 @@ class Helper_Misc {
 			return false;
 		}
 
-		if ( strpos( $page, 'gfpdf-' ) !== 0 && strtoupper( $subview ) !== 'PDF' ) {
-			return false;
-		}
+		/* WordPress checks access to the page, so the PDF subview only counts on a Gravity Forms page */
+		$is_pdf_subview = strtoupper( $subview ) === 'PDF' && in_array( $page, [ 'gf_settings', 'gf_edit_forms' ], true );
 
-		return true;
+		return strpos( $page, 'gfpdf-' ) === 0 || $is_pdf_subview;
 	}
 
 	/**
@@ -391,7 +391,7 @@ class Helper_Misc {
 		foreach ( $folders as $folder ) {
 			$folder_path = realpath( $folder );
 
-			if ( $folder_path !== false && strpos( $path_to_test, $folder_path ) === 0 ) {
+			if ( $folder_path !== false && ( $path_to_test === $folder_path || strpos( $path_to_test, rtrim( $folder_path, '/\\' ) . DIRECTORY_SEPARATOR ) === 0 ) ) {
 				$allowed_to_delete = true;
 				break;
 			}
@@ -761,44 +761,53 @@ class Helper_Misc {
 
 		/* Mostly we'll be accessing files in the upload directory, so attempt that first */
 		$upload = wp_upload_dir();
+		$bases  = [
+			[ $upload['baseurl'], $upload['basedir'] ],
+			[ content_url(), WP_CONTENT_DIR ],
+			[ home_url(), Local_Files::get_home_folder() ],
+			[ site_url(), ABSPATH ],
+		];
 
-		$try_path = str_replace( $upload['baseurl'], $upload['basedir'], $url );
+		/* Compare on one scheme: these bases follow the current request's, which a stored URL may not */
+		$http_url = set_url_scheme( $url, 'http' );
 
-		if ( is_file( $try_path ) ) {
-			return $try_path;
-		}
+		foreach ( $bases as [ $base_url, $base_path ] ) {
+			$try_path = str_replace( set_url_scheme( $base_url, 'http' ), $base_path, $http_url );
+			$try_path = $try_path === $http_url ? $url : $try_path;
 
-		/* If WP_CONTENT_DIR and WP_CONTENT_URL are set we'll try them */
-		if ( defined( 'WP_CONTENT_DIR' ) && defined( 'WP_CONTENT_URL' ) ) {
-			$try_path = str_replace( WP_CONTENT_URL, WP_CONTENT_DIR, $url );
-
-			if ( is_file( $try_path ) ) {
+			/* Local paths only */
+			if ( strpos( $try_path, '://' ) === false && is_file( $try_path ) && Local_Files::is_allowed( $try_path ) ) {
 				return $try_path;
 			}
-		}
-
-		/* Include our get_home_path functionality */
-		if ( ! function_exists( 'get_home_path' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-
-		/* If that didn't work let's try the home url instead */
-		$try_path = str_replace( home_url(), get_home_path(), $url );
-
-		if ( is_file( $try_path ) ) {
-			return $try_path;
-		}
-
-		/* If that didn't work let's try the site url instead */
-		$try_path = str_replace( site_url(), ABSPATH, $url );
-
-		if ( is_file( $try_path ) ) {
-			return $try_path;
 		}
 
 		/* If we are here we couldn't locate the file */
 
 		return false;
+	}
+
+	/**
+	 * Convert an entry's uploaded file URL to a path, including Gravity Forms upload folders outside the web root
+	 *
+	 * @param string $url
+	 * @param int    $entry_id
+	 *
+	 * @return string|boolean Path on success or false on failure
+	 *
+	 * @since 6.18.2
+	 */
+	public function convert_entry_upload_url_to_path( $url, $entry_id ) {
+		$root = Local_Files::get_file_upload_root( $url, (int) $entry_id );
+		if ( $root !== null ) {
+			$path = str_replace( $root['url'], $root['path'], $url );
+
+			/* Local paths only */
+			if ( strpos( $path, '://' ) === false && is_file( $path ) && Local_Files::is_allowed( $path, [ $root['path'] ] ) ) {
+				return $path;
+			}
+		}
+
+		return $this->convert_url_to_path( $url );
 	}
 
 	/**

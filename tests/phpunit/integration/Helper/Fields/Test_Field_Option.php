@@ -53,4 +53,11 @@ class Test_Field_Option extends TestCase {
 
 		$this->assertStringContainsString( '<li>Option 1</li><li>Option 2</li><li>Option 3</li>', $html );
 	}
+
+	public function test_get_option_html_keeps_pdf_markup() {
+		$html = $this->pdf_field->get_option_html( [ [ 'option_name' => "<td colspan=2>A</td><tocpagebreak links=\"on\" toc-prehtml=\"&lt;b&gt;B&lt;/b&gt;\" />" ] ] );
+
+		$this->assertStringContainsString( '<tocpagebreak links="on"', $html );
+		$this->assertStringNotContainsString( 'toc-prehtml', $html );
+	}
 }

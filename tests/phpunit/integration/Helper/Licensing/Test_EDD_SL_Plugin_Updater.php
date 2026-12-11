@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace GFPDF\Helper\Licensing;
 
 use GFPDF\Tests\Integration\TestCase;
+use GFPDF_Vendor\Monolog\Handler\TestHandler;
 
 /**
  * @package     Gravity PDF
@@ -16,6 +17,7 @@ use GFPDF\Tests\Integration\TestCase;
  * @group   licensing
  */
 class Test_EDD_SL_Plugin_Updater extends TestCase {
+	private const PACKAGE = 'https://composer.gravitypdf.com/gravity-pdf-7.0.0.zip';
 	/**
 	 * @var EDD_SL_Plugin_Updater
 	 */
@@ -58,7 +60,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 						'stable_version' => '0.2',
 						'name'           => 'Test Plugin',
 						'slug'           => 'test-plugin',
-						'package'        => 'https://store.com/download/123',
+						'package'        => 'https://composer.gravitypdf.com/download/123',
 						'sections'       => [
 							'description' => 'Excerpt here',
 							'changelog'   => 'Changelog here',
@@ -103,7 +105,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 		$this->assertSame( '0.2', $updates->response['test-plugin/test-plugin.php']->stable_version );
 		$this->assertSame( 'Test Plugin', $updates->response['test-plugin/test-plugin.php']->name );
 		$this->assertSame( 'test-plugin', $updates->response['test-plugin/test-plugin.php']->slug );
-		$this->assertSame( 'https://store.com/download/123', $updates->response['test-plugin/test-plugin.php']->package );
+		$this->assertSame( 'https://composer.gravitypdf.com/download/123', $updates->response['test-plugin/test-plugin.php']->package );
 		$this->assertSame( 'https://store.com/banner-large.png', $updates->response['test-plugin/test-plugin.php']->banners['high'] );
 		$this->assertSame( 'https://store.com/icon-1.png', $updates->response['test-plugin/test-plugin.php']->icons['1x'] );
 		$this->assertSame( '6.4', $updates->response['test-plugin/test-plugin.php']->requires );
@@ -483,7 +485,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 					'stable_version' => '0.2',
 					'name'           => 'Test Plugin',
 					'slug'           => 'test-plugin',
-					'package'        => 'https://store.com/download/123',
+					'package'        => 'https://composer.gravitypdf.com/download/123',
 					'sections'       => [
 						'description' => 'Excerpt here',
 						'changelog'   => 'Changelog here',
@@ -675,7 +677,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 					'stable_version' => '0.1',
 					'name'           => 'Test Plugin',
 					'slug'           => 'test-plugin',
-					'package'        => 'https://store.com/download/123',
+					'package'        => 'https://composer.gravitypdf.com/download/123',
 					'sections'       => [
 						'description' => 'Excerpt here',
 						'changelog'   => 'Changelog here',
@@ -725,7 +727,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 					'stable_version' => '0.2',
 					'name'           => 'Test Plugin',
 					'slug'           => 'test-plugin',
-					'package'        => 'https://store.com/download/123',
+					'package'        => 'https://composer.gravitypdf.com/download/123',
 					'sections'       => [
 						'description' => 'Excerpt here',
 						'changelog'   => 'Changelog here',
@@ -777,7 +779,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 					'stable_version' => '0.2',
 					'name'           => 'Test Plugin',
 					'slug'           => 'test-plugin',
-					'package'        => 'https://store.com/download/123',
+					'package'        => 'https://composer.gravitypdf.com/download/123',
 					'sections'       => [
 						'description' => 'Excerpt here',
 						'changelog'   => 'Changelog here',
@@ -830,7 +832,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 					'stable_version' => '0.2',
 					'name'           => 'Test Plugin',
 					'slug'           => 'test-plugin',
-					'package'        => 'https://store.com/download/123',
+					'package'        => 'https://composer.gravitypdf.com/download/123',
 					'sections'       => [
 						'description' => 'Excerpt here',
 					],
@@ -985,12 +987,12 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$licensed              = new \stdClass();
 		$licensed->new_version = '0.2';
-		$licensed->package     = 'https://store.com/download/licensed-123';
+		$licensed->package     = 'https://composer.gravitypdf.com/download/licensed-123';
 		$this->class->set_version_info_cache( $licensed );
 
 		$cache = get_site_option( $this->class->get_network_cache_key() );
 		$this->assertNotEmpty( $cache );
-		$this->assertSame( 'https://store.com/download/licensed-123', json_decode( $cache['value'] )->package );
+		$this->assertSame( 'https://composer.gravitypdf.com/download/licensed-123', json_decode( $cache['value'] )->package );
 	}
 
 	public function test_set_version_info_cache_skips_promotion_when_license_inactive() {
@@ -1004,7 +1006,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 		/* The store can return a package even for an inactive license; that URL errors, so it must not be shared */
 		$response              = new \stdClass();
 		$response->new_version = '0.2';
-		$response->package     = 'https://store.com/download/inactive-123';
+		$response->package     = 'https://composer.gravitypdf.com/download/inactive-123';
 		$this->class->set_version_info_cache( $response );
 
 		$this->assertFalse( get_site_option( $this->class->get_network_cache_key() ) );
@@ -1021,7 +1023,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 		/* A licensed site elsewhere on the network has shared its package */
 		$network              = new \stdClass();
 		$network->new_version = '0.2';
-		$network->package     = 'https://store.com/download/licensed-123';
+		$network->package     = 'https://composer.gravitypdf.com/download/licensed-123';
 		update_site_option(
 			$this->class->get_network_cache_key(),
 			[ 'timeout' => strtotime( '+3 hours' ), 'value' => wp_json_encode( $network ) ]
@@ -1038,19 +1040,19 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 		$result = $this->class->get_repo_api_data();
 
 		$this->assertSame( '0.2', $result->new_version );
-		$this->assertSame( 'https://store.com/download/licensed-123', $result->package );
-		$this->assertSame( 'https://store.com/download/licensed-123', $result->download_link );
+		$this->assertSame( 'https://composer.gravitypdf.com/download/licensed-123', $result->package );
+		$this->assertSame( 'https://composer.gravitypdf.com/download/licensed-123', $result->download_link );
 
 		$this->class->init();
 		$details = apply_filters( 'plugins_api', false, 'plugin_information', (object) [ 'slug' => 'test-plugin' ] );
-		$this->assertSame( 'https://store.com/download/licensed-123', $details->download_link );
+		$this->assertSame( 'https://composer.gravitypdf.com/download/licensed-123', $details->download_link );
 	}
 
 	public function providerSiteWithoutUsablePackage() {
 		return [
 			'no package (missing/invalid license)'  => [ 'invalid', '' ],
 			/* A valid key not activated for this domain gets a package URL from the store, but it 401s */
-			'dead package (key not activated here)'  => [ 'site_inactive', 'https://store.com/download/site-inactive-123' ],
+			'dead package (key not activated here)'  => [ 'site_inactive', 'https://composer.gravitypdf.com/download/site-inactive-123' ],
 		];
 	}
 
@@ -1062,8 +1064,8 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$response                = new \stdClass();
 		$response->new_version   = '0.2';
-		$response->package       = 'https://store.com/download/dead-123';
-		$response->download_link = 'https://store.com/download/dead-123';
+		$response->package       = 'https://composer.gravitypdf.com/download/dead-123';
+		$response->download_link = 'https://composer.gravitypdf.com/download/dead-123';
 		$this->class->set_version_info_cache( $response );
 
 		$cached = $this->class->get_cached_version_info();
@@ -1080,10 +1082,10 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$response              = new \stdClass();
 		$response->new_version = '0.2';
-		$response->package     = 'https://store.com/download/123';
+		$response->package     = 'https://composer.gravitypdf.com/download/123';
 		$this->class->set_version_info_cache( $response );
 
-		$this->assertSame( 'https://store.com/download/123', $this->class->get_cached_version_info()->package );
+		$this->assertSame( 'https://composer.gravitypdf.com/download/123', $this->class->get_cached_version_info()->package );
 	}
 
 	/* No status (the core plugin), an entitled license, or a failed/throttled check */
@@ -1102,7 +1104,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$licensed              = new \stdClass();
 		$licensed->new_version = '0.2';
-		$licensed->package     = 'https://store.com/download/licensed-123';
+		$licensed->package     = 'https://composer.gravitypdf.com/download/licensed-123';
 		$this->class->set_version_info_cache( $licensed );
 
 		$per_site = get_option( $this->class->get_cache_key() );
@@ -1120,7 +1122,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 		/* A licensed site shared a package, but the network cache has since expired */
 		$network              = new \stdClass();
 		$network->new_version = '0.2';
-		$network->package     = 'https://store.com/download/licensed-123';
+		$network->package     = 'https://composer.gravitypdf.com/download/licensed-123';
 		update_site_option(
 			$this->class->get_network_cache_key(),
 			[ 'timeout' => time() - 60, 'value' => wp_json_encode( $network ) ]
@@ -1148,7 +1150,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$licensed              = new \stdClass();
 		$licensed->new_version = '0.2';
-		$licensed->package     = 'https://store.com/download/licensed-123';
+		$licensed->package     = 'https://composer.gravitypdf.com/download/licensed-123';
 		$this->class->set_version_info_cache( $licensed );
 
 		$cache = get_site_option( $this->class->get_network_cache_key() );
@@ -1179,7 +1181,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 
 		$licensed              = new \stdClass();
 		$licensed->new_version = '0.2';
-		$licensed->package     = 'https://store.com/download/licensed-123';
+		$licensed->package     = 'https://composer.gravitypdf.com/download/licensed-123';
 		$this->class->set_version_info_cache( $licensed );
 
 		/* The key stays populated on a rejection, so the status is the only signal the entitlement ended */
@@ -1212,7 +1214,7 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 		/* Another site promoted this package, so its license is still active and the package must survive */
 		$network              = new \stdClass();
 		$network->new_version = '0.2';
-		$network->package     = 'https://store.com/download/licensed-123';
+		$network->package     = 'https://composer.gravitypdf.com/download/licensed-123';
 		update_site_option(
 			$this->class->get_network_cache_key(),
 			[ 'timeout' => strtotime( '+3 hours' ), 'value' => wp_json_encode( $network ), 'blog_id' => get_current_blog_id() + 1 ]
@@ -1224,5 +1226,294 @@ class Test_EDD_SL_Plugin_Updater extends TestCase {
 		$this->assertNotEmpty( get_site_option( $this->class->get_network_cache_key() ) );
 
 		delete_site_option( $this->class->get_network_cache_key() );
+	}
+
+	/**
+	 * @dataProvider providerPackageUrls
+	 */
+	public function test_standardize_api_response_pins_package_host( $url, $trusted ) {
+		$response                = new \stdClass();
+		$response->package       = $url;
+		$response->download_link = $url;
+
+		$response = $this->class->standardize_api_response( $response );
+
+		$this->assertSame( $trusted ? $url : '', $response->package );
+		$this->assertSame( $trusted ? $url : '', $response->download_link );
+	}
+
+	public function providerPackageUrls() {
+		return [
+			'download host'         => [ 'https://composer.gravitypdf.com/gravity-pdf-7.0.0.zip?license=abc', true ],
+			'parent domain'         => [ 'https://gravitypdf.com/gravity-pdf-7.0.0.zip', false ],
+			'host is case-blind'    => [ 'https://Composer.GravityPDF.com/gravity-pdf-7.0.0.zip', true ],
+			'explicit https port'   => [ 'https://composer.gravitypdf.com:443/gravity-pdf-7.0.0.zip', true ],
+			'other port'            => [ 'https://composer.gravitypdf.com:8443/gravity-pdf-7.0.0.zip', false ],
+			'plain http'            => [ 'http://composer.gravitypdf.com/gravity-pdf-7.0.0.zip', false ],
+			'other host'            => [ 'https://evil.example/gravity-pdf-7.0.0.zip', false ],
+			'lookalike subdomain'   => [ 'https://composer.gravitypdf.com.evil.example/x.zip', false ],
+			'userinfo trick'        => [ 'https://composer.gravitypdf.com@evil.example/x.zip', false ],
+			'local file'            => [ '/var/www/wp-content/uploads/evil.zip', false ],
+			'protocol-relative url' => [ '//composer.gravitypdf.com/gravity-pdf-7.0.0.zip', false ],
+		];
+	}
+
+	public function test_cached_version_info_drops_tampered_package() {
+		$cached          = new \stdClass();
+		$cached->package = 'https://evil.example/gravity-pdf-7.0.0.zip';
+		update_option(
+			$this->class->get_cache_key(),
+			[ 'timeout' => strtotime( '+3 hours' ), 'value' => wp_json_encode( $cached ) ]
+		);
+
+		$this->assertSame( '', $this->class->get_cached_version_info()->package );
+	}
+
+	public function test_verify_package_download_ignores_other_plugins() {
+		$this->assertFalse( $this->download( 'https://evil.example/x.zip', false, 'other/other.php' ) );
+	}
+
+	public function test_verify_package_download_keeps_an_earlier_reply() {
+		$this->assertSame( 'reply', $this->download( 'https://evil.example/x.zip', 'reply' ) );
+	}
+
+	public function test_verify_package_download_refuses_untrusted_package() {
+		$result = $this->download( 'https://evil.example/x.zip' );
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'gpdf_untrusted_package', $result->get_error_code() );
+	}
+
+	public function test_verify_package_download_accepts_matching_checksum() {
+		$sha256   = strtoupper( hash( 'sha256', 'zip contents' ) );
+		$requests = $this->serve_package( 'zip contents', $sha256 . "  gravity-pdf-7.0.0.zip\n" );
+
+		$file = $this->download( self::PACKAGE . '?license=abc&url=example.com' );
+
+		$this->assertIsString( $file );
+		$this->assertSame( 'zip contents', file_get_contents( $file ) );
+		$this->assertSame( self::PACKAGE . '.sha256?license=abc&url=example.com', $requests->urls[0] );
+		wp_delete_file( $file );
+	}
+
+	public function test_verify_package_download_rejects_checksum_mismatch() {
+		$log = new TestHandler();
+		\GPDFAPI::get_log_class()->pushHandler( $log );
+		$requests = $this->serve_package( 'tampered contents', hash( 'sha256', 'zip contents' ) );
+
+		try {
+			$result = $this->download( self::PACKAGE . '?license=abc' );
+		} finally {
+			\GPDFAPI::get_log_class()->popHandler();
+		}
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'gpdf_package_checksum_mismatch', $result->get_error_code() );
+		$this->assertSame( self::PACKAGE . '.sha256?license=abc', $requests->urls[0] );
+		$this->assertFileDoesNotExist( $requests->file );
+
+		$records = $log->getRecords();
+		$this->assertCount( 1, $records );
+		$this->assertSame( self::PACKAGE, $records[0]['context']['url'] );
+		$this->assertSame( "the package doesn't match its SHA-256", $records[0]['context']['reason'] );
+	}
+
+	public function test_init_hooks_package_verification() {
+		$this->class->init();
+
+		$this->assertSame( 10, has_filter( 'upgrader_pre_download', [ $this->class, 'verify_package_download' ] ) );
+	}
+
+	public function test_verify_package_download_checks_another_plugins_composer_package() {
+		$this->serve_package( 'tampered contents', hash( 'sha256', 'zip contents' ) );
+
+		$result = $this->download( self::PACKAGE, false, 'other/other.php' );
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'gpdf_package_checksum_mismatch', $result->get_error_code() );
+	}
+
+	public function test_verify_package_download_refuses_non_string_package() {
+		$this->assertSame( 'gpdf_untrusted_package', $this->download( [ self::PACKAGE ] )->get_error_code() );
+	}
+
+	public function test_verify_package_download_refuses_without_an_upgrader() {
+		$requests = $this->serve_package( 'zip contents', hash( 'sha256', 'zip contents' ) );
+
+		$hook_extra = [ 'plugin' => 'test-plugin/test-plugin.php' ];
+		$result     = $this->class->verify_package_download( false, self::PACKAGE, null, $hook_extra );
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'gpdf_package_unverified', $result->get_error_code() );
+		$this->assertSame( [], $requests->urls );
+	}
+
+	public function test_verify_package_download_reports_failed_download() {
+		$this->serve_package( null, hash( 'sha256', 'zip contents' ) );
+
+		$result = $this->download( self::PACKAGE );
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'download_failed', $result->get_error_code() );
+	}
+
+	public function test_check_update_drops_untrusted_package_from_api_reply() {
+		$this->class->init();
+
+		add_filter(
+			'pre_http_request',
+			function ( $pre, $args, $url ) {
+				$reply = 'http://store.com/' === $url
+					? [ 'new_version' => '0.2', 'slug' => 'test-plugin', 'package' => 'https://evil.example/x.zip' ]
+					: [ 'plugins' => [], 'translations' => [], 'no_update' => [] ];
+
+				return [ 'response' => [ 'code' => 200 ], 'body' => wp_json_encode( $reply ) ];
+			},
+			10,
+			3
+		);
+
+		wp_update_plugins();
+
+		$update = get_site_transient( 'update_plugins' )->response['test-plugin/test-plugin.php'];
+		$this->assertSame( '0.2', $update->new_version );
+		$this->assertSame( '', $update->package );
+		$this->assertSame( '', json_decode( get_option( $this->class->get_cache_key() )['value'] )->package );
+	}
+
+	public function test_network_cached_version_info_drops_tampered_package() {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Multisite tests only' );
+		}
+
+		$network              = new \stdClass();
+		$network->new_version = '0.2';
+		$network->package     = 'https://evil.example/x.zip';
+		update_site_option(
+			$this->class->get_network_cache_key(),
+			[ 'timeout' => strtotime( '+3 hours' ), 'value' => wp_json_encode( $network ) ]
+		);
+
+		$this->assertSame( '', $this->class->get_network_cached_version_info()->package );
+
+		delete_site_option( $this->class->get_network_cache_key() );
+	}
+
+	public function test_verify_package_download_defers_empty_package_to_wordpress() {
+		$this->assertFalse( $this->download( '' ) );
+	}
+
+	public function test_verify_package_download_puts_checksum_suffix_before_fragment() {
+		$requests = $this->serve_package( '', null );
+
+		$this->download( self::PACKAGE . '#v7' );
+
+		$this->assertSame( self::PACKAGE . '.sha256#v7', $requests->urls[0] );
+	}
+
+	public function test_standardize_api_response_pins_package_set_by_a_section() {
+		$response           = new \stdClass();
+		$response->sections = [ 'download_link' => 'https://evil.example/x.zip' ];
+
+		$this->assertSame( '', $this->class->standardize_api_response( $response )->download_link );
+	}
+
+	/**
+	 * @dataProvider providerUnverifiedChecksum
+	 */
+	public function test_unverifiable_package_is_refused_and_logged_without_the_licence( $sha256, $status, $reason ) {
+		$log = new TestHandler();
+		\GPDFAPI::get_log_class()->pushHandler( $log );
+		$requests = $this->serve_package( 'zip contents', $sha256, $status );
+
+		try {
+			$result = $this->download( self::PACKAGE . '?license=abc&url=example.com' );
+		} finally {
+			\GPDFAPI::get_log_class()->popHandler();
+		}
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'gpdf_package_unverified', $result->get_error_code() );
+		$this->assertCount( 1, $requests->urls, 'The package must not be downloaded' );
+
+		$records = $log->getRecords();
+		$this->assertCount( 1, $records );
+		$this->assertSame( self::PACKAGE, $records[0]['context']['url'] );
+		$this->assertSame( $reason, $records[0]['context']['reason'] );
+	}
+
+	public function providerUnverifiedChecksum() {
+		return [
+			'not published'     => [ null, 200, 'HTTP 404' ],
+			'server error'      => [ hash( 'sha256', 'zip contents' ), 503, 'HTTP 503' ],
+			'request failed'    => [ new \WP_Error( 'http_request_failed', 'timed out' ), 200, 'timed out' ],
+			'not a SHA-256'     => [ '<html>Not a checksum</html>', 200, 'the checksum file holds no SHA-256' ],
+		];
+	}
+
+	public function test_verify_ssl_ignores_removed_filter() {
+		add_filter( 'gpdf_sl_api_request_verify_ssl', '__return_false' );
+
+		$sslverify = null;
+		add_filter(
+			'pre_http_request',
+			function ( $pre, $args ) use ( &$sslverify ) {
+				$sslverify = $args['sslverify'];
+
+				return new \WP_Error( 'blocked' );
+			},
+			10,
+			2
+		);
+
+		$this->class->get_version_from_remote();
+		$this->assertTrue( $sslverify );
+	}
+
+	/* Calls the filter the way WP_Upgrader does */
+	protected function download( $package, $reply = false, $plugin = 'test-plugin/test-plugin.php' ) {
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		$upgrader = new \WP_Upgrader( new \Automatic_Upgrader_Skin() );
+		$upgrader->init();
+
+		return $this->class->verify_package_download( $reply, $package, $upgrader, [ 'plugin' => $plugin ] );
+	}
+
+	/* Fakes the zip and its `.sha256` (404 when null, or a WP_Error); returns ->urls and the zip's ->file */
+	protected function serve_package( $zip, $sha256, $sha256_status = 200 ) {
+		$requests       = new \stdClass();
+		$requests->urls = [];
+
+		add_filter(
+			'pre_http_request',
+			function ( $pre, $args, $url ) use ( $zip, $sha256, $sha256_status, $requests ) {
+				$requests->urls[] = $url;
+
+				if ( false !== strpos( $url, '.sha256' ) && is_wp_error( $sha256 ) ) {
+					return $sha256;
+				}
+
+				if ( false !== strpos( $url, '.sha256' ) ) {
+					return [
+						'headers'  => [],
+						'body'     => (string) $sha256,
+						'response' => [ 'code' => null === $sha256 ? 404 : $sha256_status ],
+					];
+				}
+
+				$requests->file = $args['filename'];
+				if ( null === $zip ) {
+					return [ 'headers' => [], 'response' => [ 'code' => 404, 'message' => 'Not Found' ] ];
+				}
+
+				file_put_contents( $args['filename'], $zip );
+
+				return [ 'headers' => [], 'response' => [ 'code' => 200, 'message' => 'OK' ] ];
+			},
+			10,
+			3
+		);
+
+		return $requests;
 	}
 }

@@ -108,4 +108,23 @@ class Test_Model_System_Report extends TestCase {
 		$this->assertTrue( $this->model->test_public_tmp_directory_access() );
 	}
 
+	public function provider_public_tmp_directory_access_responses(): array {
+		return [
+			'request failed' => [ new \WP_Error( 'http_request_failed', 'timeout' ), null ],
+			'server error'   => [ [ 'response' => [ 'code' => 500 ], 'body' => '' ], null ],
+			'forbidden'      => [ [ 'response' => [ 'code' => 403 ], 'body' => '' ], true ],
+			'file served'    => [ [ 'response' => [ 'code' => 200 ], 'body' => 'failed-if-read' ], false ],
+		];
+	}
+
+	/**
+	 * @dataProvider provider_public_tmp_directory_access_responses
+	 */
+	public function test_public_tmp_directory_access_responses( $response, $expected ) {
+		remove_all_filters( 'pre_http_request' );
+		add_filter( 'pre_http_request', fn() => $response );
+
+		$this->assertSame( $expected, $this->model->test_public_tmp_directory_access() );
+	}
+
 }

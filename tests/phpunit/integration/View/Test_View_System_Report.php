@@ -48,6 +48,7 @@ class Test_View_System_Report extends TestCase {
 
 		$this->assertStringNotContainsString( 'temporary directory is publicly accessible', $this->view->get_temp_folder_protected( true ) );
 		$this->assertStringContainsString( 'temporary directory is publicly accessible', $this->view->get_temp_folder_protected( false ) );
+		$this->assertStringContainsString( 'check whether', $this->view->get_temp_folder_protected( null ) );
 	}
 
 	public function test_allow_url_fopen_success() {
@@ -62,6 +63,7 @@ class Test_View_System_Report extends TestCase {
 
 		$this->assertStringContainsString( 'yes', $this->view->get_icon( true ) );
 		$this->assertStringContainsString( 'error', $this->view->get_icon( false ) );
+		$this->assertStringContainsString( 'warning', $this->view->get_icon( null ) );
 	}
 
 	public function test_maybe_get_active_icon() {

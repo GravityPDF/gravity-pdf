@@ -118,6 +118,17 @@ class Test_Rest_Download_Pdf extends Test_Rest {
 
 		$this->assertSame( false, $this->api->get_item_permissions_check( $request ) );
 
+		/* The owner can't download a PDF for a trashed or spam entry, but an admin can */
+		$pdf['restrict_owner'] = 'No';
+		\GPDFAPI::update_pdf( $this->form_id, $pdf_id, $pdf );
+		\GFAPI::update_entry_property( $entry_id, 'status', 'trash' );
+
+		$this->assertSame( false, $this->api->get_item_permissions_check( $request ) );
+
+		wp_set_current_user( self::$admin_id );
+		$this->assertSame( true, $this->api->get_item_permissions_check( $request ) );
+		wp_set_current_user( self::$editor_id );
+
 		/* An entry that doesn't exist has no owner */
 		$request->set_url_params( [
 			'entry' => 999999,
@@ -206,12 +217,28 @@ class Test_Rest_Download_Pdf extends Test_Rest {
 			unset( $_SERVER['HTTPS'] );
 		}
 
+		$request = new WP_REST_Request( 'GET', $this->get_download_route( $entry_id, $pdf_id ) );
+		$request->set_url_params( [
+			'entry' => $entry_id,
+			'pdf'   => $pdf_id,
+		] );
+
 		/* A correctly signed URL is authorised */
-		$this->assertSame( true, $this->api->download_item_permissions_check() );
+		$this->assertSame( true, $this->api->download_item_permissions_check( $request ) );
+
+		/* A signed URL doesn't serve a trashed or spam entry, except to an admin */
+		\GFAPI::update_entry_property( $entry_id, 'status', 'spam' );
+		$error = $this->api->download_item_permissions_check( $request );
+		$this->assertWPError( $error );
+		$this->assertSame( 'inactive_entry', $error->get_error_code() );
+
+		wp_set_current_user( self::$admin_id );
+		$this->assertSame( true, $this->api->download_item_permissions_check( $request ) );
+		\GFAPI::update_entry_property( $entry_id, 'status', 'active' );
 
 		/* A tampered signature is rejected */
 		$_SERVER['REQUEST_URI'] = (string) preg_replace( '/signature=[^&]+/', 'signature=tampered', $_SERVER['REQUEST_URI'] );
-		$this->assertWPError( $this->api->download_item_permissions_check() );
+		$this->assertWPError( $this->api->download_item_permissions_check( $request ) );
 
 		$_SERVER = $original_server;
 	}

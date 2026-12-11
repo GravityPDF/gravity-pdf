@@ -75,9 +75,7 @@ class Test_Field_Products extends TestCase {
 		$products['products'][34]['name'] = '<em>Product Basic</em>';
 		$products['products'][34]['options'][0]['option_label'] = '<img src="#"> Option 2';
 
-		$use_choice_text = true;
-		$use_admin_label = false;
-		gform_update_meta( $this->pdf_field->entry['id'], "gform_product_info_{$use_choice_text}_{$use_admin_label}", $products, $this->form['id'] );
+		$this->store_product_info( $products );
 
 		$html = $this->pdf_field->html();
 
@@ -86,6 +84,25 @@ class Test_Field_Products extends TestCase {
 		$this->assertStringContainsString( 'Calculation Price', $html );
 		$this->assertStringContainsString( '<li>Option for Calculation Price: Cal - Option 1</li>', $html );
 		$this->assertStringContainsString( '<td class="grandtotal_amount totals">$860.25</td>', $html );
+	}
+
+	public function test_html_with_an_option_missing_its_price() {
+		$products = \GFCommon::get_product_fields( $this->form, $this->entry );
+		$products['products'][34]['price']               = '$10.00';
+		$products['products'][34]['quantity']            = 3;
+		$products['products'][34]['options'][0]['price'] = '';
+
+		$this->store_product_info( $products );
+
+		$html = $this->pdf_field->html();
+
+		$this->assertStringContainsString( '<td class="textright">$10.00</td>', $html );
+	}
+
+	private function store_product_info( array $products ) {
+		$use_choice_text = true;
+		$use_admin_label = false;
+		gform_update_meta( $this->pdf_field->entry['id'], "gform_product_info_{$use_choice_text}_{$use_admin_label}", $products, $this->form['id'] );
 	}
 
 }

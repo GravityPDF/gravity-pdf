@@ -63,11 +63,18 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
+	 * @param bool|null $results Null shows a warning
+	 *
 	 * @since 6.0
+	 * @since 6.18.2 Accepts null
 	 * @deprecated 6.19.0 The System Report leaves its icons to Gravity Forms
 	 */
-	public function get_icon( bool $results ): string {
+	public function get_icon( ?bool $results ): string {
 		_deprecated_function( __METHOD__, '6.19.0' );
+
+		if ( $results === null ) {
+			return $this->markup_warning;
+		}
 
 		return $results ? $this->markup_yes : $this->markup_no;
 	}
@@ -117,19 +124,26 @@ class View_System_Report extends Helper_Abstract_View {
 	}
 
 	/**
+	 * @param bool|null $is_protected Null when the test could not run
+	 *
 	 * @since 6.0
+	 * @since 6.18.2 Accepts null
 	 * @deprecated 6.19.0 The System Report builds its rows with get_check()
 	 */
-	public function get_temp_folder_protected( bool $is_protected ): string {
+	public function get_temp_folder_protected( ?bool $is_protected ): string {
 		_deprecated_function( __METHOD__, '6.19.0' );
 
-		$output = ( $is_protected ? $this->markup_yes : $this->markup_no );
-
-		if ( ! $is_protected ) {
-			$output .= ' ' . sprintf( esc_html__( "Gravity PDF's temporary directory is publicly accessible.", 'gravity-pdf' ) );
-			/* translators: 1: Opening <a> tag, 2: Closing </a> tag */
-			$output .= ' ' . sprintf( esc_html__( 'It is recommended to %1$smove the folder outside the public server directory%2$s.', 'gravity-pdf' ), '<a href="https://docs.gravitypdf.com/developers/filters/gfpdf_tmp_location/">', '</a>' );
+		if ( $is_protected ) {
+			return $this->markup_yes;
 		}
+
+		$output  = $is_protected === null ? $this->markup_warning : $this->markup_no;
+		$output .= ' ' . ( $is_protected === null
+			? esc_html__( "We couldn't check whether Gravity PDF's temporary directory is publicly accessible.", 'gravity-pdf' )
+			: esc_html__( "Gravity PDF's temporary directory is publicly accessible.", 'gravity-pdf' ) );
+
+		/* translators: 1: Opening <a> tag, 2: Closing </a> tag */
+		$output .= ' ' . sprintf( esc_html__( 'It is recommended to %1$smove the folder outside the public server directory%2$s.', 'gravity-pdf' ), '<a href="https://docs.gravitypdf.com/developers/filters/gfpdf_tmp_location/">', '</a>' );
 
 		return $output;
 	}

@@ -147,6 +147,20 @@ class Test_Controller_System_Report extends TestCase {
 		$this->assertSame( 'Checks: 1 recommended improvement', $title );
 	}
 
+	public function test_a_temporary_folder_check_that_cannot_run_is_a_recommended_improvement() {
+		$fail = static function () {
+			return new \WP_Error( 'http_request_failed', 'timeout' );
+		};
+
+		add_filter( 'pre_http_request', $fail, 20 );
+		$row = $this->get_sections()['directories']['temp_folder_protected'];
+		remove_filter( 'pre_http_request', $fail, 20 );
+
+		$this->assertSame( 'recommended', $row['status'] );
+		$this->assertStringContainsString( 'check whether PDFs can be opened by anyone who finds them', $row['value'] );
+		$this->assertSame( 'Unknown ⚠', $row['value_export'] );
+	}
+
 	public function test_the_copied_report_marks_unchanged_settings_as_default() {
 		$configuration = array_column( $this->get_table( 'configuration' ), 'value_export', 'label_export' );
 

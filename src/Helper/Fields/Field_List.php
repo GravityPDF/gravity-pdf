@@ -158,7 +158,7 @@ class Field_List extends Helper_Abstract_Fields {
 	/**
 	 * Get the standard GF value of this field
 	 *
-	 * @return string|array
+	 * @return array
 	 *
 	 * @since 4.0
 	 */
@@ -167,11 +167,14 @@ class Field_List extends Helper_Abstract_Fields {
 			return $this->cache();
 		}
 
-		$value = maybe_unserialize( $this->get_value() );
+		/* Mirrors GFCommon::maybe_unserialize() (GF 3.1.1+) */
+		$value = $this->get_value();
+		if ( is_serialized( $value ) ) {
+			$value = @unserialize( trim( $value ), [ 'allowed_classes' => false ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged
+		}
 
-		/* make sure value is an array */
 		if ( ! is_array( $value ) ) {
-			$value = [ $value ];
+			$value = [];
 		}
 
 		/* Remove empty rows */
@@ -199,17 +202,28 @@ class Field_List extends Helper_Abstract_Fields {
 		}
 
 		/* If single list field */
-		if ( ! is_array( $list_array[0] ) ) {
-			$list_array = array_filter( $list_array );
+		if ( ! in_array( true, array_map( 'is_array', $list_array ), true ) ) {
+			$list_array = array_filter(
+				$list_array,
+				function ( $item ) {
+					return is_scalar( $item ) && strlen( trim( (string) $item ) ) > 0;
+				}
+			);
 			$list_array = array_map( 'esc_html', $list_array );
 		} else {
 
 			/* Loop through the multi-column list */
 			foreach ( $list_array as $id => &$row ) {
 
+				if ( ! is_array( $row ) ) {
+					unset( $list_array[ $id ] );
+					continue;
+				}
+
 				$empty = true;
 
 				foreach ( $row as &$col ) {
+					$col = is_scalar( $col ) ? $col : '';
 
 					/* Check if there is data and if so break the loop */
 					if ( strlen( trim( $col ) ) > 0 ) {

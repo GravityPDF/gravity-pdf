@@ -208,7 +208,7 @@ class Helper_Options_Fields extends Helper_Abstract_Options implements Helper_In
 						'id'      => 'logged_out_timeout',
 						'name'    => esc_html__( 'Logged Out Timeout', 'gravity-pdf' ),
 						/* translators: 1: Opening <em> tag, 2: Closing </em> tag */
-						'desc'    => sprintf( esc_html__( 'Limit how long a %1$slogged out%2$s users has direct access to the PDF after completing the form.', 'gravity-pdf' ), '<em>', '</em>' ),
+						'desc'    => sprintf( esc_html__( 'Limit how long %1$slogged out%2$s users have direct access to the PDF after completing the form.', 'gravity-pdf' ), '<em>', '</em>' ) . ' ' . esc_html__( 'Access is tied to the IP address, so anyone sharing it can open the PDF.', 'gravity-pdf' ),
 						'desc2'   => esc_html__( 'minutes', 'gravity-pdf' ),
 						'type'    => 'number',
 						'size'    => 'small',

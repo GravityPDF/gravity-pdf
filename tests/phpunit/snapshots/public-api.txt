@@ -42,6 +42,8 @@ class GFPDF\Helper\Fields\Field_Form extends GFPDF\Helper\Helper_Abstract_Fields
     final public function remove_cache()
     protected $cached_results
     protected $pdf_config
+    protected function get_entry_meta($entry, $key)
+    protected function is_child_entry($entry)
     protected function is_choice_value($value)
     protected function parse_choice_text($text)
     protected function process_value_tags($value)
@@ -618,6 +620,7 @@ class GFPDF\Helper\Helper_Misc
     public function change_brightness($hexcolor, $diff)
     public function cleanup_dir($path)
     public function conditional_logic_passes($settings, $entry)
+    public function convert_entry_upload_url_to_path($url, $entry_id)
     public function convert_path_to_url($path)
     public function convert_url_to_path($url)
     public function copyr($source, $destination)
@@ -772,6 +775,7 @@ class GFPDF\Helper\Licensing\EDD_SL_Plugin_Updater
     public function show_changelog()
     public function show_update_notification($file, $plugin)
     public function standardize_api_response($response)
+    public function verify_package_download($reply, $package, $upgrader, $hook_extra)
     public function verify_ssl()
 
 class GFPDF\Model\Model_Form_Settings extends GFPDF\Helper\Helper_Abstract_Model
@@ -861,6 +865,7 @@ class GFPDF\Model\Model_PDF extends GFPDF\Helper\Helper_Abstract_Model
     public function middle_active($action, $entry, $settings)
     public function middle_auth_logged_out_user($action, $entry, $settings)
     public function middle_conditional($action, $entry, $settings)
+    public function middle_entry_active($action, $entry, $settings)
     public function middle_logged_out_timeout($action, $entry, $settings)
     public function middle_owner_restriction($action, $entry, $settings)
     public function middle_public_access($action, $entry, $settings)

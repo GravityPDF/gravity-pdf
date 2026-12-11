@@ -170,7 +170,7 @@ jobs:
 
       - name: Setup Node JS
         if: ${{ steps.vendor-cache.outputs.cache-hit != 'true' || steps.nm-cache.outputs.cache-hit != 'true' || steps.build-cache.outputs.cache-hit != 'true' }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'yarn'
@@ -244,7 +244,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node JS
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -546,11 +546,11 @@ jobs:
     env:
       # Over all of `needs`: visual-regression skips off lock and gf-freshness off next, so a skip is not a failure.
       # The target is in the headline so a red `next` (an upcoming GF release) reads differently from a red lock.
-      HEADLINE: ${{ format('Gravity PDF Tests {0} (GF {1})', (!contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) && 'Completed' || 'Failed', needs.check_for_run_tests_label_in_pr.outputs.gf_target || '?') }}
+      HEADLINE: ${{ format('{0} (GF {1})', (!contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) && '✅ Gravity PDF Tests Completed' || '❌ Gravity PDF Tests Failed', needs.check_for_run_tests_label_in_pr.outputs.gf_target || '?') }}
       GF_LINE: ${{ needs.prebuild.outputs.gf_line || 'Gravity Forms `?` (prebuild failed)' }}
     steps:
       - name: Post Slack notification for scheduled run
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
           webhook-type: incoming-webhook
@@ -593,7 +593,7 @@ jobs:
         with:
           ref: ${{ env.UPDATE_BASELINES == 'true' && github.head_ref || '' }}
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
