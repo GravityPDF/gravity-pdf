@@ -274,6 +274,7 @@ class Model_PDF extends Helper_Abstract_Model {
 		 * - middle_public_access
 		 * - middle_signed_url_access
 		 * - middle_active
+		 * - middle_entry_active
 		 * - middle_conditional
 		 * - middle_owner_restriction
 		 * - middle_logged_out_timeout
@@ -389,7 +390,8 @@ class Model_PDF extends Helper_Abstract_Model {
 
 				$url = esc_url_raw( $protocol . $domain . $request );
 
-				if ( $this->url_signer->verify( $url ) ) {
+				$ids = $this->get_pdf_ids_from_url( $url );
+				if ( $ids === [ (string) $settings['id'], (string) $entry['id'] ] && $this->url_signer->verify( $url ) ) {
 					remove_filter( 'gfpdf_pdf_middleware', [ $this, 'middle_owner_restriction' ], 40 );
 					remove_filter( 'gfpdf_pdf_middleware', [ $this, 'middle_logged_out_timeout' ], 50 );
 					remove_filter( 'gfpdf_pdf_middleware', [ $this, 'middle_auth_logged_out_user' ], 60 );
@@ -428,6 +430,27 @@ class Model_PDF extends Helper_Abstract_Model {
 	}
 
 	/**
+	 * Get the PDF and entry IDs from a PDF URL (pretty or plain permalink)
+	 *
+	 * @param string $url
+	 *
+	 * @return string[] [ PDF ID, entry ID ]; empty string if absent
+	 *
+	 * @since 6.18.2
+	 */
+	protected function get_pdf_ids_from_url( $url ) {
+		$parts = wp_parse_url( $url );
+
+		if ( preg_match( '#/' . $this->data->permalink . '$#', $parts['path'] ?? '', $matches ) ) {
+			return [ $matches[1], $matches[2] ];
+		}
+
+		wp_parse_str( $parts['query'] ?? '', $query );
+
+		return [ (string) ( $query['pid'] ?? '' ), (string) ( $query['lid'] ?? '' ) ];
+	}
+
+	/**
 	 * Check if the current PDF trying to be viewed is active
 	 *
 	 * @param boolean|object $action
@@ -444,6 +467,25 @@ class Model_PDF extends Helper_Abstract_Model {
 			if ( $settings['active'] !== true ) {
 				return new WP_Error( 'inactive', esc_html__( 'The PDF configuration is not currently active.', 'gravity-pdf' ) );
 			}
+		}
+
+		return $action;
+	}
+
+	/**
+	 * Only let PDF admins view the PDF of an entry in the trash or marked as spam
+	 *
+	 * @param boolean|object $action
+	 * @param array          $entry    The Gravity Forms Entry
+	 * @param array          $settings The Gravity Form PDF Settings
+	 *
+	 * @return boolean|object
+	 *
+	 * @since 6.18.2
+	 */
+	public function middle_entry_active( $action, $entry, $settings ) {
+		if ( ! is_wp_error( $action ) && ( $entry['status'] ?? 'active' ) !== 'active' && ! $this->can_user_view_pdf_with_capabilities() ) {
+			return new WP_Error( 'inactive_entry', esc_html__( 'The entry is not currently active.', 'gravity-pdf' ) );
 		}
 
 		return $action;
@@ -2769,7 +2811,7 @@ class Model_PDF extends Helper_Abstract_Model {
 		$form_id  = $form['id'] ?? '';
 		$entry_id = $entry['id'] ?? '';
 
-		$key = $form_id . $entry_id;
+		$key = $form_id . '-' . $entry_id;
 
 		if ( isset( $cache[ $key ] ) ) {
 			return $cache[ $key ];

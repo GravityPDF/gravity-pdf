@@ -2,7 +2,7 @@
 
 /*
  * Template Name: Rubix
- * Version: 2.0.3
+ * Version: 2.0.4
  * Description: Rubix uses stylish containers to create an aesthetically pleasing design. Through the Template tab you can control the PDF header and footer, change the background color or image, and show or hide the form title, page names, HTML fields and the Section Break descriptions.
  * Author: Gravity PDF
  * Author URI: https://gravitypdf.com
@@ -33,7 +33,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 /*
  * Load up our template-specific appearance settings
  */
-$container_background_color = $settings['rubix_container_background_colour'] ?? '#eeeeee';
+$container_background_color = sanitize_hex_color( $settings['rubix_container_background_colour'] ?? '' ) ?: '#eeeeee';
 
 /* Create a contrasting border colour for our tables */
 $misc     = GPDFAPI::get_misc_class();

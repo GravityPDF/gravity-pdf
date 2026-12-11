@@ -770,25 +770,24 @@ class Model_System_Report extends Helper_Abstract_Model {
 
 		return [
 			'value'        => $this->getController()->view->get_temp_folder_protected( $permission ),
-			'value_export' => $permission ? 'Yes' : 'No',
+			'value_export' => $permission === null ? 'Unknown' : ( $permission ? 'Yes' : 'No' ),
 		];
 	}
 
 	/**
 	 * Check if we can publicly access a file in the PDF Temporary folder
 	 *
+	 * @return bool|null True if protected, false if publicly readable, null if the test could not run
+	 *
 	 * @since 6.0
 	 */
-	public function test_public_tmp_directory_access(): bool {
+	public function test_public_tmp_directory_access(): ?bool {
 		$tmp_dir       = $this->data->template_tmp_location;
 		$tmp_test_file = 'public_tmp_directory_test.txt';
 		$path          = $tmp_dir . $tmp_test_file;
 
-		/* create our file */
-		file_put_contents( $path, 'failed-if-read' );
-
-		/* verify text file exists */
-		if ( ! is_file( $path ) ) {
+		/* phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents */
+		if ( @file_put_contents( $path, 'failed-if-read' ) === false ) {
 			$this->log->error(
 				'Could not write to PDF temporary directory to test for public access',
 				[
@@ -796,7 +795,7 @@ class Model_System_Report extends Helper_Abstract_Model {
 				]
 			);
 
-			return true;
+			return null;
 		}
 
 		$site_url = $this->misc->convert_path_to_url( $tmp_dir );
@@ -814,20 +813,15 @@ class Model_System_Report extends Helper_Abstract_Model {
 		}
 
 		$response = wp_remote_get( $site_url . $tmp_test_file );
-		if ( is_wp_error( $response ) ) {
-			@unlink( $path ); /* phpcs:ignore */
-
-			return true;
-		}
-
 		@unlink( $path ); /* phpcs:ignore */
 
-		/* if we read the contents of the file over HTTP the directory is publicly accessible */
-		if ( trim( wp_remote_retrieve_body( $response ) ) !== 'failed-if-read' ) {
-			return true;
+		$code = wp_remote_retrieve_response_code( $response );
+		if ( $code === '' || $code >= 500 ) {
+			return null;
 		}
 
-		return false;
+		/* if we read the contents of the file over HTTP the directory is publicly accessible */
+		return ! ( $code === 200 && trim( wp_remote_retrieve_body( $response ) ) === 'failed-if-read' );
 	}
 
 	/**

@@ -79,7 +79,7 @@ class Field_Fileupload extends Helper_Abstract_Fields {
 			$data[ $field_id ][]                = $file;
 			$data[ $label ][]                   = $file;
 
-			$path = $this->misc->convert_url_to_path( $file );
+			$path = $this->misc->convert_entry_upload_url_to_path( $file, $this->entry['id'] ?? 0 );
 
 			$data[ $field_id . '_path' ][]                = $path;
 			$data[ $field_id . '.' . $label . '_path' ][] = $path;

@@ -411,4 +411,26 @@ class Test_Uninstaller extends TestCase {
 		$this->assertFalse( $this->get_font_cleanup() );
 		$this->assertFalse( get_site_transient( Model_Font_Sources::LANGUAGE_FONT_KEYS ) );
 	}
+
+	public function test_remove_folder_structure_logs_a_failed_removal() {
+		global $gfpdf;
+
+		$misc = $this->getMockBuilder( \GFPDF\Helper\Helper_Misc::class )->disableOriginalConstructor()->onlyMethods( [ 'rmdir' ] )->getMock();
+		$misc->method( 'rmdir' )->willReturn( false );
+
+		$model = new Model_Uninstall( $gfpdf->gform, $gfpdf->log, $gfpdf->data, $misc, $gfpdf->notices, new \GFPDF\Helper\Helper_Pdf_Queue( $gfpdf->log ) );
+
+		add_filter(
+			'gfpdf_uninstall_path',
+			function () {
+				return [ get_temp_dir() ];
+			}
+		);
+
+		$gfpdf->notices->clear();
+		$model->remove_folder_structure();
+
+		$this->assertTrue( $gfpdf->notices->has_error() );
+		$gfpdf->notices->clear();
+	}
 }
