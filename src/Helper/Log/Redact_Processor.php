@@ -53,6 +53,9 @@ class Redact_Processor implements ProcessorInterface {
 	/* Bound recursion so a circular or pathologically-deep context graph can't exhaust the stack (DoS). */
 	private const MAX_DEPTH = 10;
 
+	/* The same keys recur on every record and pair, so is_secret_key() answers are cached up to this many keys */
+	private const SECRET_KEY_CACHE_LIMIT = 512;
+
 	/**
 	 * Default deny-keys (lower-case) for keyed context redaction: what the plugin actually emits, not just licensing.
 	 */
@@ -97,6 +100,13 @@ class Redact_Processor implements ProcessorInterface {
 	 * @var array<string, true>
 	 */
 	private $keys;
+
+	/**
+	 * Memoised is_secret_key() results, emptied at SECRET_KEY_CACHE_LIMIT entries.
+	 *
+	 * @var array<string, bool>
+	 */
+	private $secret_keys = [];
 
 	/**
 	 * @param string $slug The logger slug, used to scope the redact-keys filter.
@@ -252,9 +262,17 @@ class Redact_Processor implements ProcessorInterface {
 	 * @since 6.19.0
 	 */
 	private function is_secret_key( string $key ): bool {
-		$key = strtolower( $key );
+		if ( ! isset( $this->secret_keys[ $key ] ) ) {
+			if ( count( $this->secret_keys ) >= self::SECRET_KEY_CACHE_LIMIT ) {
+				$this->secret_keys = [];
+			}
 
-		return isset( $this->keys[ $key ] ) || preg_match( self::KEY_PATTERN, $key ) === 1;
+			$lower = strtolower( $key );
+
+			$this->secret_keys[ $key ] = isset( $this->keys[ $lower ] ) || preg_match( self::KEY_PATTERN, $lower ) === 1;
+		}
+
+		return $this->secret_keys[ $key ];
 	}
 
 	/**
