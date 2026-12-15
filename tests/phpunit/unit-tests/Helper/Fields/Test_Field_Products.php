@@ -69,6 +69,23 @@ class Test_Field_Products extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<td class="grandtotal_amount totals">$860.25</td>', $html );
 	}
 
+	/**
+	 * @testWith [true]
+	 *           [false]
+	 */
+	public function test_v3_html_keeps_empty_elements_closed( bool $legacy ) {
+		add_filter( 'wp_kses_force_legacy_parser', $legacy ? '__return_true' : '__return_false' );
+
+		$products                         = \GFCommon::get_product_fields( $this->form, $this->entry );
+		$products['products'][34]['name'] = '<span class="icon"></span>';
+
+		$this->store_product_info( $products );
+
+		$pdf_field = new Field_V3_Products( new \GF_Field_Product(), $this->pdf_field->entry, GPDFAPI::get_form_class(), GPDFAPI::get_misc_class() );
+
+		$this->assertStringContainsString( '<span class="icon"></span>', $pdf_field->html() );
+	}
+
 	public function test_labels_in_html() {
 		$products = \GFCommon::get_product_fields( $this->form, $this->entry );
 		$products['products'][34]['name'] = '<em>Product Basic</em>';

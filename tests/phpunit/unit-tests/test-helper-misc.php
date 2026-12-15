@@ -3,6 +3,7 @@
 namespace GFPDF\Tests;
 
 use GFPDF\Helper\Helper_Misc;
+use GFPDF\Statics\Kses;
 use WP_UnitTestCase;
 
 /**
@@ -194,6 +195,18 @@ class Test_Helper_Misc extends WP_UnitTestCase {
 				'<a href="#"><img src="my-image.jpg" alt="My Image" class="alternate" /></a>',
 			],
 		];
+	}
+
+	/**
+	 * @testWith [true]
+	 *           [false]
+	 */
+	public function test_fix_header_footer_keeps_empty_elements_closed( bool $legacy ) {
+		add_filter( 'wp_kses_force_legacy_parser', $legacy ? '__return_true' : '__return_false' );
+
+		$html = $this->misc->fix_header_footer( '<div><span class="icon"></span><img src="my-image.jpg" alt="My Image" /></div>' );
+
+		$this->assertStringContainsString( '<span class="icon"></span>', Kses::parse( $html ) );
 	}
 
 	/**
