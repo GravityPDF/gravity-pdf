@@ -5,6 +5,7 @@
 ### 6.18.3
 * 🔒 Security: Update the bundled HTML5 and FPDI libraries to their patched versions
 * 🐞 Bug: Keep PDF text the same size after a Section field with no label on WordPress 7.2
+* 🐞 Bug: Fix a fatal error on every page when using Gravity Forms 2.5 or 2.6
 
 ### 6.18.2
 * 🔒 Security: Harden signed PDF URLs
