@@ -20,6 +20,31 @@
   },
   "repositories": [
     {
+      "type": "package",
+      "package": {
+        "name": "masterminds/html5",
+        "version": "2.13.0",
+        "description": "Runs on PHP 7.3, but upstream requires 7.4. Remove this entry once Gravity PDF requires PHP 7.4",
+        "type": "library",
+        "license": "MIT",
+        "dist": {
+          "type": "zip",
+          "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+          "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
+        },
+        "require": {
+          "ext-dom": "*",
+          "ext-mbstring": "*",
+          "php": ">=7.3"
+        },
+        "autoload": {
+          "psr-4": {
+            "Masterminds\\": "src"
+          }
+        }
+      }
+    },
+    {
       "type": "vcs",
       "url": "https://github.com/GravityPDF/url-signer"
     },

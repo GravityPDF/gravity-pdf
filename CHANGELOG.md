@@ -8,6 +8,7 @@
 * 💻 Developer: Remove the `gpdf_sl_api_request_verify_ssl` filter. Requests to the Gravity PDF licensing API now always verify SSL certificates
 
 ### 6.18.3
+* 🔒 Security: Update the bundled HTML5 and FPDI libraries to their patched versions
 * 🐞 Bug: Keep PDF text the same size after a Section field with no label on WordPress 7.2
 
 ### 6.18.2
