@@ -57,6 +57,24 @@ class Test_Helper_Field_Container_Gf25 extends TestCase {
 		];
 	}
 
+	/**
+	 * @testWith [true]
+	 *           [false]
+	 */
+	public function test_close_keeps_empty_elements_closed( bool $legacy ): void {
+		add_filter( 'wp_kses_force_legacy_parser', $legacy ? '__return_true' : '__return_false' );
+
+		ob_start();
+		$this->class->generate( new \GF_Field() );
+		echo '<div class="gfpdf-section-title"><h3></h3></div><p></p><span class="icon"></span><meter value="1"></meter>';
+		$this->class->close();
+
+		$this->assertStringContainsString(
+			'<div class="gfpdf-section-title"><h3></h3></div><p></p><span class="icon"></span><meter value="1"></meter>',
+			$this->minify( ob_get_clean() )
+		);
+	}
+
 	protected function minify($html) {
 		$html = preg_replace(
 			[ '/\n/', '/\t/', '/\>\s+\</' ],

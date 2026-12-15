@@ -232,7 +232,7 @@ class Helper_Misc {
 					}
 				}
 
-				$html = $wrapper->top( 'html' )->innerHTML();
+				$html = $wrapper->top( 'html' )->innerHTML5();
 
 				/* Remove empty <p></p> tags */
 				$html = str_replace( '<p></p>', '', $html );
