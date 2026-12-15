@@ -79,7 +79,7 @@ class Field_Quiz extends Helper_Abstract_Fields {
 				}
 			}
 
-			$value = $images->top( 'html' )->innerHTML();
+			$value = $images->top( 'html' )->innerHTML5();
 		} catch ( Exception $e ) {
 			/* do nothing */
 		}
