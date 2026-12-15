@@ -2,6 +2,9 @@
 
 ## Gravity PDF
 
+### 6.18.3
+* 🐞 Bug: Keep PDF text the same size after a Section field with no label on WordPress 7.2
+
 ### 6.18.2
 * 🔒 Security: Harden signed PDF URLs
 * 🔒 Security: Harden file loading in PDFs
