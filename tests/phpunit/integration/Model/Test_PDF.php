@@ -2285,7 +2285,7 @@ class Test_PDF extends TestCase {
 		$this->view->process_field( $field, $entry, $form, $config, $products, new Helper_Field_Container(), $this->model );
 		$html = ob_get_clean();
 
-		$this->assertStringContainsString( "<div class=\"value\">\u{00A0}</div>", $html );
+		$this->assertStringContainsString( '<div class="value">&nbsp;</div>', $html );
 	}
 
 	/**
