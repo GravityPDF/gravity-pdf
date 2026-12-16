@@ -4,6 +4,7 @@ declare( strict_types=1 );
 
 namespace GFPDF\Helper\Fields;
 
+use GFPDF\Statics\Local_Files;
 use GFPDF\Tests\Integration\TestCase;
 
 /**
@@ -63,5 +64,61 @@ class Test_Field_Quiz extends TestCase {
 
 		$this->assertArrayHasKey( 'isCorrect', $value );
 		$this->assertArrayHasKey( 'weight', $value );
+	}
+
+	public function test_html_loads_local_icon_from_disk() {
+		$upload = wp_upload_dir();
+		$icon   = '/gravityformsquiz-' . uniqid() . '.png';
+		$path   = $upload['basedir'] . $icon;
+		touch( $path );
+
+		try {
+			$html = $this->html_with_icon( $upload['baseurl'] . $icon );
+		} finally {
+			unlink( $path );
+		}
+
+		$this->assertStringContainsString( 'src="' . $path . '"', $html );
+		$this->assertStringContainsString( 'class="gf-quiz-img"', $html );
+	}
+
+	public function test_html_keeps_icon_url_when_symlinked_outside_allowed_folders() {
+		$upload = wp_upload_dir();
+		$icon   = '/gravityformsquiz-' . uniqid() . '.png';
+		$link   = $upload['basedir'] . $icon;
+		$url    = $upload['baseurl'] . $icon;
+		$target = tempnam( get_temp_dir(), 'gfpdf' );
+		symlink( $target, $link );
+
+		try {
+			if ( Local_Files::is_allowed( $target ) ) {
+				$this->markTestSkipped( 'The temp folder is inside an allowed folder' );
+			}
+
+			$html = $this->html_with_icon( $url );
+		} finally {
+			unlink( $link );
+			unlink( $target );
+		}
+
+		$this->assertStringContainsString( 'src="' . $url . '"', $html );
+	}
+
+	public function test_html_keeps_external_icon_url() {
+		$url = 'https://cdn.example.net/gravityformsquiz/images/red-x-icon.png';
+
+		$this->assertStringContainsString( 'src="' . $url . '"', $this->html_with_icon( $url ) );
+	}
+
+	protected function html_with_icon( string $url ): string {
+		$markup = static function () use ( $url ) {
+			return '<div class="gquiz-field">Second Choice <img src="' . esc_url( $url ) . '" alt="Incorrect" /></div>';
+		};
+
+		add_filter( 'gform_entry_field_value', $markup );
+
+		$pdf_field = new Field_Quiz( $this->quiz_field_by_id( 24 ), $this->entry( 'all-form-fields' ), \GPDFAPI::get_form_class(), \GPDFAPI::get_misc_class() );
+
+		return $pdf_field->html();
 	}
 }
