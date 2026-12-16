@@ -2500,7 +2500,9 @@ class Test_PDF extends TestCase {
 		$this->assertStringContainsString( 'This is the footer', $results );
 		$this->assertStringContainsString( 'This is the first footer', $results );
 
-		$this->assertStringContainsString( 'background-image: url(/path/image.png?https://gravitypdf.com) no-repeat 0 0;', $results );
+		$this->assertStringContainsString( 'background-image: url(/path/image.png?https://gravitypdf.com);', $results );
+		$this->assertStringContainsString( 'background-repeat: repeat;', $results );
+		$this->assertStringContainsString( 'background-position: 0 0;', $results );
 		$this->assertStringContainsString( 'background-image-resize: 4;', $results );
 
 		$this->assertStringContainsString( 'background-color: #FF2222;', $results );
