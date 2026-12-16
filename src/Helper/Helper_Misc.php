@@ -867,9 +867,11 @@ class Helper_Misc {
 	 *
 	 * @return bool
 	 *
+	 * @internal Use the gfpdf_allowed_local_folders filter to change the folders
+	 *
 	 * @since 6.18.2
 	 */
-	protected function is_allowed_local_file( $path, array $extra_folders = [] ): bool {
+	public function is_allowed_local_file( $path, array $extra_folders = [] ): bool {
 		/* Compare both as given and resolved, so symlinked plugins, themes and uploads keep working */
 		$files = array_filter(
 			[ wp_normalize_path( $path ), $this->resolve_local_path( $path ) ],
