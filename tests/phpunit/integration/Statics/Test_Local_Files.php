@@ -47,6 +47,46 @@ class Test_Local_Files extends TestCase {
 		foreach ( [ 'http', 'https' ] as $scheme ) {
 			$this->assertSame( $path, $this->misc->convert_url_to_path( set_url_scheme( $url, $scheme ) ), $scheme );
 		}
+
+		$upload = wp_upload_dir();
+		$file   = $upload['path'] . '/gfpdf-' . uniqid() . '.png';
+		touch( $file );
+
+		try {
+			$this->assertSame( $file, $this->misc->convert_url_to_path( set_url_scheme( $upload['url'], 'https' ) . '/' . wp_basename( $file ) ) );
+		} finally {
+			unlink( $file );
+		}
+	}
+
+	public function test_convert_entry_upload_url_to_path_ignores_a_scheme_differing_from_the_upload_folder() {
+		$dir      = get_temp_dir() . 'gfpdf-gf-scheme-' . uniqid();
+		$file     = $dir . '/image.png';
+		$url      = 'http://example.org/qa-gf-scheme/image.png';
+		$entry_id = random_int( 100000, 999999 );
+		wp_mkdir_p( $dir );
+		touch( $file );
+
+		gform_update_meta(
+			$entry_id,
+			\GF_Field_FileUpload::get_file_upload_path_meta_key_hash( $url ),
+			[
+				'path' => $dir,
+				'url'  => 'https://example.org/qa-gf-scheme',
+			],
+			1
+		);
+
+		try {
+			if ( Local_Files::is_allowed( $dir ) ) {
+				$this->markTestSkipped( 'The temp folder is inside an allowed folder' );
+			}
+
+			$this->assertSame( $file, $this->misc->convert_entry_upload_url_to_path( $url, $entry_id ) );
+		} finally {
+			unlink( $file );
+			rmdir( $dir );
+		}
 	}
 
 	public function test_convert_url_to_path_refuses_files_outside_allowed_folders() {
