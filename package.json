@@ -74,7 +74,11 @@
   },
   "resolutions": {
     "cheerio": "1.0.0-rc.12",
-    "qs": "^6.16.1"
+    "qs": "^6.16.1",
+    "**/@php-wasm/node/ws": "^8.23.0",
+    "**/@php-wasm/xdebug-bridge/ws": "^8.23.0",
+    "**/@wp-playground/storage/isomorphic-git": "^1.38.8",
+    "**/testcafe-hammerhead/semver": "^7.8.6"
   },
   "scripts": {
     "lint:js": "eslint \"src/assets/js/**/*.js\"",
