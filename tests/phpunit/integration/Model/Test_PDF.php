@@ -2920,6 +2920,42 @@ class Test_PDF extends TestCase {
 	}
 
 	/**
+	 * A refused PDF request is logged by ID, never with the entry or PDF settings
+	 *
+	 * @since 6.19.0
+	 */
+	public function test_process_pdf_logs_ids_on_failure() {
+		global $gfpdf;
+
+		$entry  = $this->form_and_entry()['entry'];
+		$refuse = function () {
+			return new WP_Error( 'refused', 'Refused' );
+		};
+
+		$handler = new TestHandler();
+		$gfpdf->log->pushHandler( $handler );
+		add_filter( 'gfpdf_pdf_middleware', $refuse );
+
+		try {
+			$this->model->process_pdf( '555ad84787d7e', 0 );
+			$this->model->process_pdf( 'missing', $entry['id'] );
+			$this->model->process_pdf( '555ad84787d7e', $entry['id'] );
+		} finally {
+			remove_filter( 'gfpdf_pdf_middleware', $refuse );
+			$gfpdf->log->popHandler();
+		}
+
+		$contexts = array_column( $handler->getRecords(), 'context', 'message' );
+		$keys     = [ 'form_id', 'entry_id', 'pdf_id', 'WP_Error_Message', 'WP_Error_Code' ];
+
+		$this->assertSame( [ 'entry_id', 'pdf_id', 'WP_Error_Message', 'WP_Error_Code' ], array_keys( $contexts['Invalid Entry'] ) );
+		$this->assertSame( $keys, array_keys( $contexts['Invalid PDF Settings'] ) );
+		$this->assertSame( 'missing', $contexts['Invalid PDF Settings']['pdf_id'] );
+		$this->assertSame( $keys, array_keys( $contexts['PDF Authentication Failure.'] ) );
+		$this->assertSame( 'refused', $contexts['PDF Authentication Failure.']['WP_Error_Code'] );
+	}
+
+	/**
 	 * @dataProvider provider_is_pdf_not_modified
 	 */
 	public function test_is_pdf_not_modified( $expected, $server ) {

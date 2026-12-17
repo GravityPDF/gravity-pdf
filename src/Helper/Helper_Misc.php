@@ -768,16 +768,10 @@ class Helper_Misc {
 			[ site_url(), ABSPATH ],
 		];
 
-		/* Compare on one scheme: these bases follow the current request's, which a stored URL may not */
-		$http_url = set_url_scheme( $url, 'http' );
-
 		foreach ( $bases as [ $base_url, $base_path ] ) {
-			$try_path = str_replace( set_url_scheme( $base_url, 'http' ), $base_path, $http_url );
-			$try_path = $try_path === $http_url ? $url : $try_path;
-
-			/* Local paths only */
-			if ( strpos( $try_path, '://' ) === false && is_file( $try_path ) && Local_Files::is_allowed( $try_path ) ) {
-				return $try_path;
+			$path = $this->map_url_to_local_file( $url, $base_url, $base_path );
+			if ( $path !== null ) {
+				return $path;
 			}
 		}
 
@@ -798,16 +792,36 @@ class Helper_Misc {
 	 */
 	public function convert_entry_upload_url_to_path( $url, $entry_id ) {
 		$root = Local_Files::get_file_upload_root( $url, (int) $entry_id );
-		if ( $root !== null ) {
-			$path = str_replace( $root['url'], $root['path'], $url );
+		$path = $root !== null ? $this->map_url_to_local_file( $url, $root['url'], $root['path'], [ $root['path'] ] ) : null;
 
-			/* Local paths only */
-			if ( strpos( $path, '://' ) === false && is_file( $path ) && Local_Files::is_allowed( $path, [ $root['path'] ] ) ) {
-				return $path;
-			}
+		return $path ?? $this->convert_url_to_path( $url );
+	}
+
+	/**
+	 * Swap a URL base for its folder and return the path if it is an allowed local file
+	 *
+	 * @param string   $url
+	 * @param string   $base_url
+	 * @param string   $base_path
+	 * @param string[] $extra_folders Allowed for this check only
+	 *
+	 * @return string|null
+	 *
+	 * @since 6.19.0
+	 */
+	protected function map_url_to_local_file( $url, $base_url, $base_path, array $extra_folders = [] ): ?string {
+		/* Compare on one scheme: most bases follow the current request's, which a stored URL may not */
+		$http_url = set_url_scheme( $url, 'http' );
+
+		$path = str_replace( set_url_scheme( $base_url, 'http' ), $base_path, $http_url );
+		$path = $path === $http_url ? $url : $path;
+
+		/* Local paths only */
+		if ( strpos( $path, '://' ) === false && is_file( $path ) && Local_Files::is_allowed( $path, $extra_folders ) ) {
+			return $path;
 		}
 
-		return $this->convert_url_to_path( $url );
+		return null;
 	}
 
 	/**
@@ -1089,8 +1103,6 @@ class Helper_Misc {
 			'Running AJAX Endpoint',
 			[
 				'type' => $endpoint_desc,
-				/* phpcs:ignore WordPress.Security.NonceVerification.Missing */
-				'post' => $_POST,
 			]
 		);
 
