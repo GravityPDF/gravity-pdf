@@ -17,11 +17,6 @@ module.exports = {
 		filename: '[name].min.js',
 		path: resolve(process.cwd(), 'build/assets'),
 	},
-	// webpack-dev-server 5 rejects the object-style proxy in the wp-scripts config, which has no target so never did anything
-	devServer: defaultConfig.devServer && {
-		...defaultConfig.devServer,
-		proxy: [],
-	},
 	externals: {
 		...defaultConfig.externals,
 		jquery: 'jQuery',

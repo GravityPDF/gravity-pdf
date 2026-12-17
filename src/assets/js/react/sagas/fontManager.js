@@ -69,7 +69,7 @@ export function* getCustomFontList() {
 			type: GET_CUSTOM_FONT_LIST_SUCCESS,
 			payload: responseBody,
 		});
-	} catch (error) {
+	} catch {
 		yield put({
 			type: GET_CUSTOM_FONT_LIST_ERROR,
 			payload: GFPDF.addFatalError,
@@ -116,7 +116,7 @@ export function* getFontUsage() {
 			type: GET_FONT_USAGE_SUCCESS,
 			payload: response.body,
 		});
-	} catch (error) {
+	} catch {
 		yield put({
 			type: GET_FONT_USAGE_ERROR,
 			payload: GFPDF.addFatalError,
@@ -153,7 +153,7 @@ export function* getFontPdfs({ payload }) {
 			type: GET_FONT_PDFS_SUCCESS,
 			payload: { id: payload, pdfs: response.body.pdfs },
 		});
-	} catch (error) {
+	} catch {
 		yield put({
 			type: GET_FONT_USAGE_ERROR,
 			payload: GFPDF.addFatalError,

@@ -35,7 +35,7 @@ export function* updateSelectBox() {
 	try {
 		const response = yield call(apiPostUpdateSelectBox);
 		yield put(updateSelectBoxSuccess(response.body));
-	} catch (error) {
+	} catch {
 		yield put(updateSelectBoxFailed());
 	}
 }
@@ -51,7 +51,7 @@ export function* templateProcessing(action) {
 	try {
 		yield call(apiPostTemplateProcessing, action.payload);
 		yield put(templateProcessingSuccess('success'));
-	} catch (error) {
+	} catch {
 		yield put(templateProcessingFailed('failed'));
 	}
 }
