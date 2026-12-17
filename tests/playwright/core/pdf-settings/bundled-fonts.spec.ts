@@ -72,9 +72,7 @@ test.describe('Bundled fonts', () => {
 		);
 	});
 
-	test('should render in Arimo with consent ticks from the symbol subset', async ({
-		page,
-	}) => {
+	test('should render in Arimo with consent ticks from the symbol subset', async () => {
 		const form = await pdf.createForm('Bundled Fonts Render', undefined, {
 			fields: [
 				{
@@ -111,13 +109,11 @@ test.describe('Bundled fonts', () => {
 
 		// The test site renders with mPDF's core fonts unless a request asks for real ones. It installs no core fonts,
 		// so DejaVuSans can only be the symbol subset
-		const response = await page.request.get(
-			`/?gpdf=1&pid=${pdfId}&lid=${entry.id}`,
-			{ headers: { 'X-GPDF-E2E-Fonts': 'unicode' } }
-		);
+		const body = await pdf.getPdfBody(pdfId, entry.id, {
+			'X-GPDF-E2E-Fonts': 'unicode',
+		});
 
-		expect(response.headers()['content-type']).toBe('application/pdf');
-		expect(embeddedFonts(await response.body())).toEqual([
+		expect(embeddedFonts(body)).toEqual([
 			'Arimo-Bold',
 			'Arimo-Regular',
 			'DejaVuSans',

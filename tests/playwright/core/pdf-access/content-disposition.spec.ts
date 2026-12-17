@@ -21,7 +21,7 @@ test.describe('PDF Content-Disposition', () => {
 		});
 		const entry = await pdf.createEntry({ form_id: form.id });
 
-		const url = `/?gpdf=1&pid=${pdfId}&lid=${entry.id}`;
+		const url = pdf.pdfUrl(pdfId, entry.id);
 		const filename = `filename="Caf%C3%A9%20Report.pdf"; filename*=utf-8''Caf%C3%A9%20Report.pdf`;
 
 		const view = await page.request.get(url);
