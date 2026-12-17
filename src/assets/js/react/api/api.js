@@ -35,7 +35,7 @@ export const getJsonString = (str) => {
 
 		try {
 			return JSON.parse(testStr);
-		} catch (e) {}
+		} catch {}
 	}
 
 	// eslint-disable-next-line no-console
