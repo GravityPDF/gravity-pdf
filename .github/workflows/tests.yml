@@ -575,7 +575,7 @@ jobs:
 
                     <https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>
 
-  # Lost Pixel (OSS, custom-shots mode) diffs every shard's shots against tests/playwright/visual-baselines. With the
+  # `yarn visual:compare` diffs every shard's shots against tests/playwright/visual-baselines. With the
   # `update-visual-baselines` label (plus `run-tests`) it instead refreshes the baselines from this run's shots and
   # commits them to the PR branch with [skip ci]. Needs every shard green, so a refresh never drops a shot.
   # Baselines are shot against the composer.lock Gravity Forms, so another target would flag GF's own UI changes.
@@ -652,6 +652,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Baselines already up to date."
           else
-            git commit -m "test(visual): refresh Lost Pixel baselines [skip ci]"
+            git commit -m "test(visual): refresh visual baselines [skip ci]"
             git push origin "HEAD:$HEAD_REF"
           fi

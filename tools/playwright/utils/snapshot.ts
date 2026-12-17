@@ -1,8 +1,8 @@
 import type { Locator, Page, TestInfo } from '@playwright/test';
 import * as path from 'node:path';
-import { config as lostPixel } from '../../lost-pixel/lostpixel.config';
+import { config } from '../../visual-regression/config';
 
-const VISUAL_SHOTS_DIR = path.resolve(lostPixel.customShots.currentShotsPath);
+const VISUAL_SHOTS_DIR = path.resolve(config.shotsDir);
 
 // VISUAL=1 forces visual snapshots on, VISUAL=0 off, otherwise they follow CI. Only the screenshot is gated; the
 // settle wait before it always runs, so turning capture off never changes what the surrounding test asserts.
@@ -20,9 +20,10 @@ const HIDE_FIXED_CHROME =
 const STABLE_LAYOUT_BUDGET_MS = 5000;
 
 /**
- * Hold until the page stops moving, then screenshot the area `targets` cover for Lost Pixel to diff against the
- * committed baseline. Pass every element the shot should frame: an accordion heading and its panel are siblings, so
- * framing only one drops the other. Framing the section under test keeps unrelated admin UI out of the baseline.
+ * Hold until the page stops moving, then screenshot the area `targets` cover, for `yarn visual:compare` to diff
+ * against the committed baseline. Pass every element the shot should frame: an accordion heading and its panel are
+ * siblings, so framing only one drops the other. Framing the section under test keeps unrelated admin UI out of the
+ * baseline.
  * `mask` paints over content inside the frame that legitimately differs between runs. A frame inside a
  * `position: fixed` layer, such as a modal, is shot from the viewport: a full-page capture misplaces that layer.
  *
@@ -217,7 +218,7 @@ async function pageArea(targets: Locator[], inPage = true) {
 }
 
 /**
- * A stable, unique PNG name: Lost Pixel keys each shot by filename. The project is part of it because the permalink
+ * A stable, unique PNG name: shots are matched to baselines by filename. The project is part of it because the permalink
  * specs run under two projects.
  * @param testinfo
  */

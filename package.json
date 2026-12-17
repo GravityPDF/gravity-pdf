@@ -43,7 +43,6 @@
     "jest": "^30.5.0",
     "jest-environment-jsdom": "^30.5.0",
     "jquery": "^3.6.0",
-    "lost-pixel": "^3.22.0",
     "pixelmatch": "^5.3.0",
     "pngjs": "^7.0.0",
     "potomatic": "^1.0.1",
@@ -71,8 +70,8 @@
     "test:e2e": "wp-scripts test-playwright --config tools/playwright/config.ts",
     "test:e2e:debug": "wp-scripts test-playwright --config tools/playwright/config.ts --ui",
     "test:e2e:multisite": "wp-scripts test-playwright --config tools/playwright/config-multisite.ts",
-    "visual:compare": "LOST_PIXEL_CONFIG_DIR=tools/lost-pixel LOST_PIXEL_DISABLE_TELEMETRY=1 lost-pixel",
-    "visual:prune": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/lost-pixel/prune-unchanged-baselines.mts",
+    "visual:compare": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/visual-regression/compare.mts",
+    "visual:prune": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/visual-regression/prune-unchanged-baselines.mts",
     "test:js": "jest --verbose",
     "test:js:coverage": "jest --coverage --verbose",
     "test:js:watch": "jest --watchAll",
@@ -90,10 +89,6 @@
     "css-what": "^8.1.0",
     "glob": "^14.0.6",
     "katex": "^0.18.2",
-    "lost-pixel/axios": "^1.20.0",
-    "lost-pixel/esbuild": "^0.25.0",
-    "lost-pixel/form-data": "^4.0.6",
-    "lost-pixel/shelljs": "^0.10.0",
     "potomatic/extract-zip": "npm:yauzl@^3.0.0",
     "potomatic/zod": "^4.6.6",
     "qs": "^6.16.1",
@@ -103,7 +98,6 @@
     "**/eslint-plugin-import-x/minimatch": "^11.0.8",
     "**/markdownlint-cli/js-yaml": "^5.4.1",
     "**/markdownlint-cli/minimatch": "^11.0.8",
-    "**/serve-handler/minimatch": "^3.1.5",
     "**/test-exclude/minimatch": "^11.0.8"
   }
 }
