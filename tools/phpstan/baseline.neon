@@ -1418,24 +1418,6 @@ parameters:
 			path: ../../src/Helper/Log/Redact_Processor.php
 
 		-
-			message: '#^Call to method debug\(\) on an unknown class Psr\\Log\\LoggerInterface\.$#'
-			identifier: class.notFound
-			count: 1
-			path: ../../src/Helper/Mpdf/Request.php
-
-		-
-			message: '#^Call to method log\(\) on an unknown class Psr\\Log\\LoggerInterface\.$#'
-			identifier: class.notFound
-			count: 1
-			path: ../../src/Helper/Mpdf/Request.php
-
-		-
-			message: '#^Call to method warning\(\) on an unknown class Psr\\Log\\LoggerInterface\.$#'
-			identifier: class.notFound
-			count: 1
-			path: ../../src/Helper/Mpdf/Request.php
-
-		-
 			message: '#^Strict comparison using \=\=\= between null and GFPDF_Vendor\\Psr\\Http\\Message\\UriInterface will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 1

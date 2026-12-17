@@ -92,6 +92,7 @@ filter gform_product_qty 2
 filter gform_product_unitprice 2
 filter gfpdf_addon_hardcoded_license_key 3
 filter gfpdf_addon_row_meta 3
+filter gfpdf_alias_global_psr_log 1
 filter gfpdf_allowed_local_folders 1
 filter gfpdf_auto_install_fonts 2
 filter gfpdf_background_color_field_setting 1
