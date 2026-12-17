@@ -69,7 +69,9 @@ $include_product_styles = apply_filters( 'gfpdf_include_product_styles', true, $
 	<?php endif; ?>
 
 	<?php if ( ! empty( $background_image ) ) : ?>
-		background-image: url(<?php echo $background_image_path !== false ? esc_attr( $background_image_path ) : esc_url_raw( $background_image ); ?>) no-repeat 0 0;
+		background-image: url(<?php echo $background_image_path !== false ? esc_attr( $background_image_path ) : esc_url_raw( $background_image ); ?>);
+		background-repeat: repeat;
+		background-position: 0 0;
 		background-image-resize: 4;
 	<?php endif; ?>
 	}

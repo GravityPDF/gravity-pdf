@@ -2739,7 +2739,9 @@ class Test_PDF extends WP_UnitTestCase {
 		$this->assertNotFalse( strpos( $results, 'This is the footer' ) );
 		$this->assertNotFalse( strpos( $results, 'This is the first footer' ) );
 
-		$this->assertNotFalse( strpos( $results, 'background-image: url(/path/image.png?https://gravitypdf.com) no-repeat 0 0;' ) );
+		$this->assertNotFalse( strpos( $results, 'background-image: url(/path/image.png?https://gravitypdf.com);' ) );
+		$this->assertNotFalse( strpos( $results, 'background-repeat: repeat;' ) );
+		$this->assertNotFalse( strpos( $results, 'background-position: 0 0;' ) );
 		$this->assertNotFalse( strpos( $results, 'background-image-resize: 4;' ) );
 
 		$this->assertNotFalse( strpos( $results, 'background-color: #FF2222;' ) );
