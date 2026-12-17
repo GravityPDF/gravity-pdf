@@ -1,0 +1,10 @@
+--- Page 1 of 1 (595x842pt) ---
+Template Snapshot Sliders
+RATING
+7
+TEMPERATURE
+21,5
+BUDGET
+$2,500.00
+ZERO
+0

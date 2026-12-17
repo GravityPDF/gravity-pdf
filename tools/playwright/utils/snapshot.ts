@@ -1,4 +1,5 @@
 import type { Locator, Page, TestInfo } from '@playwright/test';
+import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { config } from '../../visual-regression/config';
 
@@ -218,17 +219,49 @@ async function pageArea(targets: Locator[], inPage = true) {
 }
 
 /**
+ * Write PNGs a test makes itself (e.g. a PDF's pages) beside `snapshot()`'s shots
+ * @param testinfo
+ * @param render   the PNGs keyed by a suffix that tells them apart; only called when capture is on
+ */
+export async function writeShots(
+	testinfo: TestInfo,
+	render: () => Promise<Record<string, Buffer>>
+) {
+	if (!visualEnabled) {
+		return;
+	}
+
+	const shots = await render();
+
+	await fs.mkdir(VISUAL_SHOTS_DIR, { recursive: true });
+	await Promise.all(
+		Object.entries(shots).map(([suffix, png]) =>
+			fs.writeFile(
+				path.join(VISUAL_SHOTS_DIR, shotName(testinfo, suffix)),
+				png
+			)
+		)
+	);
+}
+
+/**
  * A stable, unique PNG name: shots are matched to baselines by filename. The project is part of it because the permalink
  * specs run under two projects.
  * @param testinfo
+ * @param suffix   tells apart several shots from one test
  */
-function shotName(testinfo: TestInfo) {
+function shotName(testinfo: TestInfo, suffix = '') {
 	const spec = path
 		.relative(process.cwd(), testinfo.file)
 		.replace(/^tests\/playwright\//, '')
 		.replace(/\.(spec|test)\.[cm]?[jt]s$/, '');
 
-	const slug = [testinfo.project.name, spec, ...testinfo.titlePath.slice(1)]
+	const slug = [
+		testinfo.project.name,
+		spec,
+		...testinfo.titlePath.slice(1),
+		suffix,
+	]
 		.join('-')
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
