@@ -53,7 +53,7 @@ export function doFormSettingsEditPage() {
 	$('#gfpdf_pdf_form').on('submit', function () {
 		try {
 			tinyMCE.triggerSave();
-		} catch (e) {
+		} catch {
 			// empty
 		}
 	});

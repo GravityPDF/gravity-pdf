@@ -96,7 +96,7 @@ function restoreLastEditorTab(fullId, mode) {
 				}
 			}
 			switchEditors.go(fullId, mode);
-		} catch (e) {
+		} catch {
 			/* Fall back silently to Visual mode if WP throws — the user can flip the tab manually. */
 		}
 	};

@@ -37,7 +37,7 @@ const DeleteConfirm = ({ message, onConfirm, onCancel }) => {
 	};
 
 	return (
-		// eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+		// eslint-disable-next-line jsx-a11y/no-static-element-interactions
 		<div
 			data-test="component-DeleteConfirm"
 			className="font-delete-confirm"

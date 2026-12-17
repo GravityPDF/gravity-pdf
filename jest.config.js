@@ -10,6 +10,8 @@ module.exports = {
 	transform: {
 		'^.+\\.js?$': 'babel-jest',
 	},
+	// Enzyme loads css-what, which only ships as an ES module
+	transformIgnorePatterns: [ '/node_modules/(?!css-what/)' ],
 	coverageThreshold: {
 		global: {
 			branches: 75,

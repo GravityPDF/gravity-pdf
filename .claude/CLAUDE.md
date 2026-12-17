@@ -62,7 +62,7 @@ In CI, Playwright is sharded 4-ways via `yarn test:e2e -- --shard=N/4` (see the 
 
 Artifacts (screenshots, traces) are written to `tmp/artifacts/`.
 
-#### Visual regression (Lost Pixel)
+#### Visual regression
 
 `snapshot(page, testinfo, targets)` in `tools/playwright/utils/snapshot.ts` waits for the page to settle, then writes a PNG of just the area the `targets` locators cover (the section under test, not the whole page) to `tmp/visual/current/`, named `<project>-<spec>-<test title>.png`. Capture is on in CI and off locally; set `VISUAL=1` or `VISUAL=0` to override. In CI each shard uploads its shots, and the `visual-regression` job runs `yarn visual:compare`, which diffs them against the baselines committed in `tests/playwright/visual-baselines/`. The job fails on more than 1% drift or on a shot with no baseline, and uploads the diffs as `visual-regression-diffs`.
 

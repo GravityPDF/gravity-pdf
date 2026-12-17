@@ -35,12 +35,10 @@ export const searchTemplates = (term, templates) => {
 	 * Consider spaces as word delimiters and match the whole string
 	 */
 
-	/* eslint-disable */
 	term = term.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
 	term = term.replace(/ /g, ')(?=.*');
 
 	const match = new RegExp('^(?=.*' + term + ').+', 'i');
-	/* eslint-enable */
 
 	/* Filter through the templates. Any templates return "true" in out match.test() statement will be included */
 	const results = templates.filter((template) => {
