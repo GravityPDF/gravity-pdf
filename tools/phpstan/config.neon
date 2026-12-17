@@ -18,5 +18,6 @@ parameters:
 		- GPDF_PLUGIN_FILE
 	scanFiles:
 		- gravityforms.php
+		- psr-log.php
 	scanDirectories:
 		- ../../vendor/gravity/gravityforms

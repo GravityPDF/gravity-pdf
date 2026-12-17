@@ -134,7 +134,7 @@ class Logger {
 
 		/* Setup our Gravity Forms local file logger, if enabled */
 		try {
-			$this->log = new MonoLogger( $this->slug );
+			$this->log = $this->get_monolog();
 			$this->log->setTimezone( wp_timezone() );
 
 			$this->setup_gravityforms_logging();
@@ -257,5 +257,51 @@ class Logger {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Return our scoped Monolog, or MonoLogger_Bridge when a global \Psr\Log\LoggerInterface exists or is needed
+	 *
+	 * @return MonoLogger
+	 * @since 6.14.0
+	 */
+	protected function get_monolog() {
+		if ( ! interface_exists( '\Psr\Log\LoggerInterface' ) ) {
+			if ( ! $this->should_alias_global_psr_log() ) {
+				return new MonoLogger( $this->slug );
+			}
+
+			$classes = [
+				'AbstractLogger',
+				'InvalidArgumentException',
+				'LoggerAwareInterface',
+				'LoggerAwareTrait',
+				'LoggerInterface',
+				'LoggerTrait',
+				'LogLevel',
+				'NullLogger',
+			];
+
+			foreach ( $classes as $name ) {
+				class_alias( "GFPDF_Vendor\\Psr\\Log\\$name", "Psr\\Log\\$name" );
+			}
+		}
+
+		return new MonoLogger_Bridge( $this->slug );
+	}
+
+	/**
+	 * Whether to alias our bundled psr/log into the global Psr\Log namespace, for add-on releases that type-hint it
+	 *
+	 * @return bool
+	 * @since 6.18.0
+	 */
+	protected function should_alias_global_psr_log() {
+		$bulk = defined( 'GFPDF_PDF_BULK_GENERATOR_VERSION' ) &&
+			version_compare( GFPDF_PDF_BULK_GENERATOR_VERSION, '3.0.0', '<=' );
+
+		$gv = defined( 'GFPDF_PDF_FOR_GV_VERSION' ) && version_compare( GFPDF_PDF_FOR_GV_VERSION, '2.0.0', '<' );
+
+		return (bool) apply_filters( 'gfpdf_alias_global_psr_log', $bulk || $gv );
 	}
 }
