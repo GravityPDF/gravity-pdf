@@ -19,7 +19,7 @@ test.describe('PDF Cache Headers', () => {
 		const pdfId = await pdf.addPdf(form.id, 'Cache Header');
 		const entry = await pdf.createEntry({ form_id: form.id });
 
-		const url = `/?gpdf=1&pid=${pdfId}&lid=${entry.id}`;
+		const url = pdf.pdfUrl(pdfId, entry.id);
 		const headers = {
 			'X-GPDF-E2E-Debug-Mode': 'yes',
 			'X-GPDF-E2E-Cache-Generation': '1',
@@ -48,7 +48,7 @@ test.describe('PDF Cache Headers', () => {
 		const pdfId = await pdf.addPdf(form.id, 'Conditional Requests');
 		const entry = await pdf.createEntry({ form_id: form.id });
 
-		const url = `/?gpdf=1&pid=${pdfId}&lid=${entry.id}`;
+		const url = pdf.pdfUrl(pdfId, entry.id);
 		const headers = {
 			'X-GPDF-E2E-Cache-Generation': '1',
 			// Content-Length used to be dropped for any Accept-Encoding

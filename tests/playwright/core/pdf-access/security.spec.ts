@@ -41,7 +41,7 @@ test.describe('PDF Security and Access Policies', () => {
 		// Visit as anonymous user
 		await admin.context.clearCookies();
 		await pdf.gotoPdfAndVerify(
-			`/?gpdf=1&pid=${pdfId}&lid=${entry.id}`,
+			pdf.pdfUrl(pdfId, entry.id),
 			'Accessible PDF.pdf'
 		);
 	});
@@ -63,7 +63,7 @@ test.describe('PDF Security and Access Policies', () => {
 
 		// Visit as anonymous user
 		await admin.context.clearCookies();
-		await page.goto(`/?gpdf=1&pid=${pdfId}&lid=${entry.id}`);
+		await page.goto(pdf.pdfUrl(pdfId, entry.id));
 
 		// Should redirect to login
 		await expect(
@@ -97,11 +97,11 @@ test.describe('PDF Security and Access Policies', () => {
 		});
 
 		await pdf.gotoPdfAndVerify(
-			`/?gpdf=1&pid=${pdfId}&lid=${recent.id}`,
+			pdf.pdfUrl(pdfId, recent.id),
 			'Timeout PDF.pdf'
 		);
 
-		await page.goto(`/?gpdf=1&pid=${pdfId}&lid=${old.id}`);
+		await page.goto(pdf.pdfUrl(pdfId, old.id));
 		await expect(
 			page.getByRole('button', { name: 'Log In' })
 		).toBeVisible();
@@ -139,7 +139,7 @@ test.describe('PDF Security and Access Policies', () => {
 		await page.getByLabel('Password', { exact: true }).fill('123456');
 		await page.getByRole('button', { name: 'Log In' }).click();
 
-		await page.goto(`/?gpdf=1&pid=${pdfId}&lid=${entry.id}`);
+		await page.goto(pdf.pdfUrl(pdfId, entry.id));
 
 		// Should show access denied error
 		await expect(
@@ -174,7 +174,7 @@ test.describe('PDF Security and Access Policies', () => {
 
 		// Visit the PDF link as anon (clear cookies to simulate anonymous user)
 		await page.context().clearCookies();
-		await page.goto(`/?gpdf=1&pid=${pdfId}&lid=${entry.id}`);
+		await page.goto(pdf.pdfUrl(pdfId, entry.id));
 
 		// Should redirect to login
 		await expect(page.locator('#login form')).toBeVisible();
@@ -198,7 +198,7 @@ test.describe('PDF Security and Access Policies', () => {
 		// Visit as anonymous user
 		await page.context().clearCookies();
 		await pdf.gotoPdfAndVerify(
-			`/?gpdf=1&pid=${pdfId}&lid=${entry.id}`,
+			pdf.pdfUrl(pdfId, entry.id),
 			'Public PDF.pdf'
 		);
 	});
@@ -216,7 +216,7 @@ test.describe('PDF Security and Access Policies', () => {
 		});
 
 		await page.setExtraHTTPHeaders({ 'X-GPDF-E2E-Debug-Mode': 'yes' });
-		await page.goto(`/?gpdf=1&pid=${pdfId}&lid=${entry.id}&data=1`);
+		await page.goto(`${pdf.pdfUrl(pdfId, entry.id)}&data=1`);
 
 		await expect(page.locator('pre')).toContainText(
 			'<b id="gpdf-data-probe">probe</b>'
