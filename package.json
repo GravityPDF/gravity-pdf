@@ -87,12 +87,23 @@
   },
   "resolutions": {
     "cheerio": "1.0.0-rc.10",
+    "css-what": "^8.1.0",
+    "glob": "^14.0.6",
+    "katex": "^0.18.2",
     "lost-pixel/axios": "^1.20.0",
     "lost-pixel/esbuild": "^0.25.0",
     "lost-pixel/form-data": "^4.0.6",
+    "lost-pixel/shelljs": "^0.10.0",
+    "potomatic/extract-zip": "npm:yauzl@^3.0.0",
+    "potomatic/zod": "^4.6.6",
     "qs": "^6.16.1",
-    "**/serve-handler/minimatch": "^3.1.5",
+    "smol-toml": "^1.9.0",
     "**/@php-wasm/node/ws": "^8.23.0",
-    "**/@php-wasm/xdebug-bridge/ws": "^8.23.0"
+    "**/@php-wasm/xdebug-bridge/ws": "^8.23.0",
+    "**/eslint-plugin-import-x/minimatch": "^11.0.8",
+    "**/markdownlint-cli/js-yaml": "^5.4.1",
+    "**/markdownlint-cli/minimatch": "^11.0.8",
+    "**/serve-handler/minimatch": "^3.1.5",
+    "**/test-exclude/minimatch": "^11.0.8"
   }
 }
