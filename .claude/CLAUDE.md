@@ -68,6 +68,10 @@ Artifacts (screenshots, traces) are written to `tmp/artifacts/`.
 
 Baselines only hold on the Linux CI runner, because macOS anti-aliasing differs, so never commit PNGs captured locally. To accept a visual change or seed new shots, add the `update-visual-baselines` label to the PR alongside `run-tests`. The `visual-regression` job then replaces the baselines with that run's shots, reverts any that changed only by capture noise (`yarn visual:prune`) and pushes a `[skip ci]` commit to the branch. To confirm the compare is green, remove the label and push a new commit that doesn't say `[skip ci]` (e.g. fold the baseline commit into the PR's commit and force-push). Re-running the workflow won't do: a re-run replays the original event, label included, so it refreshes the baselines again rather than comparing.
 
+#### PDF snapshots
+
+`tests/playwright/core/pdf-templates/templates.spec.ts` renders each core template's variants. `pdfSnapshot()` compares each PDF's text with `__snapshots__/*.txt` beside the spec and writes every page as a visual shot, so page baselines follow the label flow above. Text snapshots are OS-independent: refresh them with `yarn test:e2e tests/playwright/core/pdf-templates --update-snapshots`. E2E renders with core fonts only (`tools/mu-plugins/mpdf.php`), so RTL and PDF/A aren't covered. The `sliders` variant skips below Gravity Forms 3.3, so it only runs on `next` (text only; `next` captures no shots).
+
 #### Gravity Forms targets (lock / next / floor)
 
 CI runs the same jobs against one Gravity Forms build: `lock` (composer.lock; the PR default), `next` (the daily `channel-master` test build) or `floor` (`$required_gf_version` in `pdf.php`, from the test-builds `v<version>` release; PHP capped at `FLOOR_PHP_MAX`, no E2E). Add `run-tests-next` or `run-tests-floor` to a PR to switch, with or without `run-tests`; a dispatch takes a `gf_target` input. `tools/ci/fetch-gravityforms.sh` fetches the build and the `tests.yml` header lists the scheduled runs.

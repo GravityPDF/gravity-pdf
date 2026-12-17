@@ -165,6 +165,20 @@ if ( $gfpdf_e2e_cache_generation !== '' ) {
 	);
 }
 
+/* Strips the timestamp addForm() appends to form titles, and the " (1)" GF adds when two share a millisecond */
+if ( $gfpdf_e2e_header( 'form_title' ) === 'unsuffixed' ) {
+	add_filter(
+		'gform_form_post_get_meta',
+		static function ( $form ) {
+			if ( isset( $form['title'] ) ) {
+				$form['title'] = preg_replace( '/ \d{13}(?: \(\d+\))?$/', '', $form['title'] );
+			}
+
+			return $form;
+		}
+	);
+}
+
 /* The logged out timeout is a global setting, so the spec testing its cap asks for one per request */
 $gfpdf_e2e_logged_out_timeout = $gfpdf_e2e_header( 'logged_out_timeout' );
 if ( $gfpdf_e2e_logged_out_timeout !== '' ) {

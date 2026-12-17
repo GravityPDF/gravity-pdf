@@ -155,20 +155,28 @@ export default class GravityForms {
 			...(typeof patch === 'function' ? patch(fixture) : patch),
 		};
 
+		return await this.addForm(title, form);
+	}
+
+	/**
+	 * Create a form from a form object over the REST API
+	 * @param title
+	 * @param form
+	 */
+	async addForm(title: string, form: object): Promise<Form> {
 		/*
 		 * Suffixed, because Gravity Forms de-duplicates titles on create and does it in O(n²):
 		 * `maybe_increment_title()` loops candidate suffixes, and each `is_unique_title()` reads every form in
 		 * the table. Against a long-lived environment — 2,354 forms here, 391 of them one spec's title — a
 		 * single create took 28.8 s against 0.11 s for a title nothing else holds, which is under Playwright's
 		 * untunable 30 s API timeout by a second and is why `beforeEach` timed out on a different test each run.
-		 * Nothing reads a form back by title: every spec uses the id this returns.
+		 * Nothing reads a form back by title: every spec uses the id this returns. The `X-GPDF-E2E-Form-Title: unsuffixed`
+		 * header strips this suffix again, so keep the two in step.
 		 */
-		form.title = `${title} ${Date.now()}`;
-
 		return await this.requestUtils.rest({
 			method: 'POST',
 			path: `/gf/v2/forms`,
-			data: { ...form },
+			data: { ...form, title: `${title} ${Date.now()}` },
 		});
 	}
 
