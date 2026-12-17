@@ -74,8 +74,15 @@ class Field_Quiz extends Helper_Abstract_Fields {
 
 			/* Only target images found in the quiz plugin */
 			foreach ( $images as $image ) {
-				if ( strpos( $image->attr( 'src' ), 'gravityformsquiz' ) !== false ) {
+				$src = $image->attr( 'src' );
+				if ( strpos( $src, 'gravityformsquiz' ) !== false ) {
 					$image->addClass( 'gf-quiz-img' );
+
+					/* Some hosts block requests to themselves. Keep the URL if mPDF would refuse the symlink-resolved path */
+					$path = $this->misc->convert_url_to_path( $src );
+					if ( $path !== false && $this->misc->is_allowed_local_file( realpath( $path ) ) ) {
+						$image->attr( 'src', $path );
+					}
 				}
 			}
 
