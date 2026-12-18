@@ -22,10 +22,10 @@ The `development` branch is considered our bleeding edge branch, with all new ch
 The Docker setup will create a fully functional development environment preconfigured for Gravity PDF. 
 
 1. Clone the repository using `git clone https://github.com/GravityPDF/gravity-pdf/` from the terminal
-2. Copy and rename `.env.example` to `.env`, then replace `00000000000000000000000000000000` with a valid Gravity Forms license key 
+2. Gravity Forms installs with Composer from composer.gravity.io, so save a valid Gravity Forms license key for it (written to the gitignored `auth.json`): `composer config http-basic.composer.gravity.io <license key> http://localhost`
 3. Run `composer install`
-3. Run `yarn && yarn start`
-5. Access a local development site at `http://localhost:8888` with the login `admin` and `password`.
+4. Run `yarn && yarn start`
+5. Access a local development site at `http://localhost:8700` with the login `admin` and `password`.
 
 You can reset the database back to its original state with `yarn wp-env clean all`. When all else fails, delete everything and start again with `yarn wp-env destroy`.
 
@@ -37,7 +37,7 @@ X-Debug is enabled by default for step debugging and profiling. If you need to [
 
 ### Switch PHP Versions
 
-The default version that will be configured is PHP8.3. If you want to change this you can adjust the `phpVersion` value in the `.wp-env.json` file and then stop and start the environment with `yarn wp-env start`.
+The default version that will be configured is PHP 8.5. If you want to change this you can adjust the `phpVersion` value in `tools/wp-env/development.json` and then stop and start the environment with `yarn wp-env start`.
 
 ### Captured Email
 
