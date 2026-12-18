@@ -66,12 +66,15 @@ The automated test suite can only be run using Docker.
 
 ### E2E
 
-Useful commands include:
+The Playwright suite in `tests/playwright/` runs against its own environment on port 8702 (`tools/wp-env/e2e.json`), which mounts Gravity Forms from `vendor/gravity/gravityforms`. Download it there once with `bash bin/fetch-gravityforms.sh --extract` (it reads `GF_LICENSE` from `.env`).
 
 ```
+yarn wp-env:e2e start
 yarn test:e2e
-yarn test:e2e:headless
+yarn test:e2e:debug
 ```
+
+In CI the specs also screenshot the section under test (`snapshot()`, set `VISUAL=1` to take them locally), and the `visual-regression` job diffs them against `tests/playwright/visual-baselines/`, failing on more than 1% drift or a shot with no baseline. Baselines only hold on the Linux runner, so never commit ones captured locally: add the `update-visual-baselines` label to the PR and the job commits that run's shots to the branch instead. Remove the label and push a new commit to confirm the compare passes.
 
 ### PHPUnit
 

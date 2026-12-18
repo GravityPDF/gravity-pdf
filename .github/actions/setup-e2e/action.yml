@@ -1,0 +1,171 @@
+name: Set up a wp-env job
+description: >-
+  The shared setup for a job that boots wp-env: Docker, PHP + Node, the
+  plugin's dependencies, Playwright and a pre-downloaded WordPress core. Run it
+  after actions/checkout.
+
+inputs:
+  php-version:
+    description: PHP for the runner; empty skips setup-php.
+    default: ''
+  php-coverage:
+    description: setup-php's `coverage`; empty leaves its default.
+    default: ''
+  node-cache:
+    description: setup-node's `cache` (e.g. yarn); empty disables it.
+    default: ''
+  dependencies:
+    description: >-
+      `prebuild` restores the caches tests.yml's prebuild job warmed; `install`
+      runs composer (no scripts) + yarn, for a checkout whose built assets come
+      from elsewhere.
+    default: prebuild
+  build-assets:
+    description: With `prebuild`, also restore dist (the built assets).
+    default: 'true'
+  gf-license:
+    description: Gravity Forms licence for composer.gravity.io; `install` only.
+    default: ''
+  playwright:
+    description: Install Chromium and its system dependencies.
+    default: 'true'
+  wp-env-config:
+    description: The wp-env config whose WordPress core is pre-downloaded.
+    default: tools/wp-env/e2e.json
+  gf-build:
+    description: Mount the gravityforms-build artifact tests.yml's prebuild fetched in place of the composer.lock copy.
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Configure environment variables
+      shell: bash
+      run: |
+        echo "PHP_FPM_UID=$(id -u)" >> "$GITHUB_ENV"
+        echo "PHP_FPM_GID=$(id -g)" >> "$GITHUB_ENV"
+
+    # Route Docker Hub pulls through Google's unauthenticated mirror — parallel cells got silently
+    # rate-limited on docker.io (manifested as wp-env "Done in 13s" with no containers actually running).
+    - name: Use Google's Docker Hub mirror to avoid rate limits
+      shell: bash
+      run: |
+        echo '{"registry-mirrors": ["https://mirror.gcr.io"]}' | sudo tee /etc/docker/daemon.json
+        sudo systemctl restart docker
+
+    - name: Setup PHP
+      if: inputs.php-version != ''
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ inputs.php-version }}
+        coverage: ${{ inputs.php-coverage }}
+
+    - name: Setup Node JS
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: '.nvmrc'
+        cache: ${{ inputs.node-cache }}
+
+    # Primed by prebuild — a miss here means prebuild itself broke, so fail loudly rather than silently
+    # re-installing per cell.
+    - name: Restore Composer vendor
+      if: inputs.dependencies == 'prebuild'
+      uses: ./.github/actions/restore-cache
+      with:
+        path: |
+          vendor
+          vendor_prefixed
+        key: vendor-${{ runner.os }}-${{ hashFiles('composer.lock', '.php-scoper/**', 'bin/vendor-prefix.sh') }}
+
+    - name: Restore node_modules
+      if: inputs.dependencies == 'prebuild'
+      uses: ./.github/actions/restore-cache
+      with:
+        path: node_modules
+        key: nm-${{ runner.os }}-${{ hashFiles('yarn.lock', '.nvmrc') }}
+
+    - name: Restore build assets
+      if: inputs.dependencies == 'prebuild' && inputs.build-assets == 'true'
+      uses: ./.github/actions/restore-cache
+      with:
+        path: dist
+        key: build-${{ runner.os }}-${{ hashFiles('src/assets/**', 'yarn.lock', '.nvmrc', 'package.json', '.babelrc', '.browserslistrc', 'webpack.config.js', 'webpack-configs/**') }}
+
+    # GF + test tooling only; --no-scripts skips the scoping and asset build.
+    - name: Install Composer dependencies
+      if: inputs.dependencies == 'install'
+      shell: bash
+      env:
+        COMPOSER_AUTH: '{"http-basic":{"composer.gravity.io":{"username":"${{ inputs.gf-license }}","password":"http://localhost"}}}'
+      run: bash tools/ci/composer-retry.sh install --no-scripts --no-progress --no-ansi --no-interaction
+
+    - name: Install Node dependencies
+      if: inputs.dependencies == 'install'
+      shell: bash
+      run: yarn install --frozen-lockfile
+
+    - name: Download the Gravity Forms build
+      if: inputs.gf-build == 'true'
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: gravityforms-build
+        path: ${{ runner.temp }}/gf-build
+
+    # Every wp-env config maps wp-content/plugins/gravityforms to vendor/gravity/gravityforms, so swapping the
+    # directory swaps it everywhere while composer.lock stays as it is.
+    - name: Mount the Gravity Forms build
+      if: inputs.gf-build == 'true'
+      shell: bash
+      run: |
+        rm -rf vendor/gravity/gravityforms
+        unzip -q "$RUNNER_TEMP/gf-build/gravityforms.zip" -d vendor/gravity
+
+    - name: Log the Gravity Forms version under test
+      shell: bash
+      run: grep -m1 -E '^[ *]*Version:' vendor/gravity/gravityforms/gravityforms.php || echo "No Gravity Forms in vendor/"
+
+    - name: Cache Playwright browsers
+      if: inputs.playwright == 'true'
+      id: playwright-cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+        restore-keys: |
+          playwright-${{ runner.os }}-
+
+    - name: Install playwright browsers
+      if: inputs.playwright == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: npx playwright install chromium
+
+    # The runner image already ships most of Playwright's list (only fonts are missing). `install-deps` always runs
+    # `apt-get update` and upgrades libglib (~5s ldconfig trigger); install just the gaps `--dry-run` lists (it exits 1
+    # when there are any), updating only if lists are stale.
+    - name: Install playwright system deps
+      if: inputs.playwright == 'true'
+      shell: bash
+      run: |
+        missing() { npx playwright install-deps --dry-run chromium || true; }
+        out=$(missing)
+        grep -q '^All system dependencies are installed' <<< "$out" && exit 0
+        grep -q '^Missing system dependencies' <<< "$out" || { sudo apt-get update; out=$(missing); }
+        grep -q '^All system dependencies are installed' <<< "$out" && exit 0
+        pkgs=$(sed -n '/^Missing system dependencies/,$s/^  \([^ ]\+\)$/\1/p' <<< "$out")
+        [ -n "$pkgs" ] || { echo "$out"; echo "::error::Could not parse the package list from 'playwright install-deps --dry-run'."; exit 1; }
+        # shellcheck disable=SC2086 # $pkgs is a word list.
+        apt_install() { sudo NEEDRESTART_SUSPEND=1 apt-get install -y --no-install-recommends --no-upgrade $pkgs; }
+        apt_install || { sudo apt-get update && apt_install; }
+
+    # Pre-fetch the pinned WordPress core so wp-env's start has nothing to download. Its in-start core
+    # fetch silently aborts provisioning on the CI runners (only the DB container comes up); pointing
+    # WP_ENV_CORE at a local directory sidesteps that. URL is derived from the config's pin to stay single-source.
+    - name: Pre-download WordPress core
+      shell: bash
+      env:
+        WP_ENV_CONFIG: ${{ inputs.wp-env-config }}
+      run: |
+        url=$(node tools/wp-env/wp-version.mjs download-url "$WP_ENV_CONFIG")
+        curl -fsSL --retry 4 "$url" -o "$RUNNER_TEMP/wp-core.zip"
+        unzip -q "$RUNNER_TEMP/wp-core.zip" -d "$RUNNER_TEMP/wp-core"
+        echo "WP_ENV_CORE=$RUNNER_TEMP/wp-core/wordpress" >> "$GITHUB_ENV"
