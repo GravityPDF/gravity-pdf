@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
+         bootstrap="./bootstrap.php"
+         cacheResultFile="../../tmp/phpunit/phpunit.result.cache"
+         backupGlobals="false"
+         colors="true"
+         beStrictAboutTestsThatDoNotTestAnything="true"
+         beStrictAboutOutputDuringTests="true"
+         convertErrorsToExceptions="true"
+         convertWarningsToExceptions="true"
+         convertNoticesToExceptions="true"
+         convertDeprecationsToExceptions="true"
+         verbose="true"
+>
+    <php>
+        <const name="WP_TESTS_MULTISITE" value="1"/>
+    </php>
+
+    <!-- The ajax group runs on its own, with the group option -->
+    <groups>
+        <exclude>
+            <group>ajax</group>
+        </exclude>
+    </groups>
+
+    <testsuites>
+        <testsuite name="integration">
+            <directory suffix=".php">../../tests/phpunit/integration/</directory>
+        </testsuite>
+    </testsuites>
+
+    <coverage>
+        <include>
+            <directory suffix=".php">../../src/</directory>
+        </include>
+    </coverage>
+</phpunit>

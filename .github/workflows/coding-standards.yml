@@ -49,10 +49,11 @@ jobs:
 
       - name: Install Composer dependencies
         run: |
-          composer install --prefer-dist --no-suggest --no-progress --no-ansi --no-interaction
+          bash tools/ci/composer-retry.sh install --prefer-dist --no-suggest --no-progress --no-ansi --no-interaction
           echo "${PWD}/vendor/bin" >> $GITHUB_PATH
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPOSER_AUTH: '{"http-basic":{"composer.gravity.io":{"username":"${{ secrets.GF_LICENSE }}","password":"http://localhost"}}}'
 
       - name: Log PHPCS debug information
         run: composer run lint -- -i

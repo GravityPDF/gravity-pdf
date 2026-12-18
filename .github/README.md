@@ -24,12 +24,13 @@ The `development` branch is considered our bleeding edge branch, with all new ch
 The Docker setup will create a fully functional development environment preconfigured for Gravity PDF. 
 
 1. Clone the repository using `git clone https://github.com/GravityPDF/gravity-pdf/` from the terminal
-2. Copy and rename `.env.example` to `.env`, then replace `00000000000000000000000000000000` with a valid Gravity Forms license key 
-3. Run `yarn && yarn build:production`
-4. Start Docker and then run `yarn env:install` to setup the local development environment
-5. Access a local development site at `http://localhost:8888` with the login `admin` and `password`.
+2. Gravity Forms installs with Composer from composer.gravity.io, so save a valid Gravity Forms license key for it (written to the gitignored `auth.json`): `composer config http-basic.composer.gravity.io <license key> http://localhost`
+3. Run `composer install && composer run prefix` (PHP 7.4)
+4. Run `yarn && yarn build:production`
+5. Start Docker and then run `yarn wp-env start`
+6. Access a local development site at `http://localhost:8700` with the login `admin` and `password`.
 
-If you shut down Docker and want to fire up the environment later, use `yarn wp-env start`. You can reset the database back to its original state with `yarn wp-env clean all`. When all else fails, delete everything and start again with `yarn wp-env destroy`.
+You can reset the database back to its original state with `yarn wp-env clean all`. When all else fails, delete everything and start again with `yarn wp-env destroy`.
 
 [See the WordPress Developer Handbook for more details about managing the docker environment](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/#wp-env-run-container-command).
 
@@ -39,7 +40,7 @@ X-Debug is enabled by default for step debugging and profiling. If you need to [
 
 ### Switch PHP Versions
 
-The default version that will be configured is PHP8.0. If you want to change this you can adjust the `phpVersion` value in the `.wp-env.json` file and then stop and start the environment with `yarn wp-env start`.
+The default version that will be configured is PHP 8.5. If you want to change this you can adjust the `phpVersion` value in `tools/wp-env/development.json` and then stop and start the environment with `yarn wp-env start`.
 
 ## Setup without Docker
 
@@ -47,6 +48,7 @@ If you would rather use your own development environment, you can build Gravity 
 
 1. Clone the repository using `git clone https://github.com/GravityPDF/gravity-pdf/`
 1. Run `yarn && yarn build:production`
+1. Save a valid Gravity Forms license key for composer.gravity.io: `composer config http-basic.composer.gravity.io <license key> http://localhost`
 1. Run `composer install`
 1. Run `composer run prefix`
 
@@ -66,7 +68,7 @@ The automated test suite can only be run using Docker.
 
 ### E2E
 
-The Playwright suite in `tests/playwright/` runs against its own environment on port 8702 (`tools/wp-env/e2e.json`), which mounts Gravity Forms from `vendor/gravity/gravityforms`. Download it there once with `bash bin/fetch-gravityforms.sh --extract` (it reads `GF_LICENSE` from `.env`).
+The Playwright suite in `tests/playwright/` runs against its own environment on port 8702 (`tools/wp-env/e2e.json`), which mounts Gravity Forms from `vendor/gravity/gravityforms`.
 
 ```
 yarn wp-env:e2e start
@@ -78,7 +80,14 @@ In CI the specs also screenshot the section under test (`snapshot()`, set `VISUA
 
 ### PHPUnit
 
-Run full suite of tests using `yarn test:php` or `yarn test:php:multisite`.
+The tests in `tests/phpunit/integration/` run against their own environment on port 8701 (`tools/wp-env/integration.json`); the bootstrap, configs, mocks and fixtures are in `tools/phpunit/`. The Polls, Quiz and Survey add-ons are stubbed (`tools/phpunit/stubs/`), so assert on Gravity PDF's output rather than theirs. The `ajax` group runs on its own.
+
+```
+yarn wp-env:integration start
+yarn test:php
+yarn test:php --group ajax
+yarn test:php:multisite
+```
 
 ### JavaScript
 

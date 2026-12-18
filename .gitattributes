@@ -8,8 +8,6 @@
 /node_modules export-ignore
 /phpcs.xml.dist export-ignore
 /phpcompat.xml.dist export-ignore
-/phpunit.xml.dist export-ignore
-/.env.example export-ignore
 /tests export-ignore
 /tmp export-ignore
 
