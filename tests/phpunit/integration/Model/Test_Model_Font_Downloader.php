@@ -679,7 +679,8 @@ class Test_Model_Font_Downloader extends TestCase {
 		add_filter( 'gfpdf_auto_install_fonts', '__return_false' );
 
 		$downloader = $this->seamed( [ 'required' => [] ] );
-		$this->assertSame( 'Off (gfpdf_auto_install_fonts filter)', $downloader->get_auto_install_status() );
+		$this->assertSame( 'Off', $downloader->get_auto_install_state() );
+		$this->assertSame( 'gfpdf_auto_install_fonts filter', $downloader->get_auto_install_source() );
 		$this->assertNull( $downloader->get_auto_install_blocker( [] ) );
 	}
 
@@ -708,12 +709,12 @@ class Test_Model_Font_Downloader extends TestCase {
 
 		$downloader = $this->seamed( [ 'sources' => $sources ] );
 
-		$this->assertSame( 'On', $downloader->get_auto_install_status() );
+		$this->assertSame( 'On', $downloader->get_auto_install_state() );
 		$this->assertSame( 0, $sources->reads );
 
 		add_filter( 'gfpdf_auto_install_fonts', '__return_true' );
 
-		$this->assertSame( 'On', $downloader->get_auto_install_status() );
+		$this->assertSame( 'On', $downloader->get_auto_install_state() );
 		$this->assertSame( 1, $sources->reads );
 	}
 
@@ -730,7 +731,8 @@ class Test_Model_Font_Downloader extends TestCase {
 		);
 
 		$downloader = $this->seamed( [ 'required' => [ 'Garuda.ttf', self::FONT ] ] );
-		$this->assertSame( 'Partly off (gfpdf_auto_install_fonts filter)', $downloader->get_auto_install_status() );
+		$this->assertSame( 'Partly off', $downloader->get_auto_install_state() );
+		$this->assertSame( 'gfpdf_auto_install_fonts filter', $downloader->get_auto_install_source() );
 
 		/* Installed, so nothing it blocks is needed yet */
 		$this->assertNull( $downloader->get_auto_install_blocker( $downloader->get_required_fonts()->get_missing_files() ) );
@@ -744,7 +746,7 @@ class Test_Model_Font_Downloader extends TestCase {
 	 *
 	 * @param bool|null $constant GPDF_AUTO_INSTALL_FONTS, or null when it isn't defined
 	 */
-	public function test_the_auto_install_status_names_what_turned_downloads_off( ?bool $constant, bool $filtered, string $expected ) {
+	public function test_the_auto_install_status_names_what_turned_downloads_off( ?bool $constant, bool $filtered, string $state, string $source ) {
 		add_filter( 'gfpdf_auto_install_fonts', $filtered ? '__return_true' : '__return_false' );
 
 		$downloader = $this->seamed(
@@ -754,7 +756,8 @@ class Test_Model_Font_Downloader extends TestCase {
 			]
 		);
 
-		$this->assertSame( $expected, $downloader->get_auto_install_status() );
+		$this->assertSame( $state, $downloader->get_auto_install_state() );
+		$this->assertSame( $source, $downloader->get_auto_install_source() );
 	}
 
 	public function test_downloads_are_overridden_by_a_constant_turning_them_off_or_any_filter() {
@@ -770,10 +773,10 @@ class Test_Model_Font_Downloader extends TestCase {
 
 	public function provider_auto_install_status(): array {
 		return [
-			'the constant on, the filter off' => [ true, false, 'On' ],
-			'the constant off, the filter on' => [ false, true, 'Off (GPDF_AUTO_INSTALL_FONTS constant)' ],
-			'no constant, the filter off'     => [ null, false, 'Off (gfpdf_auto_install_fonts filter)' ],
-			'no constant, the filter on'      => [ null, true, 'On' ],
+			'the constant on, the filter off' => [ true, false, 'On', 'gfpdf_auto_install_fonts filter' ],
+			'the constant off, the filter on' => [ false, true, 'Off', 'GPDF_AUTO_INSTALL_FONTS constant' ],
+			'no constant, the filter off'     => [ null, false, 'Off', 'gfpdf_auto_install_fonts filter' ],
+			'no constant, the filter on'      => [ null, true, 'On', 'gfpdf_auto_install_fonts filter' ],
 		];
 	}
 

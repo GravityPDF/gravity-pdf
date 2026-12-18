@@ -8,9 +8,8 @@ import { wpCli } from '@self:playwright/utils/wp-cli';
 // Matches the folder tools/mu-plugins makes read-only for requests sending the header below
 const READ_ONLY_FOLDER = '/tmp/gfpdf-e2e-read-only/';
 
-// Anchored, so "Temporary Folder permissions" can't match
 const folderRow = (page: Page) =>
-	page.getByRole('row', { name: /^Folder permissions/ });
+	page.getByRole('row', { name: /^Saving PDFs/ });
 
 const notice = (page: Page) =>
 	page.locator('.notice.notice-error', {
@@ -46,7 +45,9 @@ test.describe('Unwritable Folders', () => {
 
 		const row = folderRow(page);
 
-		await expect(row).toContainText('Not writable');
+		await expect(row).toContainText(
+			"PDFs can't be made until this folder is writable. Ask your web host to fix its permissions:"
+		);
 		await expect(row.locator('code')).toHaveText([READ_ONLY_FOLDER]);
 
 		await snapshot(page, testinfo, row);
@@ -100,7 +101,7 @@ test.describe('Unwritable Folders', () => {
 
 		// Building the report checks the folders again
 		await admin.visitAdminPage('admin.php', 'page=gf_system_status');
-		await expect(folderRow(page)).toContainText('Not writable');
+		await expect(folderRow(page)).toContainText("PDFs can't be made");
 
 		await admin.visitAdminPage('index.php');
 		await expect(notice(page)).toHaveCount(0);

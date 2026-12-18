@@ -369,6 +369,7 @@ class Router implements Helper\Helper_Interface_Actions, Helper\Helper_Interface
 		$version = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? time() : PDF_EXTENDED_VERSION;
 
 		wp_register_style( 'gfpdf_css_styles', PDF_PLUGIN_URL . 'build/assets/app.bundle.css', [ 'wp-color-picker', 'wp-jquery-ui-dialog' ], $version );
+		wp_register_style( 'gfpdf_css_system_report', PDF_PLUGIN_URL . 'build/assets/gfpdf-system-report.css', [], $version );
 	}
 
 	/**
@@ -401,6 +402,7 @@ class Router implements Helper\Helper_Interface_Actions, Helper\Helper_Interface
 
 		wp_register_script( 'gfpdf_js_entrypoint', PDF_PLUGIN_URL . 'build/assets/app.bundle.min.js', $bundle_dependencies, $version, $args );
 		wp_register_script( 'gfpdf_js_entries', PDF_PLUGIN_URL . 'build/assets/gfpdf-entries.min.js', [ 'jquery' ], $version, $args );
+		wp_register_script( 'gfpdf_js_system_report', PDF_PLUGIN_URL . 'build/assets/gfpdf-system-report.min.js', [], $version, $args );
 	}
 
 	/**
