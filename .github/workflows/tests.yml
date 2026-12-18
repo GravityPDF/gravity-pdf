@@ -313,3 +313,34 @@ jobs:
             git commit -m "test(visual): refresh visual baselines [skip ci]"
             git push origin "HEAD:$HEAD_REF"
           fi
+
+  addon-smoke:
+    name: Add-on smoke test
+    needs: prebuild
+    # Adding update-visual-baselines only refreshes the screenshots
+    if: ${{ github.event.action != 'labeled' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up the job
+        uses: ./.github/actions/setup-e2e
+        with:
+          playwright: false
+
+      - name: Download the released add-ons
+        run: bash tools/ci/addons/download.sh
+        env:
+          GPDF_ADDON_LICENSE: ${{ secrets.GPDF_ADDON_LICENSE }}
+
+      - name: Boot every add-on and load the main pages
+        run: bash tools/ci/addons/smoke.sh
+
+      - name: Upload the debug log on failure
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: addon-smoke-debug-log
+          path: tmp/addons/debug.log

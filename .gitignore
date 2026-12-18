@@ -56,3 +56,5 @@ Thumbs.db
 # Environment File
 .env
 
+# tools/release/prepare-e2e-package.sh
+tools/wp-env/e2e.override.json

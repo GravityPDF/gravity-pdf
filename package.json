@@ -103,6 +103,7 @@
     "build:production": "cross-env NODE_ENV=production webpack",
     "wp-env": "WP_ENV_PORT=8700 wp-env --config=./tools/wp-env/development.json",
     "wp-env:integration": "WP_ENV_PORT=8701 wp-env --config=./tools/wp-env/integration.json",
-    "wp-env:e2e": "WP_ENV_PORT=8702 wp-env --config=./tools/wp-env/e2e.json"
+    "wp-env:e2e": "WP_ENV_PORT=8702 wp-env --config=./tools/wp-env/e2e.json",
+    "wp-env:addons": "WP_ENV_PORT=8703 wp-env --config=./tmp/addons/wp-env.json"
   }
 }
