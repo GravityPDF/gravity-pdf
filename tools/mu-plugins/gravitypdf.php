@@ -53,6 +53,34 @@ $addon = static function () {
 
 add_action( 'init', $addon, 20 );
 
+/* A settings save leaves its notices in the site-wide `settings_errors` transient for the next page load: keep a copy
+   per test, keyed by the cookie tools/playwright/fixtures/test.ts sets, and read that instead */
+if ( ! empty( $_COOKIE['gpdf_e2e_test'] ) ) {
+	$settings_errors_key = 'settings_errors_' . md5( sanitize_text_field( wp_unslash( $_COOKIE['gpdf_e2e_test'] ) ) );
+
+	add_action(
+		'set_transient_settings_errors',
+		static function ( $value ) use ( $settings_errors_key ) {
+			set_transient( $settings_errors_key, $value, 30 );
+		}
+	);
+
+	/* An empty array, not false, so the shared transient isn't read in its place */
+	add_filter(
+		'pre_transient_settings_errors',
+		static function () use ( $settings_errors_key ) {
+			return get_transient( $settings_errors_key ) ?: [];
+		}
+	);
+
+	add_action(
+		'delete_transient_settings_errors',
+		static function () use ( $settings_errors_key ) {
+			delete_transient( $settings_errors_key );
+		}
+	);
+}
+
 /* Site-wide state a test needs, scoped to the requests that send the matching `X-GPDF-E2E-*` header, so the specs
    needing it run in parallel with the rest instead of changing the site under them. Playwright adds the header to
    every request a page makes, downloads and redirects included */
