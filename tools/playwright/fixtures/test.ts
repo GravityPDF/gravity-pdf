@@ -2,6 +2,20 @@ import { test as wpTests } from '@wordpress/e2e-test-utils-playwright';
 import * as path from 'node:path';
 
 export const test = wpTests.extend({
+	// Keys the site-wide transient a settings save leaves its notices in to this test (tools/mu-plugins/gravitypdf.php),
+	// so two saves at once can't show each other's
+	context: async ({ context, baseURL }, use, testInfo) => {
+		await context.addCookies([
+			{
+				name: 'gpdf_e2e_test',
+				value: `${testInfo.testId}-${testInfo.repeatEachIndex}`,
+				url: baseURL!,
+			},
+		]);
+
+		await use(context);
+	},
+
 	page: async ({ page }, use) => {
 		// Gravatar is unreachable from wp-env, so the admin bar's avatar hangs for the life of the test rather
 		// than resolving either way. That leaves a snapshot's layout to depend on whether the request happened to
