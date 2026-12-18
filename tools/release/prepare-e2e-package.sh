@@ -26,6 +26,10 @@ fi
 # WP_DEBUG_LOG points into the plugin's tmp/, which the zip does not ship.
 mkdir -p "${plugin}/tmp"
 
+# The E2E suite runs these with `wp eval-file` from the plugin's path, and the zip does not ship them either.
+mkdir -p "${plugin}/tools/playwright"
+cp -R "${root}/tools/playwright/wp-cli" "${plugin}/tools/playwright/"
+
 # Same mount key as tools/wp-env/e2e.json.
 jq -n --arg p "${plugin}" '{mappings: {"wp-content/plugins/gravity-pdf": $p}}' > "${override}"
 
