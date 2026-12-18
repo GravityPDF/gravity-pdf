@@ -1,7 +1,7 @@
 name: Release Package
 
 # Builds, then verifies the zip on a fresh runner; called by deployment.yml, or dispatch to dry-run.
-# No E2E on the zip here: this branch's E2E suite is disabled (see end-to-end-tests.yml).
+# No E2E on the zip here: tests.yml runs the Playwright suite on the working tree.
 on:
   workflow_call:
     inputs:

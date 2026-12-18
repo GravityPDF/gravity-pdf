@@ -15,7 +15,8 @@
       "php": "7.3.0"
     },
     "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "composer/installers": false
     }
   },
   "repositories": [
@@ -51,6 +52,13 @@
     {
       "type": "vcs",
       "url": "https://github.com/GravityPDF/mpdf"
+    },
+    {
+      "type": "composer",
+      "url": "https://composer.gravity.io",
+      "only": [
+        "gravity/*"
+      ]
     }
   ],
   "require": {
@@ -69,7 +77,8 @@
     "phpcompatibility/phpcompatibility-wp": "*",
     "roave/security-advisories": "dev-master",
     "yoast/phpunit-polyfills": "^3.0",
-    "wp-phpunit/wp-phpunit": "^6.4"
+    "wp-phpunit/wp-phpunit": "^6.4",
+    "gravity/gravityforms": "3.2.3.1"
   },
   "autoload": {
     "psr-4": {

@@ -18,7 +18,7 @@ export const IMAGES = {
 	logo: '/wp-content/plugins/gravity-pdf/src/assets/images/gravitypdf-logo.svg',
 };
 
-const PHPUNIT_DATA = path.join(__dirname, '../../../tests/phpunit/unit-tests/json');
+const PHPUNIT_DATA = path.join(__dirname, '../../phpunit/data');
 
 // Add-ons aren't installed on the E2E site
 const ADD_ON_FIELDS = ['poll', 'quiz', 'survey', 'signature'];
@@ -97,12 +97,12 @@ function renumberItems(items: Values[]): Values[] {
 const repeater = {
 	field: () =>
 		renumberField(
-			readJson('repeater-consent-form.json').fields.find(
+			readJson('forms/repeater-consent-form.json').fields.find(
 				(field: Field) => field.id === 999
 			)
 		),
 	value: () =>
-		renumberItems(readJson('repeater-consent-entry.json')[0][999]),
+		renumberItems(readJson('entries/repeater-consent-entry.json')[0][999]),
 };
 
 /**
@@ -126,7 +126,7 @@ export const allFields: Fixture = {
 	title: 'Template Snapshot All Fields',
 
 	form: () => {
-		const base = readJson('all-form-fields.json');
+		const base = readJson('forms/all-form-fields.json');
 		const byId = new Map<number, Field>(
 			base.fields
 				.filter((field: Field) => !ADD_ON_FIELDS.includes(field.type))
@@ -279,11 +279,11 @@ export const allFields: Fixture = {
 
 	entry: (site) => {
 		const base: Values = readJson(
-			'all-form-fields-entries.json'
+			'entries/all-form-fields-entries.json'
 		)[0];
 
 		// The add-on fields' values, and entry properties the new entry gets its own of
-		const addOnIds = readJson('all-form-fields.json')
+		const addOnIds = readJson('forms/all-form-fields.json')
 			.fields.filter((field: Field) => ADD_ON_FIELDS.includes(field.type))
 			.map((field: Field) => String(field.id));
 		const dropped = new Set(['id', 'form_id', 'post_id', 'date_created']);
