@@ -132,12 +132,12 @@ test.describe('PDF Security and Access Policies', () => {
 			created_by: user.id,
 		});
 
-		// Log in as the entry creator user
+		// Log in as the entry creator user. Over HTTP, not the form: the form's own focus timer can move typing into
+		// the wrong field, and clicking Log In doesn't wait for the login to land.
 		await admin.context.clearCookies();
-		await page.goto('/wp-login.php');
-		await page.getByLabel('Username or Email Address').fill(userId);
-		await page.getByLabel('Password', { exact: true }).fill('123456');
-		await page.getByRole('button', { name: 'Log In' }).click();
+		await page.request.post('/wp-login.php', {
+			form: { log: userId, pwd: '123456' },
+		});
 
 		await page.goto(pdf.pdfUrl(pdfId, entry.id));
 
