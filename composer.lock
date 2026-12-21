@@ -1497,16 +1497,16 @@
         },
         {
             "name": "gravity/gravityforms",
-            "version": "3.2.3.1",
+            "version": "3.3.0",
             "dist": {
                 "type": "zip",
-                "url": "https://composer.gravity.io/downloads/?plugin=gravityforms&version=3.2.3.1"
+                "url": "https://composer.gravity.io/downloads/?plugin=gravityforms&version=3.3.0"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
             },
             "type": "wordpress-plugin",
-            "time": "2026-11-18T02:03:13+00:00"
+            "time": "2026-12-15T16:23:42+00:00"
         },
         {
             "name": "nikic/php-parser",
