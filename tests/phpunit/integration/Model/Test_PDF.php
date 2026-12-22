@@ -984,6 +984,86 @@ class Test_PDF extends TestCase {
 	}
 
 	/**
+	 * get_active_pdfs() and get_pdf_display_list() evaluate conditional logic against a form passed in
+	 *
+	 * @since 7.0
+	 */
+	public function test_get_active_pdfs_uses_passed_form() {
+		$results       = $this->form_and_entry();
+		$entry         = $results['entry'];
+		$form          = $results['form'];
+		$form['title'] = 'Passed In';
+		$pdf           = [
+			'id'               => 'abc',
+			'active'           => true,
+			'conditionalLogic' => [
+				'actionType' => 'show',
+				'logicType'  => 'all',
+				'rules'      => [
+					[
+						'fieldId'  => '1',
+						'operator' => 'is',
+						'value'    => $entry['1'],
+					],
+				],
+			],
+		];
+
+		$titles = [];
+		add_filter(
+			'gform_rule_pre_evaluation',
+			function ( $rule, $form ) use ( &$titles ) {
+				$titles[] = $form['title'];
+
+				return $rule;
+			},
+			10,
+			2
+		);
+
+		$this->assertCount( 1, $this->model->get_active_pdfs( [ $pdf ], $entry, $form ) );
+		$this->assertSame( [ 'Passed In' ], $titles );
+
+		$titles = [];
+		$this->model->get_pdf_display_list( $entry, $form );
+		$this->assertNotEmpty( $titles );
+		$this->assertSame( [ 'Passed In' ], array_unique( $titles ) );
+	}
+
+	/**
+	 * A form passed in replaces the lookup, and still runs through gfpdf_current_form_object
+	 *
+	 * @since 7.0
+	 */
+	public function test_get_pdf_name_uses_passed_form() {
+		$results = $this->form_and_entry();
+		$entry   = $results['entry'];
+		$pdf     = [ 'filename' => '{form_title}' ];
+
+		$form          = $results['form'];
+		$form['title'] = 'Passed In';
+
+		$contexts = [];
+		add_filter(
+			'gfpdf_current_form_object',
+			function ( $form, $entry, $context ) use ( &$contexts ) {
+				$contexts[] = $context;
+
+				return $form;
+			},
+			10,
+			3
+		);
+
+		$this->assertSame( 'Passed In', $this->model->get_pdf_name( $pdf, $entry, $form ) );
+		$this->assertSame( [ 'get_pdf_name' ], $contexts );
+
+		/* A form that isn't the entry's is ignored */
+		$form['id'] = 999999;
+		$this->assertSame( $results['form']['title'], $this->model->get_pdf_name( $pdf, $entry, $form ) );
+	}
+
+	/**
 	 * Check that the returned PDF URL is correct
 	 *
 	 * @param $pid
@@ -2841,6 +2921,72 @@ class Test_PDF extends TestCase {
 		$error = $this->model->generate_and_save_pdf( $entry, $settings );
 
 		$this->assertInstanceOf( \WP_Error::class, $error );
+	}
+
+	/**
+	 * @since 7.0
+	 */
+	public function test_get_entry_uses_a_saved_entry_or_looks_up_an_id() {
+		global $gfpdf;
+
+		$lookup = new WP_Error( 'looked_up' );
+		$gform  = $this->createMock( \GFPDF\Helper\Helper_Form::class );
+		$gform->method( 'get_entry' )->willReturn( $lookup );
+
+		$model = new Model_PDF( $gform, $gfpdf->log, $gfpdf->options, $gfpdf->data, $gfpdf->misc, $gfpdf->notices, $gfpdf->templates, new Helper_Url_Signer() );
+		$entry = [
+			'id'      => 1,
+			'form_id' => 2,
+		];
+
+		$this->assertSame( $entry, $model->get_entry( $entry ) );
+		$this->assertSame( $lookup, $model->get_entry( 1 ) );
+		$this->assertSame( $lookup, $model->get_entry( '1' ) );
+
+		/* An array that isn't a saved entry is never looked up */
+		foreach ( [ [ 'form_id' => 2 ], [ 'id' => 1 ], [ 'id' => 0 ] + $entry, [ 'id' => 'x' ] + $entry ] as $invalid ) {
+			$this->assertSame( 'invalid_entry', $model->get_entry( $invalid )->get_error_code() );
+		}
+	}
+
+	/**
+	 * The form passed to generate_and_save_pdf() reaches every lookup on the render path
+	 *
+	 * @since 7.0
+	 *
+	 * @group slow
+	 */
+	public function test_generate_and_save_pdf_uses_passed_form() {
+		global $gfpdf;
+
+		$results              = $this->form_and_entry();
+		$entry                = $results['entry'];
+		$form                 = $results['form'];
+		$form['title']        = 'Passed In';
+		$settings             = $gfpdf->options->get_pdf( $form['id'], '555ad84787d7e' );
+		$settings['template'] = 'zadani';
+
+		$titles = [];
+		add_filter(
+			'gfpdf_current_form_object',
+			function ( $form, $entry, $context ) use ( &$titles ) {
+				$titles[ $context ][] = $form['title'];
+
+				return $form;
+			},
+			10,
+			3
+		);
+
+		$filename = $this->model->generate_and_save_pdf( $entry, $settings, true, $form );
+
+		$contexts = [ 'generate_and_save_pdf', 'get_pdf_name', 'initialize_pdf_class', 'get_form_data', 'generate_html_structure', 'helper_abstract_fields', 'get_core_template_styles' ];
+		foreach ( $contexts as $context ) {
+			$this->assertSame( [ 'Passed In' ], array_values( array_unique( $titles[ $context ] ) ), $context );
+		}
+
+		$this->assertFileExists( $filename );
+		unlink( $filename );
 	}
 
 	/**

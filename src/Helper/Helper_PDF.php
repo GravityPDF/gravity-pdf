@@ -227,11 +227,13 @@ class Helper_PDF {
 	 * @param Helper_Templates           $templates
 	 * @param LoggerInterface            $log
 	 * @param Model_Font_Downloader|null $downloader Defaults to the registered downloader
+	 * @param array|null                 $form       See Helper_Abstract_Form::get_entry_form()
 	 *
 	 * @since 4.0
 	 * @since 6.19.0 Takes the font downloader
+	 * @since 7.0 Takes the form
 	 */
-	public function __construct( $entry, $settings, Helper_Abstract_Form $gform, Helper_Data $data, Helper_Misc $misc, Helper_Templates $templates, LoggerInterface $log, ?Model_Font_Downloader $downloader = null ) {
+	public function __construct( $entry, $settings, Helper_Abstract_Form $gform, Helper_Data $data, Helper_Misc $misc, Helper_Templates $templates, LoggerInterface $log, ?Model_Font_Downloader $downloader = null, $form = null ) {
 
 		/* Assign our internal variables */
 		$this->entry      = $entry;
@@ -242,7 +244,7 @@ class Helper_PDF {
 		$this->templates  = $templates;
 		$this->log        = $log;
 		$this->downloader = $downloader;
-		$this->form       = apply_filters( 'gfpdf_current_form_object', $this->gform->get_form( $entry['form_id'] ), $entry, 'initialize_pdf_class' );
+		$this->form       = apply_filters( 'gfpdf_current_form_object', $this->gform->get_entry_form( $entry, $form ), $entry, 'initialize_pdf_class' );
 
 		$this->set_path();
 		$this->set_print_dialog( ! empty( $settings['print'] ) );

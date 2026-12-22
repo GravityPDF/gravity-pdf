@@ -152,7 +152,7 @@ abstract class Helper_Abstract_Fields implements Helper_Interface_Field_Pdf_Conf
 
 		$this->field = $field;
 		$this->entry = $entry;
-		$this->form  = apply_filters( 'gfpdf_current_form_object', $gform->get_form( $entry['form_id'] ), $entry, 'helper_abstract_fields' );
+		$this->form  = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->filter_form( $gform, $entry );
 		$this->gform = $gform;
 	}
 

@@ -415,10 +415,11 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 	 *
 	 * Retrieves all form PDF settings
 	 *
-	 * @param integer $form_id The Gravity Form ID
+	 * @param integer|array $form_id The Gravity Form ID, or a form to read its settings instead of the saved form's
 	 *
 	 * @return array|WP_Error An array of GFPDF settings, or WP_Error
 	 * @since 4.0
+	 * @since 7.0 Accepts a form
 	 *
 	 */
 	public function get_form_pdfs( $form_id ) {
@@ -427,7 +428,8 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 			$this->data->form_settings = [];
 		}
 
-		$form_id = (int) $form_id;
+		$form    = is_array( $form_id ) ? $form_id : null;
+		$form_id = (int) $this->get_form_id( $form_id );
 
 		if ( 0 === $form_id ) {
 
@@ -441,6 +443,10 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 			);
 
 			return $error;
+		}
+
+		if ( $form !== null ) {
+			return $form['gfpdf_form_settings'] ?? [];
 		}
 
 		/* If we haven't pulled the form meta data from the database do so now */
@@ -478,16 +484,18 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 	 *
 	 * Looks to see if the specified setting exists, returns default if not
 	 *
-	 * @param integer $form_id The Gravity Form ID
+	 * @param integer|array $form_id The Gravity Form ID, or a form. See get_form_pdfs().
 	 *
-	 * @param string  $pdf_id  The Gravity Form PDF ID
+	 * @param string        $pdf_id  The Gravity Form PDF ID
 	 *
 	 * @return array|WP_Error
 	 * @since 4.0
+	 * @since 7.0 Accepts a form
 	 *
 	 */
 	public function get_pdf( $form_id, $pdf_id ) {
 		$gfpdf_options = $this->get_form_pdfs( $form_id );
+		$form_id       = $this->get_form_id( $form_id );
 
 		if ( ! is_wp_error( $gfpdf_options ) ) {
 
@@ -510,6 +518,19 @@ abstract class Helper_Abstract_Options implements Helper_Interface_Filters {
 		/* return WP_Error */
 
 		return $gfpdf_options;
+	}
+
+	/**
+	 * Get the ID of a form, or the form ID passed in
+	 *
+	 * @param int|array $form_id
+	 *
+	 * @return int|string
+	 *
+	 * @since 7.0
+	 */
+	private function get_form_id( $form_id ) {
+		return is_array( $form_id ) ? (int) ( $form_id['id'] ?? 0 ) : $form_id;
 	}
 
 

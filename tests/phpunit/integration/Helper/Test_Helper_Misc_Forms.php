@@ -76,6 +76,45 @@ class Test_Helper_Misc_Forms extends TestCase {
 	}
 
 	/**
+	 * A form passed in for the entry is evaluated in place of the stored one
+	 *
+	 * @since 7.0
+	 */
+	public function test_evaluate_conditional_logic_uses_passed_form() {
+		$form  = $this->form( 'all-form-fields' );
+		$entry = $this->entry( 'all-form-fields' );
+		$logic = [
+			'actionType' => 'show',
+			'logicType'  => 'all',
+			'rules'      => [
+				[
+					'fieldId'  => '1',
+					'operator' => 'is',
+					'value'    => $entry['1'],
+				],
+			],
+		];
+
+		$form['title'] = 'Passed In';
+
+		$titles = [];
+		add_filter(
+			'gform_rule_pre_evaluation',
+			function ( $rule, $form ) use ( &$titles ) {
+				$titles[] = $form['title'];
+
+				return $rule;
+			},
+			10,
+			2
+		);
+
+		$this->assertTrue( $this->misc->evaluate_conditional_logic( $logic, $entry, $form ) );
+		$this->assertTrue( $this->misc->conditional_logic_passes( [ 'conditionalLogic' => $logic ], $entry, $form ) );
+		$this->assertSame( [ 'Passed In', 'Passed In' ], $titles );
+	}
+
+	/**
 	 * Regression for the disabled-toggle + stale-rules case: the runtime must treat
 	 * `conditional` as the source of truth and skip rule evaluation when it's empty.
 	 */
@@ -162,6 +201,14 @@ class Test_Helper_Misc_Forms extends TestCase {
 
 		$this->assertCount( 56, $fields );
 		$this->assertSame( 'Section Break', $fields[10]->label );
+	}
+
+	public function test_get_fields_sorted_by_id_uses_passed_form() {
+		$form           = $this->form( 'all-form-fields' );
+		$form['fields'] = [ new \GF_Field( [ 'id' => 7 ] ) ];
+
+		$this->assertSame( [ 7 ], array_keys( $this->misc->get_fields_sorted_by_id( $form['id'], $form ) ) );
+		$this->assertCount( 56, $this->misc->get_fields_sorted_by_id( $form['id'], [ 'id' => 0 ] ) );
 	}
 
 	/**

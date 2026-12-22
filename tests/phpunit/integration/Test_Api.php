@@ -165,6 +165,33 @@ class Test_API extends TestCase {
 	}
 
 	/**
+	 * @since 7.0
+	 */
+	public function test_form_methods_accept_a_form() {
+		$form_id = $this->form( 'form-settings' )['id'];
+		$form    = \GFAPI::get_form( $form_id );
+
+		/* Reads use the passed form's settings */
+		$form['gfpdf_form_settings'] = [ 'passed' => [ 'id' => 'passed', 'working' => 'passed' ] ];
+		$this->assertSame( $form['gfpdf_form_settings'], GPDFAPI::get_form_pdfs( $form ) );
+		$this->assertSame( 'passed', GPDFAPI::get_pdf( $form, 'passed' )['working'] );
+		$this->assertInstanceOf( \WP_Error::class, GPDFAPI::get_pdf( $form_id, 'passed' ) );
+		$this->assertInstanceOf( \WP_Error::class, GPDFAPI::get_form_pdfs( [ 'title' => 'No ID' ] ) );
+
+		/* Writes take only the form's ID, so its settings are never saved */
+		$id = GPDFAPI::add_pdf( $form, [ 'working' => 'yes' ] );
+		$this->assertSame( 'yes', GPDFAPI::get_pdf( $form_id, $id )['working'] );
+		$this->assertInstanceOf( \WP_Error::class, GPDFAPI::get_pdf( $form_id, 'passed' ) );
+
+		GPDFAPI::update_pdf( $form, $id, [ 'working' => 'no' ] );
+		$this->assertSame( 'no', GPDFAPI::get_pdf( $form_id, $id )['working'] );
+
+		GPDFAPI::delete_pdf( $form, $id );
+		$this->assertInstanceOf( \WP_Error::class, GPDFAPI::get_pdf( $form_id, $id ) );
+		$this->assertArrayNotHasKey( 'passed', \GFAPI::get_form( $form_id )['gfpdf_form_settings'] ?? [] );
+	}
+
+	/**
 	 * Check we can get the global Gravity PDF settings
 	 *
 	 * @since 4.0
@@ -544,6 +571,99 @@ class Test_API extends TestCase {
 		$this->assertSame( 'invalid_pdf_setting', $invalid_pdf->get_error_code() );
 	}
 
+	/**
+	 * @since 7.0
+	 *
+	 * @group slow
+	 */
+	public function test_uses_a_passed_entry_and_form() {
+		$entry          = $this->entry( 'all-form-fields' );
+		$entry['1']     = 'Passed Entry';
+		$form           = \GFAPI::get_form( $entry['form_id'] );
+		$form['title']  = 'Passed Form';
+		$pdf_id         = '555ad84787d7e';
+		$seen           = [];
+		$record_objects = function( $form, $entry, $context ) use ( &$seen ) {
+			$seen[ $context ][] = $form['title'] . '|' . $entry['1'];
+
+			return $form;
+		};
+
+		add_filter( 'gfpdf_current_form_object', $record_objects, 10, 3 );
+
+		/* The fixture's template isn't a core template */
+		add_filter(
+			'gfpdf_pdf_config',
+			function( $settings ) {
+				$settings['template'] = 'zadani';
+
+				return $settings;
+			}
+		);
+
+		$form_data = GPDFAPI::get_form_data( $entry, $form );
+		$this->assertSame( 'Passed Entry', $form_data['field'][1] );
+		$this->assertSame( 'Passed Form', $form_data['form_title'] );
+
+		$this->assertArrayHasKey( 'fawf90c678523b', GPDFAPI::get_entry_pdfs( $entry, $form ) );
+		$this->assertSame( 'test', GPDFAPI::get_pdf_filename( $entry, $pdf_id, false, $form ) );
+
+		$path = GPDFAPI::create_pdf( $entry, $pdf_id, true, $form );
+		$this->assertFileExists( $path );
+		unlink( $path );
+
+		$contexts = [ 'get_form_data', 'helper_abstract_fields', 'get_active_pdfs', 'get_pdf_name', 'generate_and_save_pdf', 'generate_html_structure' ];
+		foreach ( $contexts as $context ) {
+			$this->assertSame( [ 'Passed Form|Passed Entry' ], array_unique( $seen[ $context ] ?? [] ), $context );
+		}
+	}
+
+	/**
+	 * @since 7.0
+	 */
+	public function test_rejects_an_unsaved_entry_and_ignores_another_forms_form() {
+		$entry   = $this->entry( 'all-form-fields' );
+		$unsaved = $entry;
+		unset( $unsaved['id'] );
+
+		$this->assertSame( 'invalid_entry', GPDFAPI::get_entry_pdfs( $unsaved )->get_error_code() );
+		$this->assertSame( 'invalid_entry', GPDFAPI::get_pdf_filename( [ 'id' => 0 ] + $entry, '555ad84787d7e' )->get_error_code() );
+		$this->assertSame( 'invalid_entry', GPDFAPI::create_pdf( [ 'id' => $entry['id'] ], '555ad84787d7e' )->get_error_code() );
+		$this->assertInstanceOf( WP_Error::class, GPDFAPI::get_form_data( $unsaved ) );
+
+		$form = [
+			'id'    => $entry['form_id'] + 1,
+			'title' => 'Passed Form',
+		] + \GFAPI::get_form( $entry['form_id'] );
+
+		$this->assertNotSame( 'Passed Form', GPDFAPI::get_form_data( $entry, $form )['form_title'] );
+	}
+
+	/**
+	 * @since 7.0
+	 */
+	public function test_tables_use_a_passed_form() {
+		$entry  = $this->entry( 'all-form-fields' );
+		$form   = [ 'title' => 'Passed Form' ] + \GFAPI::get_form( $entry['form_id'] );
+		$titles = [];
+		add_filter(
+			'gfpdf_current_form_object',
+			function( $form ) use ( &$titles ) {
+				$titles[] = $form['title'];
+
+				return $form;
+			}
+		);
+
+		$this->assertStringContainsString( 'id="field-26"', GPDFAPI::likert_table( $entry, 26, true, $form ) );
+		$this->assertNotEmpty( GPDFAPI::product_table( $entry, true, $form ) );
+		$this->assertSame( [ 'Passed Form' ], array_values( array_unique( $titles ) ) );
+
+		/* The field is found in the passed form */
+		$this->assertNull( GPDFAPI::likert_table( $entry, 26, true, [ 'fields' => [] ] + $form ) );
+		$this->assertStringContainsString( 'id="field-26"', GPDFAPI::likert_table( $entry, 26, true, [ 'id' => $entry['form_id'] + 1, 'fields' => [] ] + $form ) );
+	}
+
 	public function test_get_pdf_url() {
 		$entry_id = $this->entry( 'all-form-fields' )['id'];
 		$pdf      = GPDFAPI::get_mvc_class( 'Model_PDF' );
@@ -559,6 +679,10 @@ class Test_API extends TestCase {
 		$week = GPDFAPI::get_pdf_url( $entry_id, '556690c67856b', [ 'signed' => true, 'expires' => '1 week' ] );
 		parse_str( (string) wp_parse_url( $week, PHP_URL_QUERY ), $query );
 		$this->assertEqualsWithDelta( strtotime( '+1 week' ), (int) $query['expires'], 60 );
+
+		/* A saved entry works in place of its ID */
+		$entry = \GFAPI::get_entry( $entry_id );
+		$this->assertSame( GPDFAPI::get_pdf_url( $entry_id, '556690c67856b' ), GPDFAPI::get_pdf_url( $entry, '556690c67856b' ) );
 
 		$this->assertSame( 'invalid_entry', GPDFAPI::get_pdf_url( 0, '556690c67856b' )->get_error_code() );
 		$this->assertSame( 'invalid_pdf_setting', GPDFAPI::get_pdf_url( $entry_id, 'does-not-exist' )->get_error_code() );
@@ -579,6 +703,11 @@ class Test_API extends TestCase {
 
 		$this->assertSame( 'inactive', GPDFAPI::get_pdf_url( $entry_id, $pdfs->create( [ 'active' => false ] ) )->get_error_code() );
 		$this->assertSame( 'conditional_logic', GPDFAPI::get_pdf_url( $entry_id, $pdfs->create( [ 'conditionalLogic' => $rule( 'Someone else' ) ] ) )->get_error_code() );
-		$this->assertIsString( GPDFAPI::get_pdf_url( $entry_id, $pdfs->create( [ 'conditionalLogic' => $rule( 'Jake' ) ] ) ) );
+		$jake = $pdfs->create( [ 'conditionalLogic' => $rule( 'Jake' ) ] );
+		$this->assertIsString( GPDFAPI::get_pdf_url( $entry_id, $jake ) );
+
+		/* The viewer checks the saved entry, so a passed entry's values don't decide the conditional logic */
+		$entry = [ '1' => 'Someone else' ] + \GFAPI::get_entry( $entry_id );
+		$this->assertSame( GPDFAPI::get_pdf_url( $entry_id, $jake ), GPDFAPI::get_pdf_url( $entry, $jake ) );
 	}
 }

@@ -68,6 +68,28 @@ abstract class Helper_Abstract_Form {
 	abstract public function get_forms();
 
 	/**
+	 * Get the entry's form: the one passed in if it belongs to the entry, else get_form()
+	 *
+	 * Pass only a form get_form() returned, never one the `gfpdf_current_form_object` filter (or a Gravity Forms hook)
+	 * has changed: callers still run that filter on what this returns. During a PDF render, use
+	 * Model_Field_Pass::get_entry_form() so the render's form is used.
+	 *
+	 * @param array      $entry The Gravity Forms entry
+	 * @param array|null $form  The entry's form, as get_form() returns it
+	 *
+	 * @return array|null
+	 *
+	 * @since 7.0
+	 */
+	public function get_entry_form( $entry, $form = null ) {
+		if ( isset( $form['id'], $entry['form_id'] ) && (int) $form['id'] === (int) $entry['form_id'] ) {
+			return $form;
+		}
+
+		return $this->get_form( $entry['form_id'] ?? 0 );
+	}
+
+	/**
 	 * Get form plugin's form array
 	 *
 	 * @param array|object $form The form object to be updated
