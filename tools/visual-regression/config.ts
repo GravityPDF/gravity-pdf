@@ -9,7 +9,10 @@ export const config = {
 
 	differenceDir: 'tmp/visual/difference',
 
-	// Fraction of pixels allowed to differ; absorbs anti-aliasing fringe between Linux runs (pixelmatch compares at
-	// per-pixel tolerance 0) while still catching layout and content changes
+	// Fraction of pixels allowed to differ; absorbs anti-aliasing fringe between Linux runs while still catching layout
+	// and content changes
 	threshold: 0.01,
+
+	// Per-pixel colour tolerance: absorbs the ±1-level drift Chromium's gradients show between runs, not a 2-level change
+	pixelTolerance: 0.005,
 };
