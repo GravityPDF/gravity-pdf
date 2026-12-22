@@ -1,5 +1,6 @@
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
+import { config } from './config.ts';
 
 type Comparison = {
 	// Mismatched pixels as a fraction of the image
@@ -46,7 +47,7 @@ export function compareImages(before: Buffer, after: Buffer): Comparison {
 		difference.data,
 		width,
 		height,
-		{ threshold: 0 }
+		{ threshold: config.pixelTolerance }
 	);
 
 	return {
