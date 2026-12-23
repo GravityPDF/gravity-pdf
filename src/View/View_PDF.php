@@ -18,6 +18,7 @@ use GFPDF\Helper\Helper_Field_Container_Void;
 use GFPDF\Helper\Helper_Form;
 use GFPDF\Helper\Helper_Misc;
 use GFPDF\Helper\Helper_Templates;
+use GFPDF\Model\Model_Field_Pass;
 use GFPDF\Statics\Debug;
 use GFPDF\Statics\Kses;
 use GFPDF_Vendor\Psr\Log\LoggerInterface;
@@ -231,9 +232,32 @@ class View_PDF extends Helper_Abstract_View {
 	 * @since 4.0
 	 */
 	public function generate_html_structure( $entry, Helper_Abstract_Model $model, $config = [] ) {
+		/** @var Model_Field_Pass $pass */
+		$pass = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+
+		$pass->run(
+			function () use ( $entry, $model, $config ) {
+				$this->render_html_structure( $entry, $model, $config );
+			}
+		);
+	}
+
+	/**
+	 * Build generate_html_structure()'s HTML inside its own field pass
+	 *
+	 * @param array                 $entry
+	 * @param Helper_Abstract_Model $model
+	 * @param array                 $config
+	 *
+	 * @throws Exception
+	 * @since 7.0
+	 */
+	protected function render_html_structure( $entry, Helper_Abstract_Model $model, $config ) {
+		/** @var Model_Field_Pass $pass */
+		$pass = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
 
 		/* Set up required variables */
-		$form        = apply_filters( 'gfpdf_current_form_object', $this->gform->get_form( $entry['form_id'] ), $entry, __FUNCTION__ );
+		$form        = apply_filters( 'gfpdf_current_form_object', $pass->get_entry_form( $this->gform, $entry ), $entry, 'generate_html_structure' );
 		$products    = new Field_Products( new GF_Field(), $entry, $this->gform, $this->misc );
 		$page_number = 0;
 
@@ -412,7 +436,9 @@ class View_PDF extends Helper_Abstract_View {
 	 * @since 4.0
 	 */
 	public function get_core_template_styles( $settings, $entry ) {
-		$form = apply_filters( 'gfpdf_current_form_object', $this->gform->get_form( $entry['form_id'] ), $entry, __FUNCTION__ );
+		/** @var Model_Field_Pass $pass */
+		$pass = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+		$form = apply_filters( 'gfpdf_current_form_object', $pass->get_entry_form( $this->gform, $entry ), $entry, __FUNCTION__ );
 
 		$html = $this->load_core_template_styles( $settings, $form, $entry );
 

@@ -354,7 +354,7 @@ class Controller_PDF extends Helper_Abstract_Controller {
 		 * See https://docs.gravitypdf.com/v6/developers/helper-parameters#data1
 		 */
 		if ( $this->view->maybe_view_form_data() ) {
-			$this->view->view_form_data( \GPDFAPI::get_form_data( $entry['id'] ) );
+			$this->view->view_form_data( $this->model->get_form_data( $entry ) );
 		}
 
 		/*

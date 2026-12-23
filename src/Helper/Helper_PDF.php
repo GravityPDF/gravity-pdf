@@ -242,7 +242,10 @@ class Helper_PDF {
 		$this->templates  = $templates;
 		$this->log        = $log;
 		$this->downloader = $downloader;
-		$this->form       = apply_filters( 'gfpdf_current_form_object', $this->gform->get_form( $entry['form_id'] ), $entry, 'initialize_pdf_class' );
+
+		/** @var \GFPDF\Model\Model_Field_Pass $pass */
+		$pass       = GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+		$this->form = apply_filters( 'gfpdf_current_form_object', $pass->get_entry_form( $this->gform, $entry ), $entry, 'initialize_pdf_class' );
 
 		$this->set_path();
 		$this->set_print_dialog( ! empty( $settings['print'] ) );

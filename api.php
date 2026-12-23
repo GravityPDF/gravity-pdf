@@ -238,11 +238,12 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/get_form_pdfs/ for more information about this method
 	 *
-	 * @param  int $form_id The Gravity Form ID
+	 * @param  int|array $form_id The Gravity Form ID, or a form as GFAPI::get_form() returns it to read its PDF settings
 	 *
 	 * @return array|WP_Error Array of PDF settings or WP_Error
 	 *
 	 * @since 4.0
+	 * @since 7.0 Accepts a form
 	 */
 	public static function get_form_pdfs( $form_id ) {
 		$options = self::get_options_class();
@@ -257,27 +258,31 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/get_entry_pdfs/ for more information about this method
 	 *
-	 * @param int $entry_id The Gravity Forms Entry ID
+	 * @param int|array  $entry_id The Gravity Forms Entry ID, or a saved entry as GFAPI::get_entry() returns it, changed
+	 *                             in memory if need be. The entry is used as-is only with its $form; otherwise only its
+	 *                             ID is used, and the saved entry is looked up.
+	 * @param array|null $form     The entry's form, as GFAPI::get_form() returns it, used when it's the entry's. PDF
+	 *                             settings are still read from the saved form.
 	 *
 	 * @return array|WP_Error Array of PDFs available to the entry or WP_Error
 	 *
 	 * @since 6.0
+	 * @since 7.0 Accepts an entry, and added $form
 	 */
-	public static function get_entry_pdfs( $entry_id ) {
-		$form_class = self::get_form_class();
+	public static function get_entry_pdfs( $entry_id, $form = null ) {
+		/** @var \GFPDF\Model\Model_PDF $model_pdf */
+		$model_pdf = self::get_mvc_class( 'Model_PDF' );
 
 		/* Get our entry */
-		$entry = $form_class->get_entry( $entry_id );
+		$entry = $model_pdf->get_entry( $entry_id, $form );
 
 		if ( is_wp_error( $entry ) ) {
 			return new WP_Error( 'invalid_entry', esc_html__( 'Make sure to pass in a valid Gravity Forms Entry ID', 'gravity-pdf' ) );
 		}
 
-		/** @var \GFPDF\Model\Model_PDF $model_pdf */
-		$model_pdf = self::get_mvc_class( 'Model_PDF' );
-		$pdfs      = self::get_form_pdfs( $entry['form_id'] );
+		$pdfs = self::get_form_pdfs( $entry['form_id'] );
 
-		return $model_pdf->get_active_pdfs( $pdfs, $entry );
+		return $model_pdf->get_active_pdfs( $pdfs, $entry, $form );
 	}
 
 	/**
@@ -285,11 +290,12 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/get_pdf/ for more information about this method
 	 *
-	 * @param  integer $form_id The Gravity Form ID
-	 * @param  string  $pdf_id  The PDF ID
+	 * @param  int|array $form_id The Gravity Form ID, or a form to read its PDF settings. See get_form_pdfs().
+	 * @param  string    $pdf_id  The PDF ID
 	 *
 	 * @return array|WP_Error Array of PDF settings or WP_Error
 	 * @since 4.0
+	 * @since 7.0 Accepts a form
 	 */
 	public static function get_pdf( $form_id, $pdf_id ) {
 		$options = self::get_options_class();
@@ -302,17 +308,18 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/add_pdf/ for more information about this method
 	 *
-	 * @param integer $form_id  The Gravity Form ID
-	 * @param array   $settings The settings for the PDF
+	 * @param int|array $form_id  The Gravity Form ID, or a form. Only its ID is used: the saved form is updated.
+	 * @param array     $settings The settings for the PDF
 	 *
 	 * @return boolean / String The PDF ID on success, false on failure
 	 *
 	 * @since 4.0
+	 * @since 7.0 Accepts a form
 	 */
 	public static function add_pdf( $form_id, $settings = [] ) {
 		$options = self::get_options_class();
 
-		return $options->add_pdf( $form_id, $settings );
+		return $options->add_pdf( self::get_id( $form_id ), $settings );
 	}
 
 	/**
@@ -320,18 +327,19 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/update_pdf/ for more information about this method
 	 *
-	 * @param  integer $form_id  The Gravity Form ID
-	 * @param  string  $pdf_id   The PDF ID
-	 * @param  array   $settings The settings for the PDF
+	 * @param  int|array $form_id  The Gravity Form ID, or a form. See add_pdf().
+	 * @param  string    $pdf_id   The PDF ID
+	 * @param  array     $settings The settings for the PDF
 	 *
 	 * @return boolean           True on success, false on failure
 	 *
 	 * @since  4.0
+	 * @since  7.0 Accepts a form
 	 */
 	public static function update_pdf( $form_id, $pdf_id, $settings = [] ) {
 		$options = self::get_options_class();
 
-		return $options->update_pdf( $form_id, $pdf_id, $settings );
+		return $options->update_pdf( self::get_id( $form_id ), $pdf_id, $settings );
 	}
 
 	/**
@@ -339,17 +347,31 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/delete_pdf/ for more information about this method
 	 *
-	 * @param  integer $form_id The Gravity Form ID
-	 * @param  string  $pdf_id  The PDF ID
+	 * @param  int|array $form_id The Gravity Form ID, or a form. See add_pdf().
+	 * @param  string    $pdf_id  The PDF ID
 	 *
 	 * @return boolean          True on success, false on failure
 	 *
 	 * @since  4.0
+	 * @since  7.0 Accepts a form
 	 */
 	public static function delete_pdf( $form_id, $pdf_id ) {
 		$options = self::get_options_class();
 
-		return $options->delete_pdf( $form_id, $pdf_id );
+		return $options->delete_pdf( self::get_id( $form_id ), $pdf_id );
+	}
+
+	/**
+	 * Get the ID of a form or entry, or the ID passed in
+	 *
+	 * @param int|string|array $form_or_entry
+	 *
+	 * @return int|string
+	 *
+	 * @since 7.0
+	 */
+	private static function get_id( $form_or_entry ) {
+		return is_array( $form_or_entry ) ? (int) ( $form_or_entry['id'] ?? 0 ) : $form_or_entry;
 	}
 
 	/**
@@ -358,19 +380,22 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/developers/api/get_pdf_filename/ for more information about this method
 	 *
-	 * @param int    $entry_id          The Gravity Form entry ID
-	 * @param string $pdf_id            The Gravity PDF ID number (the pid number in the URL when viewing a setting in the admin area)
-	 * @param bool   $include_extension Whether to include the .pdf extension in the filename
+	 * @param int|array  $entry_id          The Gravity Form entry ID, or a saved entry. See get_entry_pdfs().
+	 * @param string     $pdf_id            The Gravity PDF ID number (the pid number in the URL when viewing a setting in the admin area)
+	 * @param bool       $include_extension Whether to include the .pdf extension in the filename
+	 * @param array|null $form              The entry's form, as GFAPI::get_form() returns it. See get_entry_pdfs().
 	 *
 	 * @return string|WP_Error   Return the filename of the PDF, or a WP_Error on failure
 	 *
 	 * @since 6.16.0
+	 * @since 7.0 Accepts an entry, and added $form
 	 */
-	public static function get_pdf_filename( $entry_id, $pdf_id, bool $include_extension = false ) {
-		$form_class = self::get_form_class();
+	public static function get_pdf_filename( $entry_id, $pdf_id, bool $include_extension = false, $form = null ) {
+		/** @var \GFPDF\Model\Model_PDF $pdf */
+		$pdf = self::get_mvc_class( 'Model_PDF' );
 
 		/* Get our entry */
-		$entry = $form_class->get_entry( $entry_id );
+		$entry = $pdf->get_entry( $entry_id, $form );
 		if ( is_wp_error( $entry ) ) {
 			return new WP_Error( 'invalid_entry', esc_html__( 'Make sure to pass in a valid Gravity Forms Entry ID', 'gravity-pdf' ) );
 		}
@@ -381,10 +406,7 @@ final class GPDFAPI {
 			return new WP_Error( 'invalid_pdf_setting', esc_html__( 'Could not located the PDF Settings. Ensure you pass in a valid PDF ID.', 'gravity-pdf' ) );
 		}
 
-		/** @var \GFPDF\Model\Model_PDF $pdf */
-		$pdf = self::get_mvc_class( 'Model_PDF' );
-
-		$filename = $pdf->get_pdf_name( $setting, $entry );
+		$filename = $pdf->get_pdf_name( $setting, $entry, $form );
 		if ( $include_extension ) {
 			$filename .= '.pdf';
 		}
@@ -502,22 +524,23 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/create_pdf/ for more information about this method
 	 *
-	 * @param int    $entry_id     The Gravity Form entry ID
-	 * @param string $pdf_id       The Gravity PDF ID number (the pid number in the URL when viewing a setting in the admin area)
-	 * @param bool   $bypass_cache Generate the PDF again, even when a cached PDF is current. PDFs its template
-	 *                             generates still use the cache.
+	 * @param int|array  $entry_id     The Gravity Form entry ID, or a saved entry. See get_entry_pdfs().
+	 * @param string     $pdf_id       The Gravity PDF ID number (the pid number in the URL when viewing a setting in the admin area)
+	 * @param bool       $bypass_cache Generate the PDF again, even when a cached PDF is current. PDFs its template
+	 *                                 generates still use the cache.
+	 * @param array|null $form         The entry's form, as GFAPI::get_form() returns it. See get_entry_pdfs().
 	 *
 	 * @return string|WP_Error   Return the full path to the PDF, or a WP_Error on failure
 	 *
 	 * @since 4.0
 	 * @since 7.0 PDFs are cached on disk and reused until the form, entry, PDF settings, template or fonts change, and
-	 *        `gfpdf_post_save_api_pdf` fires instead of `gfpdf_post_save_pdf`
+	 *        `gfpdf_post_save_api_pdf` fires instead of `gfpdf_post_save_pdf`. Accepts an entry, and added $form.
 	 */
-	public static function create_pdf( $entry_id, $pdf_id, $bypass_cache = false ) {
+	public static function create_pdf( $entry_id, $pdf_id, $bypass_cache = false, $form = null ) {
 		/** @var \GFPDF\Model\Model_PDF $pdf */
 		$pdf = self::get_mvc_class( 'Model_PDF' );
 
-		return $pdf->save_pdf_by_id( $entry_id, $pdf_id, 'api', $bypass_cache );
+		return $pdf->save_pdf_by_id( $entry_id, $pdf_id, 'api', $bypass_cache, $form );
 	}
 
 	/**
@@ -526,14 +549,14 @@ final class GPDFAPI {
 	 * Does the same as `do_action( 'gfpdf_invalidate_entry', $entry_id )`. To stop serving every cached PDF of a form,
 	 * use `do_action( 'gfpdf_invalidate_form', $form_id )`.
 	 *
-	 * @param int $entry_id The Gravity Form entry ID
+	 * @param int|array $entry_id The Gravity Form entry ID, or a saved entry
 	 *
 	 * @return bool False when the cached PDFs couldn't be deleted
 	 *
 	 * @since 7.0
 	 */
 	public static function purge_pdf_cache( $entry_id ) {
-		return self::get_mvc_class( 'Model_Pdf_Cache' )->purge_entry( $entry_id );
+		return self::get_mvc_class( 'Model_Pdf_Cache' )->purge_entry( self::get_id( $entry_id ) );
 	}
 
 	/**
@@ -541,17 +564,28 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/product_table/ for more information about this method
 	 *
-	 * @param  array   $entry  The Gravity Form entry
-	 * @param  boolean $should_return Whether to output or return the HTML
+	 * @param array      $entry         The Gravity Form entry
+	 * @param boolean    $should_return Whether to output or return the HTML
+	 * @param array|null $form          The entry's form. See get_entry_pdfs().
 	 *
 	 * @return string|void     The product table or null
 	 *
 	 * @since  4.0
+	 * @since  7.0 Added $form
 	 */
-	public static function product_table( $entry, $should_return = false ) {
+	public static function product_table( $entry, $should_return = false, $form = null ) {
 		global $gfpdf;
 
-		$products = new GFPDF\Helper\Fields\Field_Products( new GF_Field(), $entry, $gfpdf->gform, $gfpdf->misc );
+		/** @var \GFPDF\Model\Model_Field_Pass $pass */
+		$pass = self::get_mvc_class( 'Model_Field_Pass' );
+
+		/** @var GFPDF\Helper\Fields\Field_Products $products */
+		$products = $pass->with_form(
+			$form,
+			function () use ( $entry, $gfpdf ) {
+				return new GFPDF\Helper\Fields\Field_Products( new GF_Field(), $entry, $gfpdf->gform, $gfpdf->misc );
+			}
+		);
 
 		if ( ! $products->is_empty() ) {
 
@@ -576,22 +610,26 @@ final class GPDFAPI {
 	 *
 	 * See https://docs.gravitypdf.com/v6/developers/api/likert_table for more information about this method
 	 *
-	 * @param  array   $entry    The Gravity Form entry
-	 * @param  integer $field_id      The likert field ID
-	 * @param  boolean $should_return Whether to output or return the HTML
+	 * @param array      $entry         The Gravity Form entry
+	 * @param integer    $field_id      The likert field ID
+	 * @param boolean    $should_return Whether to output or return the HTML
+	 * @param array|null $form          The entry's form. See get_entry_pdfs().
 	 *
 	 * @return Mixed    The likert table or null
 	 *
 	 * @since  4.0
+	 * @since  7.0 Added $form
 	 */
-	public static function likert_table( $entry, $field_id, $should_return = false ) {
+	public static function likert_table( $entry, $field_id, $should_return = false, $form = null ) {
 		global $gfpdf;
 
-		/* Get our form */
-		$form = $gfpdf->gform->get_form( $entry['form_id'] );
+		/** @var \GFPDF\Model\Model_Field_Pass $pass */
+		$pass = self::get_mvc_class( 'Model_Field_Pass' );
 
-		/* Check for errors */
-		if ( is_wp_error( $form ) ) {
+		/* Get our form */
+		$form = $pass->get_entry_form( $gfpdf->gform, $entry, $form );
+
+		if ( ! is_array( $form ) ) {
 			return null;
 		}
 
@@ -601,7 +639,12 @@ final class GPDFAPI {
 			if ( (int) $field->id === (int) $field_id && $field->inputType === 'likert' ) {
 
 				/* Output our likert */
-				$likert = new GFPDF\Helper\Fields\Field_Likert( $field, $entry, $gfpdf->gform, $gfpdf->misc );
+				$likert = $pass->with_form(
+					$form,
+					function () use ( $field, $entry, $gfpdf ) {
+						return new GFPDF\Helper\Fields\Field_Likert( $field, $entry, $gfpdf->gform, $gfpdf->misc );
+					}
+				);
 
 				if ( $should_return ) {
 					$html = $likert->html();
@@ -754,33 +797,34 @@ final class GPDFAPI {
 	/**
 	 * Return the $form_data array used in custom PDF templates
 	 *
-	 * @param int $entry_id
+	 * @param int|array  $entry_id The Gravity Form entry ID, or a saved entry. See get_entry_pdfs().
+	 * @param array|null $form     The entry's form, as GFAPI::get_form() returns it. See get_entry_pdfs().
 	 *
 	 * @return array|WP_Error
 	 *
 	 * @since 4.4
+	 * @since 7.0 Accepts an entry, and added $form
 	 */
-	public static function get_form_data( $entry_id ) {
-		$gform = self::get_form_class();
-
+	public static function get_form_data( $entry_id, $form = null ) {
 		/** @var \GFPDF\Model\Model_PDF $pdf_model */
 		$pdf_model = self::get_mvc_class( 'Model_PDF' );
-		$entry     = $gform->get_entry( $entry_id );
+		$entry     = $pdf_model->get_entry( $entry_id, $form );
 
 		if ( is_wp_error( $entry ) ) {
 			return $entry;
 		}
 
-		return $pdf_model->get_form_data( $entry );
+		return $pdf_model->get_form_data( $entry, $form );
 	}
 
 	/**
 	 * Get the URL to an entry's PDF, if the PDF is active and its conditional logic passes
 	 * It doesn't check whether anyone may view it. A signed URL opens the PDF for whoever has it until it expires.
 	 *
-	 * @param int    $entry_id The Gravity Form entry ID
-	 * @param string $pdf_id   The Gravity PDF ID
-	 * @param array  $args     {
+	 * @param int|array $entry_id The Gravity Form entry ID, or the entry. Only its ID is used: the checks run against
+	 *                            the saved entry, as the PDF viewer does.
+	 * @param string    $pdf_id   The Gravity PDF ID
+	 * @param array     $args     {
 	 *     @type bool   $download Download instead of viewing, like the shortcode's type="download". Default false.
 	 *     @type bool   $print    Open the print dialog when the PDF is viewed. Default false.
 	 *     @type bool   $signed   Sign the URL, so it opens without logging in. Default false.
@@ -791,9 +835,10 @@ final class GPDFAPI {
 	 *                         conditional_logic
 	 *
 	 * @since 6.18.0
+	 * @since 7.0 Accepts an entry
 	 */
 	public static function get_pdf_url( $entry_id, $pdf_id, $args = [] ) {
-		$entry = self::get_form_class()->get_entry( $entry_id );
+		$entry = self::get_form_class()->get_entry( self::get_id( $entry_id ) );
 		if ( is_wp_error( $entry ) ) {
 			return new WP_Error( 'invalid_entry', esc_html__( 'Make sure to pass in a valid Gravity Forms Entry ID', 'gravity-pdf' ) );
 		}
@@ -822,7 +867,7 @@ final class GPDFAPI {
 			]
 		);
 
-		$url = $pdf_model->get_pdf_url( $pdf_id, $entry_id, $args['download'], $args['print'] );
+		$url = $pdf_model->get_pdf_url( $pdf_id, $entry['id'], $args['download'], $args['print'] );
 
 		return $args['signed'] ? ( new \GFPDF\Helper\Helper_Url_Signer() )->sign( $url, $args['expires'] ) : $url;
 	}

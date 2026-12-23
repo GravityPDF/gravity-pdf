@@ -971,7 +971,9 @@ class Helper_Misc {
 			return true;
 		}
 
-		$form = $this->gform->get_form( $entry['form_id'] );
+		/** @var \GFPDF\Model\Model_Field_Pass $pass */
+		$pass = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+		$form = $pass->get_entry_form( $this->gform, $entry );
 
 		/* Do the evaluation */
 		$evaluation = GFCommon::evaluate_conditional_logic( $logic, $form, $entry );
@@ -994,7 +996,9 @@ class Helper_Misc {
 	 * @since 4.0
 	 */
 	public function get_fields_sorted_by_id( $form_id ) {
-		$form   = $this->gform->get_form( $form_id );
+		/** @var \GFPDF\Model\Model_Field_Pass $pass */
+		$pass   = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+		$form   = $pass->get_entry_form( $this->gform, [ 'form_id' => $form_id ] );
 		$fields = [];
 
 		if ( isset( $form['fields'] ) && is_array( $form['fields'] ) ) {
