@@ -45,7 +45,7 @@ class Model_Field_Pass {
 	/**
 	 * Run a callback with a raw form that get_entry_form() hands out in place of looking it up again
 	 *
-	 * @param array|null $form     See Helper_Abstract_Form::get_entry_form(). Null keeps the form already held.
+	 * @param array|null $form     See get_entry_form(). Null keeps the form already held.
 	 * @param callable   $callback
 	 *
 	 * @return mixed What the callback returns
@@ -64,18 +64,31 @@ class Model_Field_Pass {
 	}
 
 	/**
-	 * Get an entry's raw form: the one passed, else the one with_form() holds if it's the entry's, else a fresh lookup
+	 * Get an entry's raw form: the one passed, else the one with_form() holds, else a fresh lookup
+	 *
+	 * A form is used only if its ID is the entry's, so a Nested Forms child entry never gets its parent's form.
+	 *
+	 * Pass only a form get_form() returned, never one the `gfpdf_current_form_object` filter (or a Gravity Forms hook)
+	 * has changed: callers still run that filter on what this returns.
 	 *
 	 * @param Helper_Abstract_Form $gform
 	 * @param array                $entry
-	 * @param array|null           $form See Helper_Abstract_Form::get_entry_form()
+	 * @param array|null           $form  The entry's form, as get_form() returns it
 	 *
 	 * @return array|null
 	 *
 	 * @since 7.0
 	 */
 	public function get_entry_form( Helper_Abstract_Form $gform, $entry, $form = null ) {
-		return $gform->get_entry_form( $entry, $form ?? $this->raw_form );
+		$form_id = (int) ( $entry['form_id'] ?? 0 );
+
+		foreach ( [ $form, $this->raw_form ] as $candidate ) {
+			if ( isset( $candidate['id'] ) && $form_id > 0 && (int) $candidate['id'] === $form_id ) {
+				return $candidate;
+			}
+		}
+
+		return $gform->get_form( $entry['form_id'] ?? 0 );
 	}
 
 	/**

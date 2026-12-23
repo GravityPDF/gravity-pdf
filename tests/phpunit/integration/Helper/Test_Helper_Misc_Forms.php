@@ -76,11 +76,11 @@ class Test_Helper_Misc_Forms extends TestCase {
 	}
 
 	/**
-	 * A form passed in for the entry is evaluated in place of the stored one
+	 * The form the pass holds for the entry is evaluated in place of the stored one, and never for another form's entry
 	 *
 	 * @since 7.0
 	 */
-	public function test_evaluate_conditional_logic_uses_passed_form() {
+	public function test_evaluate_conditional_logic_uses_held_form() {
 		$form  = $this->form( 'all-form-fields' );
 		$entry = $this->entry( 'all-form-fields' );
 		$logic = [
@@ -109,9 +109,25 @@ class Test_Helper_Misc_Forms extends TestCase {
 			2
 		);
 
-		$this->assertTrue( $this->misc->evaluate_conditional_logic( $logic, $entry, $form ) );
-		$this->assertTrue( $this->misc->conditional_logic_passes( [ 'conditionalLogic' => $logic ], $entry, $form ) );
+		GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->with_form(
+			$form,
+			function () use ( $logic, $entry ) {
+				$this->assertTrue( $this->misc->evaluate_conditional_logic( $logic, $entry ) );
+				$this->assertTrue( $this->misc->conditional_logic_passes( [ 'conditionalLogic' => $logic ], $entry ) );
+			}
+		);
+
 		$this->assertSame( [ 'Passed In', 'Passed In' ], $titles );
+
+		$titles = [];
+		GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->with_form(
+			[ 'id' => $form['id'] + 1 ] + $form,
+			function () use ( $logic, $entry ) {
+				$this->misc->evaluate_conditional_logic( $logic, $entry );
+			}
+		);
+
+		$this->assertNotContains( 'Passed In', $titles );
 	}
 
 	/**
@@ -203,12 +219,13 @@ class Test_Helper_Misc_Forms extends TestCase {
 		$this->assertSame( 'Section Break', $fields[10]->label );
 	}
 
-	public function test_get_fields_sorted_by_id_uses_passed_form() {
+	public function test_get_fields_sorted_by_id_uses_held_form() {
 		$form           = $this->form( 'all-form-fields' );
 		$form['fields'] = [ new \GF_Field( [ 'id' => 7 ] ) ];
+		$pass           = GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
 
-		$this->assertSame( [ 7 ], array_keys( $this->misc->get_fields_sorted_by_id( $form['id'], $form ) ) );
-		$this->assertCount( 56, $this->misc->get_fields_sorted_by_id( $form['id'], [ 'id' => 0 ] ) );
+		$this->assertSame( [ 7 ], array_keys( $pass->with_form( $form, fn() => $this->misc->get_fields_sorted_by_id( $form['id'] ) ) ) );
+		$this->assertCount( 56, $pass->with_form( [ 'id' => 0 ] + $form, fn() => $this->misc->get_fields_sorted_by_id( $form['id'] ) ) );
 	}
 
 	/**

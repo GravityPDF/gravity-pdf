@@ -836,21 +836,19 @@ class Model_PDF extends Helper_Abstract_Model {
 	/**
 	 * Get a preformatted list of active PDFs with name and URL
 	 *
-	 * @param array      $entry
-	 * @param array|null $form  See Helper_Abstract_Form::get_entry_form()
+	 * @param array $entry
 	 *
 	 * @return array
 	 *
 	 * @since 4.0
-	 * @since 7.0 Added $form
 	 */
-	public function get_pdf_display_list( $entry, $form = null ) {
+	public function get_pdf_display_list( $entry ) {
 
 		/* Stores our formatted PDFs */
 		$args = [];
 
 		/* Check if we have any PDFs */
-		$raw_form = $this->gform->get_entry_form( $entry, $form );
+		$raw_form = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->get_entry_form( $this->gform, $entry );
 		$form     = apply_filters( 'gfpdf_current_form_object', $raw_form, $entry, __FUNCTION__ );
 		$pdfs     = ( isset( $form['gfpdf_form_settings'] ) ) ? $this->get_active_pdfs( $form['gfpdf_form_settings'], $entry, $raw_form ) : [];
 
@@ -883,7 +881,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 *
 	 * @param array      $pdfs  The PDF settings array
 	 * @param array      $entry The current entry information
-	 * @param array|null $form  See Helper_Abstract_Form::get_entry_form()
+	 * @param array|null $form  See Model_Field_Pass::get_entry_form()
 	 *
 	 * @return array       The filtered PDFs
 	 *
@@ -892,15 +890,25 @@ class Model_PDF extends Helper_Abstract_Model {
 	 */
 	public function get_active_pdfs( $pdfs, $entry, $form = null ) {
 
-		$filtered = [];
-		$raw_form = $this->gform->get_entry_form( $entry, $form );
+		/** @var Model_Field_Pass $pass */
+		$pass     = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+		$raw_form = $pass->get_entry_form( $this->gform, $entry, $form );
 		$form     = apply_filters( 'gfpdf_current_form_object', $raw_form, $entry, __FUNCTION__ );
 
-		foreach ( $pdfs as $pdf ) {
-			if ( $pdf['active'] && $this->misc->conditional_logic_passes( $pdf, $entry, $raw_form ) ) {
-				$filtered[ $pdf['id'] ] = $pdf;
+		/* The conditional logic gets the raw form from the pass */
+		$filtered = $pass->with_form(
+			$raw_form,
+			function () use ( $pdfs, $entry ) {
+				$filtered = [];
+				foreach ( $pdfs as $pdf ) {
+					if ( $pdf['active'] && $this->misc->conditional_logic_passes( $pdf, $entry ) ) {
+						$filtered[ $pdf['id'] ] = $pdf;
+					}
+				}
+
+				return $filtered;
 			}
-		}
+		);
 
 		/**
 		 * See https://docs.gravitypdf.com/developers/filters/gfpdf_get_active_pdfs/ for usage
@@ -915,7 +923,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 *
 	 * @param array      $settings The PDF Form Settings
 	 * @param array      $entry    The Gravity Form entry details
-	 * @param array|null $form     See Helper_Abstract_Form::get_entry_form()
+	 * @param array|null $form     See Model_Field_Pass::get_entry_form()
 	 *
 	 * @return string      The PDF Name
 	 *
@@ -924,7 +932,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 */
 	public function get_pdf_name( $settings, $entry, $form = null ) {
 
-		$form = apply_filters( 'gfpdf_current_form_object', $this->gform->get_entry_form( $entry, $form ), $entry, __FUNCTION__ );
+		$form = apply_filters( 'gfpdf_current_form_object', \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->get_entry_form( $this->gform, $entry, $form ), $entry, __FUNCTION__ );
 		$name = $this->gform->process_tags( $settings['filename'], $form, $entry, false );
 
 		/* Decode HTML entities */
@@ -1296,7 +1304,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 * @param array      $pdf_settings The Gravity PDF settings (from GPDFAPI::get_pdf())
 	 * @param bool       $bypass_cache Generate the PDF again, even when a cached PDF is current. PDFs its template
 	 *                                 generates still use the cache.
-	 * @param array|null $form         See Helper_Abstract_Form::get_entry_form()
+	 * @param array|null $form         See Model_Field_Pass::get_entry_form()
 	 *
 	 * @return string|WP_Error  Return the full path to the PDF, or a WP_Error on failure
 	 *
@@ -1306,7 +1314,12 @@ class Model_PDF extends Helper_Abstract_Model {
 	 * @see \GPDFAPI::create_pdf() We recommend third-party developers use the API to generate PDFs
 	 */
 	public function generate_and_save_pdf( $entry, $pdf_settings, $bypass_cache = false, $form = null ) {
-		$pdf_generator = $this->run_pdf_generator( $entry, $pdf_settings, $bypass_cache, $form );
+		$pdf_generator = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->with_form(
+			$form,
+			function () use ( $entry, $pdf_settings, $bypass_cache ) {
+				return $this->run_pdf_generator( $entry, $pdf_settings, $bypass_cache );
+			}
+		);
 
 		return is_wp_error( $pdf_generator ) ? $pdf_generator : $pdf_generator->get_full_pdf_path();
 	}
@@ -1317,14 +1330,15 @@ class Model_PDF extends Helper_Abstract_Model {
 	 * @param array      $entry        The Gravity Forms entry
 	 * @param array      $pdf_settings The Gravity PDF settings
 	 * @param bool       $bypass_cache Generate the PDF again, even when a cached PDF is current
-	 * @param array|null $form         See Helper_Abstract_Form::get_entry_form()
 	 *
 	 * @return Helper_PDF|WP_Error The PDF's generator, which holds the filtered entry, form and settings
 	 *
 	 * @since 7.0
 	 */
-	protected function run_pdf_generator( $entry, $pdf_settings, $bypass_cache = false, $form = null ) {
-		$raw_form     = $this->gform->get_entry_form( $entry, $form );
+	protected function run_pdf_generator( $entry, $pdf_settings, $bypass_cache = false ) {
+		/** @var Model_Field_Pass $pass */
+		$pass         = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+		$raw_form     = $pass->get_entry_form( $this->gform, $entry );
 		$form         = apply_filters( 'gfpdf_current_form_object', $raw_form, $entry, 'generate_and_save_pdf' );
 		$entry        = apply_filters( 'gfpdf_current_entry_object', $entry, $form, $pdf_settings, 'generate_and_save_pdf' );
 		$pdf_settings = apply_filters( 'gfpdf_current_pdf_settings_object', $pdf_settings, $form, $entry, 'generate_and_save_pdf' );
@@ -1332,20 +1346,20 @@ class Model_PDF extends Helper_Abstract_Model {
 
 		do_action( 'gfpdf_pre_generate_and_save_pdf', $form, $entry, $pdf_settings );
 
-		$pdf_generator = new Helper_PDF( $entry, $pdf_settings, $this->gform, $this->data, $this->misc, $this->templates, $this->log, null, $raw_form );
-		$pdf_generator->set_filename( $filename );
-		$pdf_generator->set_cache_bypass( $bypass_cache );
-		$pdf_generator = apply_filters( 'gfpdf_pdf_generator_pre_processing', $pdf_generator );
-
-		/* The render's passes hand out this raw form, since the field objects can't take it */
-		$saved = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->with_form(
+		/* Helper_PDF and the render get the raw form from the pass */
+		$pdf_generator = $pass->with_form(
 			$raw_form,
-			function () use ( $pdf_generator ) {
-				return $this->process_and_save_pdf( $pdf_generator );
+			function () use ( $entry, $pdf_settings, $filename, $bypass_cache ) {
+				$pdf_generator = new Helper_PDF( $entry, $pdf_settings, $this->gform, $this->data, $this->misc, $this->templates, $this->log );
+				$pdf_generator->set_filename( $filename );
+				$pdf_generator->set_cache_bypass( $bypass_cache );
+				$pdf_generator = apply_filters( 'gfpdf_pdf_generator_pre_processing', $pdf_generator );
+
+				return $this->process_and_save_pdf( $pdf_generator ) ? $pdf_generator : null;
 			}
 		);
 
-		if ( ! $saved ) {
+		if ( $pdf_generator === null ) {
 			return new WP_Error( 'pdf_generation_failure', esc_html__( 'There was a problem creating the PDF', 'gravity-pdf' ) );
 		}
 
@@ -1457,7 +1471,6 @@ class Model_PDF extends Helper_Abstract_Model {
 		$entry    = $pdf_generator->get_entry();
 		$settings = $pdf_generator->get_settings();
 		$form     = $pdf_generator->get_form();
-		$raw_form = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->get_entry_form( $this->gform, $entry );
 
 		do_action( 'gfpdf_pre_pdf_generation', $form, $entry, $settings, $pdf_generator );
 
@@ -1466,9 +1479,9 @@ class Model_PDF extends Helper_Abstract_Model {
 		 */
 		$args = $this->templates->get_template_arguments(
 			$form,
-			$this->misc->get_fields_sorted_by_id( $form['id'], $raw_form ),
+			$this->misc->get_fields_sorted_by_id( $form['id'] ),
 			$entry,
-			$this->get_form_data( $entry, $raw_form ),
+			$this->get_form_data( $entry ),
 			$settings,
 			$this->templates->get_config_class( $settings['template'] )
 		);
@@ -1564,7 +1577,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 * Generates our $data array
 	 *
 	 * @param array      $entry The Gravity Form Entry
-	 * @param array|null $form  See Helper_Abstract_Form::get_entry_form()
+	 * @param array|null $form  See Model_Field_Pass::get_entry_form()
 	 *
 	 * @return array        The $data array
 	 *
@@ -1615,7 +1628,7 @@ class Model_PDF extends Helper_Abstract_Model {
 			return [];
 		}
 
-		$form = apply_filters( 'gfpdf_current_form_object', $pass->get_entry_form( $this->gform, $entry, $form ), $entry, 'get_form_data' );
+		$form = apply_filters( 'gfpdf_current_form_object', $pass->get_entry_form( $this->gform, $entry ), $entry, 'get_form_data' );
 
 		if ( ! is_array( $form ) ) {
 			return [];
@@ -2221,14 +2234,13 @@ class Model_PDF extends Helper_Abstract_Model {
 	 * @param string     $action       The post-save action to fire, e.g. `gfpdf_post_save_pdf`
 	 * @param array      $extra_args   Passed to the action after the PDF path, filename, settings, entry and form
 	 * @param bool       $bypass_cache Generate the PDF again, even when a cached PDF is current
-	 * @param array|null $form         See Helper_Abstract_Form::get_entry_form()
 	 *
 	 * @return string|WP_Error The full path to the PDF, or a WP_Error on failure
 	 *
 	 * @since 7.0
 	 */
-	protected function save_pdf_and_do_action( $entry, $settings, $action, $extra_args = [], $bypass_cache = false, $form = null ) {
-		$pdf = $this->run_pdf_generator( $entry, $settings, $bypass_cache, $form );
+	protected function save_pdf_and_do_action( $entry, $settings, $action, $extra_args = [], $bypass_cache = false ) {
+		$pdf = $this->run_pdf_generator( $entry, $settings, $bypass_cache );
 		if ( is_wp_error( $pdf ) ) {
 			return $pdf;
 		}
@@ -2247,16 +2259,15 @@ class Model_PDF extends Helper_Abstract_Model {
 	/**
 	 * Generate and save a PDF for a form submission, then fire `gfpdf_post_save_pdf` and the legacy `gfpdf_post_pdf_save`
 	 *
-	 * @param array      $entry    The Gravity Forms entry
-	 * @param array      $settings The Gravity PDF settings
-	 * @param array|null $form     See Helper_Abstract_Form::get_entry_form()
+	 * @param array $entry    The Gravity Forms entry
+	 * @param array $settings The Gravity PDF settings
 	 *
 	 * @return string|WP_Error The full path to the PDF, or a WP_Error on failure
 	 *
 	 * @since 7.0
 	 */
-	protected function save_submission_pdf( $entry, $settings, $form = null ) {
-		$path = $this->save_pdf_and_do_action( $entry, $settings, 'gfpdf_post_save_pdf', [], false, $form );
+	protected function save_submission_pdf( $entry, $settings ) {
+		$path = $this->save_pdf_and_do_action( $entry, $settings, 'gfpdf_post_save_pdf' );
 		if ( ! is_wp_error( $path ) ) {
 			do_action( 'gfpdf_post_pdf_save', $entry['form_id'], $entry['id'], $settings, $path ); /* Backwards compatibility */
 		}
@@ -2271,7 +2282,7 @@ class Model_PDF extends Helper_Abstract_Model {
 	 * @param string     $pdf_id       The Gravity PDF ID
 	 * @param string     $context      "submission" fires `gfpdf_post_save_pdf`, and anything else `gfpdf_post_save_api_pdf`
 	 * @param bool       $bypass_cache Generate the PDF again, even when a cached PDF is current. Ignored for "submission".
-	 * @param array|null $form         See Helper_Abstract_Form::get_entry_form()
+	 * @param array|null $form         See Model_Field_Pass::get_entry_form()
 	 *
 	 * @return string|WP_Error The full path to the PDF, or a WP_Error on failure
 	 *
@@ -2288,9 +2299,14 @@ class Model_PDF extends Helper_Abstract_Model {
 			return new WP_Error( 'invalid_pdf_setting', esc_html__( 'Could not located the PDF Settings. Ensure you pass in a valid PDF ID.', 'gravity-pdf' ) );
 		}
 
-		return $context === 'submission'
-			? $this->save_submission_pdf( $entry, $settings, $form )
-			: $this->save_pdf_and_do_action( $entry, $settings, 'gfpdf_post_save_api_pdf', [], $bypass_cache, $form );
+		return \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->with_form(
+			$form,
+			function () use ( $entry, $settings, $context, $bypass_cache ) {
+				return $context === 'submission'
+					? $this->save_submission_pdf( $entry, $settings )
+					: $this->save_pdf_and_do_action( $entry, $settings, 'gfpdf_post_save_api_pdf', [], $bypass_cache );
+			}
+		);
 	}
 
 	/**

@@ -48,26 +48,6 @@ class Test_Helper_Form extends TestCase {
 	}
 
 	/**
-	 * get_entry_form() uses a form passed in for the entry, and looks up any other.
-	 */
-	public function test_get_entry_form(): void {
-		$fixture = $this->form( 'gravityform-1' );
-		$entry   = [ 'form_id' => (string) $fixture['id'] ];
-		$passed  = [
-			'id'    => $fixture['id'],
-			'title' => 'Passed in',
-		];
-
-		$this->assertSame( $passed, $this->gform->get_entry_form( $entry, $passed ) );
-
-		foreach ( [ null, [], [ 'id' => 999999 ], 'form' ] as $form ) {
-			$this->assertSame( $fixture['id'], $this->gform->get_entry_form( $entry, $form )['id'] );
-		}
-
-		$this->assertNull( $this->gform->get_entry_form( [] ) );
-	}
-
-	/**
 	 * get_forms() returns a non-empty array that includes the known fixture forms.
 	 */
 	public function test_get_forms_returns_all_active_forms(): void {

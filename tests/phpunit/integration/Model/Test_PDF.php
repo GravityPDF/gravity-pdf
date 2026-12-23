@@ -984,7 +984,7 @@ class Test_PDF extends TestCase {
 	}
 
 	/**
-	 * get_active_pdfs() and get_pdf_display_list() evaluate conditional logic against a form passed in
+	 * get_active_pdfs() evaluates conditional logic against a form passed in, and get_pdf_display_list() the held form
 	 *
 	 * @since 7.0
 	 */
@@ -1025,7 +1025,7 @@ class Test_PDF extends TestCase {
 		$this->assertSame( [ 'Passed In' ], $titles );
 
 		$titles = [];
-		$this->model->get_pdf_display_list( $entry, $form );
+		\GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->with_form( $form, fn() => $this->model->get_pdf_display_list( $entry ) );
 		$this->assertNotEmpty( $titles );
 		$this->assertSame( [ 'Passed In' ], array_unique( $titles ) );
 	}

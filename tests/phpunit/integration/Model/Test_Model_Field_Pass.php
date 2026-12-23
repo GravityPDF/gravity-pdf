@@ -156,6 +156,27 @@ class Test_Model_Field_Pass extends TestCase {
 		$this->assertCount( 2, $this->contexts );
 	}
 
+	/**
+	 * get_entry_form() uses a form passed in for the entry, and looks up any other
+	 */
+	public function test_get_entry_form_uses_a_passed_form_only_for_its_entry(): void {
+		$fixture = $this->gform->get_form( $this->entry( 'all-form-fields' )['form_id'] );
+		$entry   = [ 'form_id' => (string) $fixture['id'] ];
+		$passed  = [
+			'id'    => $fixture['id'],
+			'title' => 'Passed in',
+		];
+
+		$this->assertSame( $passed, $this->pass->get_entry_form( $this->gform, $entry, $passed ) );
+
+		foreach ( [ null, [], [ 'id' => 999999 ], 'form' ] as $form ) {
+			$this->assertSame( $fixture['id'], $this->pass->get_entry_form( $this->gform, $entry, $form )['id'] );
+		}
+
+		$this->assertNull( $this->pass->get_entry_form( $this->gform, [] ) );
+		$this->assertNull( $this->pass->get_entry_form( $this->gform, [], [ 'id' => 0 ] ) );
+	}
+
 	public function test_hands_out_the_raw_form_it_runs_with(): void {
 		$entry       = $this->entry( 'all-form-fields' );
 		$form        = $this->gform->get_form( $entry['form_id'] );
@@ -172,6 +193,7 @@ class Test_Model_Field_Pass extends TestCase {
 				$this->assertSame( 'Outer', $get_title() );
 				$this->assertSame( 'Outer', $this->pass->filter_form( $this->gform, $entry )['title'] );
 				$this->assertSame( $form['title'], $this->pass->get_entry_form( $this->gform, $entry, $form )['title'] );
+				$this->assertSame( 'Outer', $this->pass->get_entry_form( $this->gform, $entry, [ 'id' => 999999 ] )['title'] );
 				$this->assertNull( $this->pass->get_entry_form( $this->gform, $other_entry ) );
 
 				$this->assertSame( 'Inner', $this->pass->with_form( $inner, $get_title ) );

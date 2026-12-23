@@ -598,7 +598,6 @@ class GFPDF\Helper\Helper_Form extends GFPDF\Helper\Helper_Abstract_Form
     public function get_capabilities()
     public function get_entries($form_ids, $search_criteria = [], $sorting = null, $paging = null)
     public function get_entry($entry_id)
-    public function get_entry_form($entry, $form = null)
     public function get_form($form_id)
     public function get_forms()
     public function get_plugin_path()
@@ -620,21 +619,21 @@ class GFPDF\Helper\Helper_Misc
     public function array_unshift_assoc($array_to_update, $key, $val)
     public function change_brightness($hexcolor, $diff)
     public function cleanup_dir($path)
-    public function conditional_logic_passes($settings, $entry, $form = null)
+    public function conditional_logic_passes($settings, $entry)
     public function convert_entry_upload_url_to_path($url, $entry_id)
     public function convert_path_to_url($path)
     public function convert_url_to_path($url)
     public function copyr($source, $destination)
     public function create_folder(string $dir): bool
     public function create_mpdf_cache_folders(): void
-    public function evaluate_conditional_logic($logic, $entry, $form = null)
+    public function evaluate_conditional_logic($logic, $entry)
     public function fix_header_footer($html)
     public function fix_header_footer_images($html)
     public function flatten_array(array $items, $type = 'keys')
     public function get_background_and_border_contrast($background_hex)
     public function get_contrast($hexcolor)
     public function get_field_class($type)
-    public function get_fields_sorted_by_id($form_id, $form = null)
+    public function get_fields_sorted_by_id($form_id)
     public function get_file_with_extension($name, $extension = '.php')
     public function get_managed_folders(): array
     public function get_mpdf_cache_location(): string
@@ -674,7 +673,7 @@ class GFPDF\Helper\Helper_Notices implements GFPDF\Helper\Helper_Interface_Actio
     public static function __callStatic($name, $arguments)
 
 class GFPDF\Helper\Helper_PDF
-    public function __construct($entry, $settings, GFPDF\Helper\Helper_Abstract_Form $gform, GFPDF\Helper\Helper_Data $data, GFPDF\Helper\Helper_Misc $misc, GFPDF\Helper\Helper_Templates $templates, GFPDF_Vendor\Psr\Log\LoggerInterface $log, ?GFPDF\Model\Model_Font_Downloader $downloader = null, $form = null)
+    public function __construct($entry, $settings, GFPDF\Helper\Helper_Abstract_Form $gform, GFPDF\Helper\Helper_Data $data, GFPDF\Helper\Helper_Misc $misc, GFPDF\Helper\Helper_Templates $templates, GFPDF_Vendor\Psr\Log\LoggerInterface $log, ?GFPDF\Model\Model_Font_Downloader $downloader = null)
     public function generate()
     public function get_cache_bypass()
     public function get_entry()
@@ -851,7 +850,7 @@ class GFPDF\Model\Model_PDF extends GFPDF\Helper\Helper_Abstract_Model
     public function get_field_class($field, $form, $entry, GFPDF\Helper\Fields\Field_Products $products, $config = [])
     public function get_form_data($entry, $form = null)
     public function get_form_data_meta($form, $entry)
-    public function get_pdf_display_list($entry, $form = null)
+    public function get_pdf_display_list($entry)
     public function get_pdf_name($settings, $entry, $form = null)
     public function get_pdf_url($pid, $id, $download = false, $should_print = false, $esc = true)
     public function get_poll_results($form, $entry)

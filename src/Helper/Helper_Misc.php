@@ -935,16 +935,14 @@ class Helper_Misc {
 	 * The `conditional` key may be absent on very old settings; treat that as "no override,
 	 * fall back to the rules" so legacy behaviour is preserved.
 	 *
-	 * @param array      $settings The PDF settings array
-	 * @param array      $entry    The Gravity Forms entry
-	 * @param array|null $form     See Helper_Abstract_Form::get_entry_form()
+	 * @param array $settings The PDF settings array
+	 * @param array $entry    The Gravity Forms entry
 	 *
 	 * @return bool
 	 *
 	 * @since 6.14.3
-	 * @since 7.0 Added $form
 	 */
-	public function conditional_logic_passes( $settings, $entry, $form = null ) {
+	public function conditional_logic_passes( $settings, $entry ) {
 		if ( array_key_exists( 'conditional', $settings ) && empty( $settings['conditional'] ) ) {
 			return true;
 		}
@@ -953,29 +951,27 @@ class Helper_Misc {
 			return true;
 		}
 
-		return $this->evaluate_conditional_logic( $settings['conditionalLogic'], $entry, $form );
+		return $this->evaluate_conditional_logic( $settings['conditionalLogic'], $entry );
 	}
 
 	/**
 	 * Determine if the logic should show or hide the item
 	 *
-	 * @param array      $logic
-	 * @param array      $entry The Gravity Forms entry object
-	 * @param array|null $form  See Helper_Abstract_Form::get_entry_form()
+	 * @param array $logic
+	 * @param array $entry The Gravity Forms entry object
 	 *
 	 * @return boolean Will always return true if item should be shown, or false if should be hidden
 	 *
 	 * @since 4.0
-	 * @since 7.0 Added $form
 	 */
-	public function evaluate_conditional_logic( $logic, $entry, $form = null ) {
+	public function evaluate_conditional_logic( $logic, $entry ) {
 
 		/* exit early if type not found */
 		if ( ! isset( $logic['actionType'] ) ) {
 			return true;
 		}
 
-		$form = $this->gform->get_entry_form( $entry, $form );
+		$form = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->get_entry_form( $this->gform, $entry );
 
 		/* Do the evaluation */
 		$evaluation = GFCommon::evaluate_conditional_logic( $logic, $form, $entry );
@@ -991,16 +987,14 @@ class Helper_Misc {
 	/**
 	 * Takes a Gravity Form ID and returns the list of fields which can be accessed using their ID
 	 *
-	 * @param integer    $form_id The Gravity Form ID
-	 * @param array|null $form    See Helper_Abstract_Form::get_entry_form()
+	 * @param integer $form_id The Gravity Form ID
 	 *
 	 * @return array The field array ordered by the field ID
 	 *
 	 * @since 4.0
-	 * @since 7.0 Added $form
 	 */
-	public function get_fields_sorted_by_id( $form_id, $form = null ) {
-		$form   = $this->gform->get_entry_form( [ 'form_id' => $form_id ], $form );
+	public function get_fields_sorted_by_id( $form_id ) {
+		$form   = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' )->get_entry_form( $this->gform, [ 'form_id' => $form_id ] );
 		$fields = [];
 
 		if ( isset( $form['fields'] ) && is_array( $form['fields'] ) ) {
