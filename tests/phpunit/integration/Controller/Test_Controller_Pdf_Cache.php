@@ -156,6 +156,10 @@ class Test_Controller_Pdf_Cache extends TestCase {
 		$this->assertPurged( $this->entry_id );
 		$this->assertTrue( \GPDFAPI::purge_pdf_cache( $this->entry_id ), 'Nothing left to purge' );
 
+		$this->cache_pdf( $this->entry_id );
+		$this->assertTrue( \GPDFAPI::purge_pdf_cache( GFAPI::get_entry( $this->entry_id ) ) );
+		$this->assertPurged( $this->entry_id );
+
 		$this->assertCached( $this->other_entry_id );
 	}
 

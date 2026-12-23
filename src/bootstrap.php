@@ -219,6 +219,7 @@ class Router implements Helper\Helper_Interface_Actions, Helper\Helper_Interface
 		$this->rest_api();
 		$this->pdf();
 		$this->singleton->add_class( new Model\Model_Signed_Url_Trust() ); /* Before the shortcode and merge tag models, which share it */
+		$this->singleton->add_class( new Model\Model_Field_Pass() );
 		$this->shortcodes();
 		$this->mergetags();
 		$this->actions();

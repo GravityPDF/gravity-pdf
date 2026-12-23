@@ -150,9 +150,12 @@ abstract class Helper_Abstract_Fields implements Helper_Interface_Field_Pdf_Conf
 			throw new Exception( '$entry needs to be an array' );
 		}
 
+		/** @var \GFPDF\Model\Model_Field_Pass $pass */
+		$pass = \GPDFAPI::get_mvc_class( 'Model_Field_Pass' );
+
 		$this->field = $field;
 		$this->entry = $entry;
-		$this->form  = apply_filters( 'gfpdf_current_form_object', $gform->get_form( $entry['form_id'] ), $entry, 'helper_abstract_fields' );
+		$this->form  = $pass->filter_form( $gform, $entry );
 		$this->gform = $gform;
 	}
 
